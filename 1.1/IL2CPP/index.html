@@ -1556,6 +1556,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Types you serialize with the save system">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auto-properties-can-lose-data-silently-read-this-before-shipping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-properties can lose data silently — read this before shipping
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -1835,6 +1852,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Types you serialize with the save system">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auto-properties-can-lose-data-silently-read-this-before-shipping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-properties can lose data silently — read this before shipping
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -1916,8 +1950,8 @@ protection the linker can strip service constructors or whole classes, and the e
 fails at runtime (services come back <code>null</code>, registrars never run).</p>
 <hr />
 <h2 id="what-the-engine-already-protects-you-do-not-need-to-do-this">What the Engine Already Protects (you do not need to do this)<a class="headerlink" href="#what-the-engine-already-protects-you-do-not-need-to-do-this" title="Permanent link">&para;</a></h2>
-<p>The package ships <code>link.xml</code> at the <strong>package root</strong> (next to
-<code>package.json</code>), which preserves all four runtime assemblies:</p>
+<p>OxHeart imports as a <code>.unitypackage</code> that lands at <code>Assets/OxHeart/</code>, and it ships a
+<code>link.xml</code> at <code>Assets/OxHeart/link.xml</code>, which preserves all four runtime assemblies:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;linker&gt;</span>
 <span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Core&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Runtime&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -1925,10 +1959,17 @@ fails at runtime (services come back <code>null</code>, registrars never run).</
 <span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Utility&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/linker&gt;</span>
 </code></pre></div>
-<p>Unity only honors <code>link.xml</code> files located in a package's <strong>root folder</strong> (or anywhere
-under the project's <code>Assets/</code>). Files in package subfolders are silently ignored. OxHeart
-ships the file at the package root, so engine-side types are safe at any stripping level
+<p>Unity honors any <code>link.xml</code> located <strong>anywhere under the project's <code>Assets/</code> folder</strong>, so
+because OxHeart installs under <code>Assets/</code>, engine-side types are safe at any stripping level
 with no action on your part.</p>
+<blockquote>
+<p><strong>If you relocate OxHeart into <code>Packages/</code>.</strong> Unity does <strong>not</strong> scan a <code>link.xml</code> at a
+UPM <em>package</em> root — package-root link files are intentionally ignored, so this bundled
+file only works while OxHeart lives under <code>Assets/</code> (its default). If you move the folder
+into your project's <code>Packages/</code> directory, copy the four <code>&lt;assembly&gt;</code> entries above into a
+<code>link.xml</code> somewhere under your own <code>Assets/</code>, or the linker will strip the engine's
+reflection-only service constructors.</p>
+</blockquote>
 <hr />
 <h2 id="what-your-project-must-do">What Your Project Must Do<a class="headerlink" href="#what-your-project-must-do" title="Permanent link">&para;</a></h2>
 <p>The shipped <code>link.xml</code> only covers OxHeart's assemblies. Game-side types that are
@@ -1964,6 +2005,67 @@ them to a <code>link.xml</code> in your project's <code>Assets/</code> folder:</
 <p><code>JsonDataSerializer</code> can construct objects via <code>Activator.CreateInstance&lt;T&gt;()</code>. Your
 <code>PersistableData</code> subclasses are normally referenced statically by your own code, but if
 a data class is <em>only</em> ever created through deserialization, give it <code>[Preserve]</code> too.</p>
+<h4 id="auto-properties-can-lose-data-silently-read-this-before-shipping">Auto-properties can lose data silently — read this before shipping<a class="headerlink" href="#auto-properties-can-lose-data-silently-read-this-before-shipping" title="Permanent link">&para;</a></h4>
+<p>Stripping applies to <strong>members</strong>, not just whole types, and the save system reads your data
+by reflection. A public auto-property whose getter is never called anywhere in your own code
+— common for fields that are written during play and only ever read back by the loader — can
+be removed by the linker even though its class survives. Newtonsoft then never sees the
+member, so the key is simply <strong>absent from the save file</strong>: no exception, no warning, no
+quarantine. The data is gone and nothing tells you.</p>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlayerSave</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PersistableData</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;player&quot;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Coins</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// ← at risk if your code never reads Coins</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Verified on Unity 6000.0, IL2CPP, Managed Stripping <strong>High</strong>, with the data class in a game
+assembly (not preserved by OxHeart's <code>link.xml</code>):</p>
+<table>
+<thead>
+<tr>
+<th>What you write</th>
+<th>Survives High stripping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public int Coins;</code> (public field)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>[SerializeField] private int _coins;</code> + accessors</td>
+<td>✅ <strong>recommended</strong></td>
+</tr>
+<tr>
+<td><code>public int Coins { get; set; }</code>, getter called somewhere in your code</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>public int Coins { get; set; }</code>, getter only ever called by the serializer</td>
+<td>❌ <strong>key dropped from the save</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>[Preserve]</code> on the class is <em>not</em> enough for this case.</strong> It keeps the type and its
+constructors, and the object still serializes — but the auto-property is still stripped and
+its key still disappears. Two things do work:</p>
+<ol>
+<li><strong>Use a <code>[SerializeField]</code> private backing field</strong> instead of an auto-property. The
+   engine's contract resolver picks these up deliberately (including private fields declared
+   on base classes), and they survive at any stripping level. This is the recommended shape
+   for save data, and it matches how you already write serialized Unity fields.</li>
+<li><strong>Root the type in your own <code>link.xml</code></strong> — any <code>link.xml</code> under <code>Assets/</code> is honored:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;linker&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;Assembly-CSharp&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;MyGame.Saves.PlayerSave&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/assembly&gt;</span>
+<span class="nt">&lt;/linker&gt;</span>
+</code></pre></div>
+<p>If you already ship auto-property save types and cannot change their shape, use option 2 —
+changing the member shape would alter the serialized key names (<code>Coins</code> → <code>_coins</code>) and needs
+a <code>SchemaVersion</code> bump plus a migration step, exactly like any other field rename.</p>
 <hr />
 <h2 id="verifying-your-build">Verifying Your Build<a class="headerlink" href="#verifying-your-build" title="Permanent link">&para;</a></h2>
 <ol>

@@ -3708,7 +3708,6 @@ Game Services:
 [ ] Enable Localization Service - Multi-language support
 [ ] Enable Notification Service - In-game notifications
 [ ] Enable Game State Manager - Game state machine
-[ ] Enable Asset Updater Service - Remote catalog updates (default off)
 
 Support Services:
 [ ] Enable Serialization Service - JSON serialization (required for saves)
@@ -4024,12 +4023,7 @@ Bus-processing path: create an AudioMixer asset, add a <code>Music</code> group 
 <li><strong>Assign to ServiceConfiguration</strong>: In ResourceManagementConfig field</li>
 </ol>
 <h3 id="resourcemanagementconfig-options">ResourceManagementConfig Options<a class="headerlink" href="#resourcemanagementconfig-options" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>Asset Updater Settings:
-├─ Remote Catalog Url: &quot;https://moomoo.games/OxHeart/version.json&quot; - URL of the remote version catalog JSON
-├─ Local Catalog File Name: &quot;version_catalog.json&quot; - Local catalog path (relative to persistentDataPath)
-├─ Asset Download Sub Path: &quot;UpdatedAssets&quot; - Where updated assets are stored (relative to persistentDataPath)
-│
-Addressables Settings:
+<div class="highlight"><pre><span></span><code>Addressables Settings:
 ├─ Enable Addressables: true/false - Use Addressables as the primary loading system
 ├─ Preferred Source: Auto/Resources/AssetBundle/Addressables - Which source to try first
 ├─ Fallback To Resources: true/false - Try Resources if Addressables fails
@@ -4256,7 +4250,7 @@ Preload All Languages: true/false - Eager-load every supported language at start
 Language Fallbacks: List&lt;LanguageFallback&gt; - Per-language fallback chain
 │  └─ e.g. Canadian French -&gt; French -&gt; English
 String Cache Size: 1000 - Max resolved/formatted strings kept in the LRU cache (per language)
-Use Lazy Loading: true/false - Not implemented in 1.0; languages always load lazily
+Use Lazy Loading: true/false - Not currently implemented; languages always load lazily
 │  └─ Retained for .asset compatibility; slated for removal in 2.0
 Font Config: LocalizedFontConfig - Optional per-language font switching (leave empty to skip)
 </code></pre></div>
@@ -4502,7 +4496,7 @@ State Events:
 <h3 id="handle-leak-prevention">Handle Leak Prevention<a class="headerlink" href="#handle-leak-prevention" title="Permanent link">&para;</a></h3>
 <p>Addressables handles are automatically tracked and cleaned up:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Monitor handle usage (development builds)</span>
-<span class="cp">#if DEVELOPMENT_BUILD || UNITY_EDITOR</span>
+<span class="cp">#if DEBUG || UNITY_EDITOR</span>
 <span class="k">void</span><span class="w"> </span><span class="nf">CheckHandleLeaks</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// This logs active handle counts</span>

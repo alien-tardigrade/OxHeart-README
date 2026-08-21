@@ -2854,7 +2854,7 @@
 
 
 <h1 id="oxheart-documentation">OxHeart Documentation<a class="headerlink" href="#oxheart-documentation" title="Permanent link">&para;</a></h1>
-<p><strong>Version <code>1.1.0</code></strong> — see the <a href="CHANGELOG/">Changelog</a> for what changed.</p>
+<p><strong>Version <code>1.1.2</code></strong> — see the <a href="CHANGELOG/">Changelog</a> for what changed.</p>
 <p>Welcome to the complete documentation for OxHeart - a comprehensive, modular Unity game engine framework.</p>
 <h2 id="quick-links">Quick Links<a class="headerlink" href="#quick-links" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2975,9 +2975,15 @@
 <h3 id="required">Required<a class="headerlink" href="#required" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Unity 6000.0 or newer</strong></li>
-<li><strong>Unity Addressables</strong> 2.5.0+ (com.unity.addressables)</li>
+<li><strong>Unity Addressables</strong> 2.9.1+ (com.unity.addressables)</li>
 <li><strong>Newtonsoft JSON</strong> 3.2.1+ (com.unity.nuget.newtonsoft-json)</li>
+<li><strong>uGUI</strong> 2.0.0+ (com.unity.ugui)</li>
 </ul>
+<p>Unity's built-in <strong>Audio</strong> and <strong>Physics</strong> modules (<code>com.unity.modules.audio</code>,
+<code>com.unity.modules.physics</code>) are declared dependencies too; both are present in a normal
+Unity 6 project. An Asset Store <code>.unitypackage</code> import does <strong>not</strong> resolve dependencies
+automatically — install Addressables and Newtonsoft JSON through Package Manager <em>before</em>
+importing OxHeart.</p>
 <h3 id="optional">Optional<a class="headerlink" href="#optional" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Unity Input System Package</strong> (game code only — see <a href="Input/">Input.md</a>)</li>
@@ -3036,7 +3042,7 @@
 </tr>
 <tr>
 <td>WebGL</td>
-<td><strong>Not supported</strong> in 1.0</td>
+<td><strong>Not supported</strong></td>
 </tr>
 </tbody>
 </table>
@@ -3192,7 +3198,7 @@ Singleton bases, Counter, LRUCache, logger helpers, and color extensions</p>
 <hr />
 <h2 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h2>
 <p>See <strong><a href="CHANGELOG/">CHANGELOG.md</a></strong> for detailed version history.</p>
-<p><strong>Current package version:</strong> <code>1.1.0</code> — see the <a href="CHANGELOG/">Changelog</a>.</p>
+<p><strong>Current package version:</strong> <code>1.1.2</code> — see the <a href="CHANGELOG/">Changelog</a>.</p>
 <hr />
 <h2 id="support-and-resources">Support and Resources<a class="headerlink" href="#support-and-resources" title="Permanent link">&para;</a></h2>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>

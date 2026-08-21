@@ -3652,7 +3652,7 @@ Always unsubscribe listeners in <code>OnDisable</code>/<code>OnDestroy</code> to
 <ol>
 <li><strong>Core Phase</strong> — Essential services (EventManager, ResourceService, ObjectPool, TimeService, RNG)</li>
 <li><strong>Feature Phase</strong> — Engine services (Compression, Encryption, Serialization, Save System, Localization, Audio, Notifications)</li>
-<li><strong>Game Phase</strong> — Game systems (Game State, Asset Updater)</li>
+<li><strong>Game Phase</strong> — Game systems (Game State)</li>
 <li><strong>Custom Phase</strong> — Your custom services (via <code>IServiceRegistrar</code> or inspector entries)</li>
 </ol>
 <p>This ensures dependencies are always available when needed. See <a href="../ServiceDependencies/">ServiceDependencies.md</a> for attribute-based ordering hints.</p>

@@ -2083,6 +2083,10 @@ scripting define; they are described at the end of this page and will not appear
 <td><strong>Validate Localization Tables</strong></td>
 <td>Confirms that every key in each localization CSV exists in all of that file's language columns, logging an error per missing translation. On success it logs an informational Console message (<code>[LocValidator] All N localization table(s) valid — no missing translations.</code>).</td>
 </tr>
+<tr>
+<td><strong>Validate Save Types</strong></td>
+<td>Scans every <code>PersistableData</code> subclass in your project for public auto-properties, the one save-data shape IL2CPP managed stripping can drop with no runtime signal — the key simply goes missing from the save file. Reports each offending type and property with the two fixes that work. Run it before any IL2CPP build; it cannot be done at runtime, because after stripping there is no baseline left to compare against. See <a href="../IL2CPP/">IL2CPP.md</a> section 3.</td>
+</tr>
 </tbody>
 </table>
 <hr />

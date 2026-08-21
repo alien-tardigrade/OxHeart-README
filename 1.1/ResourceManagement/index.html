@@ -1188,7 +1188,12 @@
   
 </li>
         
-          <li class="md-nav__item">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#loading-assets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1222,27 +1227,11 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-        
           <li class="md-nav__item">
   <a href="#object-pooling" class="md-nav__link">
     <span class="md-ellipsis">
       
         Object Pooling
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#versioning-and-updates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Versioning and Updates
       
     </span>
   </a>
@@ -1326,17 +1315,6 @@
     <span class="md-ellipsis">
       
         Step 4: Take Advantage of Object Pooling
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#step-5-set-up-asset-versioning-optional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 5: Set Up Asset Versioning (Optional)
       
     </span>
   </a>
@@ -2298,7 +2276,12 @@
   
 </li>
         
-          <li class="md-nav__item">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#loading-assets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2332,27 +2315,11 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-        
           <li class="md-nav__item">
   <a href="#object-pooling" class="md-nav__link">
     <span class="md-ellipsis">
       
         Object Pooling
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#versioning-and-updates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Versioning and Updates
       
     </span>
   </a>
@@ -2436,17 +2403,6 @@
     <span class="md-ellipsis">
       
         Step 4: Take Advantage of Object Pooling
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#step-5-set-up-asset-versioning-optional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 5: Set Up Asset Versioning (Optional)
       
     </span>
   </a>
@@ -2749,7 +2705,7 @@
 
 <h1 id="resource-management-system">Resource Management System<a class="headerlink" href="#resource-management-system" title="Permanent link">&para;</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>The Resource Management System is a robust framework for loading, caching, and managing game assets in Unity projects built with the OxHeart. It provides a unified interface for handling different asset types and loading methods, efficient memory management, object pooling, and optional asset versioning and updates.</p>
+<p>The Resource Management System is a robust framework for loading, caching, and managing game assets in Unity projects built with the OxHeart. It provides a unified interface for handling different asset types and loading methods, efficient memory management, and object pooling.</p>
 <h2 id="key-features">Key Features<a class="headerlink" href="#key-features" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Unified Asset Loading API</strong> - Load assets from Resources, AssetBundles, or Addressables with a single API</li>
@@ -2761,10 +2717,7 @@
 <li><strong>Reference Counting</strong> - Intelligent asset caching with reference counting</li>
 <li><strong>Memory Management</strong> - Budget-based memory management with asset unloading</li>
 <li><strong>Object Pooling</strong> - Efficient GameObject recycling to reduce instantiation overhead</li>
-<li><strong>Asset Versioning</strong> - Track asset versions and dependencies</li>
-<li><strong>Update System</strong> - Download and manage asset updates at runtime</li>
 <li><strong>Event Notifications</strong> - Integration with the engine's event system</li>
-<li><strong>Editor Tools</strong> - Asset versioning and management utilities</li>
 </ul>
 <h3 id="assetreference-features">AssetReference Features<a class="headerlink" href="#assetreference-features" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2788,8 +2741,6 @@
 <li><strong>Resource Service</strong> - The main entry point for loading and managing assets</li>
 <li><strong>Resource Loaders</strong> - Strategy pattern for different loading methods</li>
 <li><strong>Resource Pool</strong> - GameObject pooling for efficient reuse</li>
-<li><strong>Version Catalog</strong> - Tracks asset versions and updates</li>
-<li><strong>Asset Updater</strong> - Handles downloading and applying updates</li>
 <li><strong>Configuration</strong> - Configurable settings for resource management</li>
 </ol>
 <h2 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
@@ -2810,16 +2761,14 @@
 <li>
 <p><strong>Configure ResourceManagementConfig Settings</strong>:</p>
 </li>
-<li><strong>enableAddressables</strong> (true) - Use Addressables as primary loading system. Set this to <strong>false</strong> if your project ships no Addressables content: the service then skips Addressables initialization entirely and does not register the Addressables loader, so Addressables never logs its "RuntimeData is null" / "Unable to load runtime data" errors on boot.</li>
+<li><strong>enableAddressables</strong> (true when you create a new config from the menu; <strong>shipped off</strong> in the bundled <code>DefaultResourceManagementConfig.asset</code> that every sample resolves to) - Use Addressables as primary loading system. Leave it <strong>false</strong> until you have built Addressables groups for this project: with none built, <code>Addressables.InitializeAsync()</code> logs Addressables' own "RuntimeData is null" / "Unable to load runtime data" errors on every boot — and the engine cannot suppress them, because they come from inside the Addressables package itself, not from a code path this service controls. Flip it on once your groups exist.</li>
 <li><strong>preferredSource</strong> (Addressables) - Which loader to try <strong>first</strong>. This is an ordering hint, not a filter: the remaining loaders stay in the chain, so a load that does not pin <code>ResourceLoadOptions.PreferredSource</code> still falls through to them. <code>Auto</code> leaves the default order (Addressables → Resources → AssetBundle).</li>
 <li><strong>fallbackToResources</strong> (true) - Fall back to the Resources folder if Addressables fails. Setting it to <strong>false</strong> stops a load from <em>silently</em> falling through to Resources; an explicit <code>PreferredSource = ResourceSource.Resources</code> load is a direct request and still works, and the setting has no effect when <code>enableAddressables</code> is false (there is no primary source to fall back from).</li>
-<li><strong>maxMemoryBudgetMB</strong> (512f) - Maximum cached assets memory in MB<ul>
+<li>
+<p><strong>maxMemoryBudgetMB</strong> (512f) - Maximum cached assets memory in MB</p>
+<ul>
 <li><strong>VR RECOMMENDATION</strong>: Set to 256MB or lower for VR projects</li>
 </ul>
-</li>
-<li><strong>remoteCatalogUrl</strong> - URL for version catalog (for asset updates)</li>
-<li>
-<p><strong>assetDownloadSubPath</strong> - Where to download updated assets</p>
 </li>
 <li>
 <p><strong>Add ImprovedGameInitializer</strong> to your first scene:</p>
@@ -2829,12 +2778,7 @@
 </ol>
 <h3 id="configuration-details">Configuration Details<a class="headerlink" href="#configuration-details" title="Permanent link">&para;</a></h3>
 <p><strong>ResourceManagementConfig Fields</strong> (actual implementation):</p>
-<div class="highlight"><pre><span></span><code><span class="na">[Header(&quot;Asset Updater Settings&quot;)]</span>
-<span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">remoteCatalogUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://moomoo.games/OxHeart/version.json&quot;</span><span class="p">;</span>
-<span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">localCatalogFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;version_catalog.json&quot;</span><span class="p">;</span>
-<span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">assetDownloadSubPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;UpdatedAssets&quot;</span><span class="p">;</span>
-
-<span class="na">[Header(&quot;Addressables Settings&quot;)]</span>
+<div class="highlight"><pre><span></span><code><span class="na">[Header(&quot;Addressables Settings&quot;)]</span>
 <span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">enableAddressables</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
 <span class="k">public</span><span class="w"> </span><span class="n">ResourceSource</span><span class="w"> </span><span class="n">preferredSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ResourceSource</span><span class="p">.</span><span class="n">Addressables</span><span class="p">;</span>
 <span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">fallbackToResources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
@@ -2842,11 +2786,7 @@
 <span class="na">[Header(&quot;Resource Service Settings&quot;)]</span>
 <span class="k">public</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">maxMemoryBudgetMB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">512f</span><span class="p">;</span><span class="w">  </span><span class="c1">// Set to 0 or negative for unlimited</span>
 </code></pre></div>
-<p><strong>Path Requirements</strong>:
-- Config MUST be at: <code>Assets/Resources/Configs/DefaultResourceManagementConfig.asset</code>
-- Or configure custom path in ResourcePathConfig asset
-- Engine auto-loads config from Resources folder on initialization</p>
-<h3 id="loading-assets">Loading Assets<a class="headerlink" href="#loading-assets" title="Permanent link">&para;</a></h3>
+<h2 id="loading-assets">Loading Assets<a class="headerlink" href="#loading-assets" title="Permanent link">&para;</a></h2>
 <h4 id="string-based-loading-traditional">String-Based Loading (Traditional)<a class="headerlink" href="#string-based-loading-traditional" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.ResourceManagement.Interfaces</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.ServiceManagement.Service</span><span class="p">;</span>
@@ -3051,66 +2991,6 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="versioning-and-updates">Versioning and Updates<a class="headerlink" href="#versioning-and-updates" title="Permanent link">&para;</a></h3>
-<p><strong>Note</strong>: Asset versioning and updates are optional advanced features. Most games won't need this.</p>
-<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.ResourceManagement.Interfaces</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.ServiceManagement.Service</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Runtime</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
-
-<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">GameUpdater</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">IAssetUpdaterService</span><span class="w"> </span><span class="n">_assetUpdater</span><span class="p">;</span>
-<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">_isInitialized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
-
-<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ServiceAwaiter</span><span class="p">.</span><span class="n">AreServicesReady</span><span class="p">())</span>
-<span class="w">            </span><span class="n">OnServicesReady</span><span class="p">();</span>
-<span class="w">        </span><span class="k">else</span>
-<span class="w">            </span><span class="n">ServiceAwaiter</span><span class="p">.</span><span class="n">WaitForServices</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">OnServicesReady</span><span class="p">,</span><span class="w"> </span><span class="n">OnServicesTimeout</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnServicesReady</span><span class="p">()</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// AssetUpdaterService is registered under its interface when enabled in ServiceConfiguration.</span>
-<span class="w">        </span><span class="n">_assetUpdater</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IAssetUpdaterService</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_assetUpdater</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">_isInitialized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="k">else</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="s">&quot;IAssetUpdaterService not available — enable it in ServiceConfiguration.&quot;</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnServicesTimeout</span><span class="p">()</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Timed out waiting for services&quot;</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">// Check for updates</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">CheckForUpdates</span><span class="p">()</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">updateCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_assetUpdater</span><span class="p">.</span><span class="n">CheckForUpdates</span><span class="p">();</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">updateCount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Found {updateCount} updates available&quot;</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">// Download all updates</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">DownloadUpdates</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="n">IProgress</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_assetUpdater</span><span class="p">.</span><span class="n">DownloadAllUpdates</span><span class="p">(</span><span class="n">progress</span><span class="p">);</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">success</span><span class="p">)</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Updates downloaded successfully&quot;</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
 <h3 id="event-handling">Event Handling<a class="headerlink" href="#event-handling" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.Events.Interfaces</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.Events.Providers</span><span class="p">;</span>
@@ -3251,13 +3131,6 @@
 </ol>
 <h3 id="step-4-take-advantage-of-object-pooling">Step 4: Take Advantage of Object Pooling<a class="headerlink" href="#step-4-take-advantage-of-object-pooling" title="Permanent link">&para;</a></h3>
 <p>For frequently instantiated and destroyed objects (bullets, enemies, particles, etc.), use the pooling system to improve performance.</p>
-<h3 id="step-5-set-up-asset-versioning-optional">Step 5: Set Up Asset Versioning (Optional)<a class="headerlink" href="#step-5-set-up-asset-versioning-optional" title="Permanent link">&para;</a></h3>
-<p>If you need asset updates:</p>
-<ol>
-<li>Set up a server to host your version catalog and assets</li>
-<li>Use the Asset Versioning Tool to generate version information</li>
-<li>Implement update checking and downloading in your game</li>
-</ol>
 <h2 id="thread-safety-handle-management">Thread Safety &amp; Handle Management<a class="headerlink" href="#thread-safety-handle-management" title="Permanent link">&para;</a></h2>
 <h3 id="enhanced-thread-safety">Enhanced Thread Safety<a class="headerlink" href="#enhanced-thread-safety" title="Permanent link">&para;</a></h3>
 <p>The ResourceService and AddressableResourceLoader now provide production-ready thread safety:</p>
@@ -3353,7 +3226,7 @@
 </li>
 <li>
 <p><strong>Handle Monitoring</strong> - In development builds, monitor handle counts to detect leaks early:
-   <div class="highlight"><pre><span></span><code><span class="cp">#if DEVELOPMENT_BUILD || UNITY_EDITOR</span>
+   <div class="highlight"><pre><span></span><code><span class="cp">#if DEBUG || UNITY_EDITOR</span>
 <span class="n">_resourceService</span><span class="p">.</span><span class="n">GetResourceStats</span><span class="p">();</span><span class="w"> </span><span class="c1">// Logs handle counts</span>
 <span class="cp">#endif</span>
 </code></pre></div></p>
@@ -3490,7 +3363,7 @@
 - Set <code>preferredSource = ResourceSource.Addressables</code></p>
 <p><strong>Handle Leak Prevention</strong> - CRITICAL for long VR sessions:
 <div class="highlight"><pre><span></span><code><span class="c1">// Monitor handles in development builds</span>
-<span class="cp">#if DEVELOPMENT_BUILD || UNITY_EDITOR</span>
+<span class="cp">#if DEBUG || UNITY_EDITOR</span>
 <span class="k">void</span><span class="w"> </span><span class="nf">Update</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Time</span><span class="p">.</span><span class="n">frameCount</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">  </span><span class="c1">// Every 5 seconds at 60fps</span>
@@ -3554,11 +3427,11 @@
                                     |
                                     | manages
                                     v
-+-------------------+     +-------------------+     +-------------------+
-|                   |     |                   |     |                   |
-| ResourcePool      |     | AssetUpdaterService     | VersionCatalog    |
-|                   |     |                   |     |                   |
-+-------------------+     +-------------------+     +-------------------+
+                          +-------------------+
+                          |                   |
+                          | ResourcePool      |
+                          |                   |
+                          +-------------------+
 </code></pre></div>
 <h2 id="sample">Sample<a class="headerlink" href="#sample" title="Permanent link">&para;</a></h2>
 <p>Import the <strong>Resource Management</strong> sample and open <code>ResourceLoading.unity</code>. <code>ResourceLoadingSample</code> loads and releases the bundled <code>OxHeart/SampleDemo</code> TextAsset through <code>IResourceService</code>. The older console-only scripts in the same folder remain as code references.</p>
