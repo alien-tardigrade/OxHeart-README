@@ -3434,7 +3434,7 @@ Supported Languages:
 └── Japanese
 
 Localization Format: CSV
-Localization Tables Path: "Localization/Tables"  (within Resources folder)
+Localization Tables Path: &quot;Localization/Tables&quot;  (within Resources folder)
 
 Language Fallbacks:
 ├── Spanish → English
@@ -3515,7 +3515,7 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_localization</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Localization Service not found!"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Localization Service not found!&quot;</span><span class="p">);</span>
 <span class="w">            </span><span class="k">return</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
@@ -3528,12 +3528,12 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnTimeout</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Services initialization timeout"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Services initialization timeout&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnLanguageChanged</span><span class="p">(</span><span class="n">SystemLanguage</span><span class="w"> </span><span class="n">newLanguage</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Language changed to: {newLanguage}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Language changed to: {newLanguage}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="n">UpdateUIText</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -3574,9 +3574,9 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// Canonical pattern: build a LocString (table + key) and Format it.</span>
 <span class="w">        </span><span class="c1">// Requires: using OxHeart.Core.Localization.LocString;</span>
-<span class="w">        </span><span class="n">playButtonText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"UI_PLAY"</span><span class="p">));</span>
-<span class="w">        </span><span class="n">quitButtonText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"UI_QUIT"</span><span class="p">));</span>
-<span class="w">        </span><span class="n">settingsButtonText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"UI_SETTINGS"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">playButtonText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UI_PLAY&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">quitButtonText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UI_QUIT&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">settingsButtonText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UI_SETTINGS&quot;</span><span class="p">));</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3597,7 +3597,7 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">UpdateScore</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// CSV: PLAYER_SCORE,Score: {score}</span>
-<span class="w">        </span><span class="n">scoreText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"PLAYER_SCORE"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DynamicVar</span><span class="p">(</span><span class="s">"score"</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">)));</span>
+<span class="w">        </span><span class="n">scoreText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;PLAYER_SCORE&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DynamicVar</span><span class="p">(</span><span class="s">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">)));</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="c1">// Method 2: Using named parameters (Dictionary)</span>
@@ -3606,10 +3606,10 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">        </span><span class="c1">// CSV: DIALOG_WELCOME,Welcome {name}!</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="n">playerName</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;name&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">playerName</span><span class="w"> </span><span class="p">}</span>
 <span class="w">        </span><span class="p">};</span>
 
-<span class="w">        </span><span class="n">welcomeText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">"DIALOG_WELCOME"</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">);</span>
+<span class="w">        </span><span class="n">welcomeText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">&quot;DIALOG_WELCOME&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="c1">// Complex example with multiple parameters</span>
@@ -3618,11 +3618,11 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">        </span><span class="c1">// CSV: ACHIEVEMENT_DETAILS,You unlocked {achievement} and earned {points} points!</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">"achievement"</span><span class="p">,</span><span class="w"> </span><span class="n">achievementName</span><span class="w"> </span><span class="p">},</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">"points"</span><span class="p">,</span><span class="w"> </span><span class="n">points</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;achievement&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">achievementName</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;points&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">points</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
 <span class="w">        </span><span class="p">};</span>
 
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">"ACHIEVEMENT_DETAILS"</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">&quot;ACHIEVEMENT_DETAILS&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">);</span>
 <span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -3693,7 +3693,7 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">            </span><span class="n">SystemLanguage</span><span class="w"> </span><span class="n">selectedLanguage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">availableLanguages</span><span class="p">[</span><span class="n">index</span><span class="p">];</span>
 <span class="w">            </span><span class="n">_localization</span><span class="p">.</span><span class="n">SetLanguage</span><span class="p">(</span><span class="n">selectedLanguage</span><span class="p">);</span>
 
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Language changed to: {selectedLanguage}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Language changed to: {selectedLanguage}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -3702,16 +3702,16 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">        </span><span class="c1">// Return user-friendly names</span>
 <span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">language</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">English</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"English"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Spanish</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Español"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">French</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Français"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">German</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Deutsch"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Japanese</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"日本語"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">ChineseSimplified</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"简体中文"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">ChineseTraditional</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"繁體中文"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Korean</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"한국어"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Portuguese</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Português"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Russian</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Русский"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">English</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;English&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Spanish</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Español&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">French</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Français&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">German</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Deutsch&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Japanese</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;日本語&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">ChineseSimplified</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;简体中文&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">ChineseTraditional</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;繁體中文&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Korean</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;한국어&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Portuguese</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Português&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">Russian</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;Русский&quot;</span><span class="p">;</span>
 <span class="w">            </span><span class="k">default</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">language</span><span class="p">.</span><span class="n">ToString</span><span class="p">();</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
@@ -3745,13 +3745,13 @@ ACHIEVEMENT_UNLOCK,Achievement Unlocked: {achievement},Logro Desbloqueado: {achi
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">GetCurrentLanguage</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">SystemLanguage</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">CurrentLanguage</span><span class="p">;</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Current language: {current}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Current language: {current}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ListAvailableLanguages</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">languages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">AvailableLanguages</span><span class="p">;</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Available languages: {string.Join("</span><span class="p">,</span><span class="w"> </span><span class="s">", languages)}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Available languages: {string.Join(&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;, languages)}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3876,7 +3876,7 @@ fallback to the default language for an unsupported language) — it just loads 
 
 <span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">localizedComponents</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">// Components will auto-update if they're subscribed</span>
+<span class="w">            </span><span class="c1">// Components will auto-update if they&#39;re subscribed</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="c1">// Manually update other UI elements</span>
@@ -3930,7 +3930,7 @@ Language Fonts:
 <p>For dynamic text that builds strings in code (chat, logs, debug), use <code>LocalizedFontApplier</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Add to any GameObject with Text or TMP_Text</span>
 <span class="c1">// The component auto-switches font on language change without text localization</span>
-<span class="na">[AddComponentMenu("OxHeart/Localization/Localized Font Applier")]</span>
+<span class="na">[AddComponentMenu(&quot;OxHeart/Localization/Localized Font Applier&quot;)]</span>
 </code></pre></div>
 <h3 id="programmatic-access">Programmatic Access<a class="headerlink" href="#programmatic-access" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">TMP_FontAsset</span><span class="w"> </span><span class="n">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetFontForCurrentLanguage</span><span class="p">();</span>
@@ -3952,10 +3952,10 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Resolves plural category for current language, looks up KEY[category]</span>
 <span class="c1">// Falls back to bare KEY if plural variant is missing</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetPluralText</span><span class="p">(</span><span class="s">"ITEM_COUNT"</span><span class="p">,</span><span class="w"> </span><span class="n">itemCount</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetPluralText</span><span class="p">(</span><span class="s">&quot;ITEM_COUNT&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">itemCount</span><span class="p">);</span>
 
 <span class="c1">// Extension method</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ITEM_COUNT"</span><span class="p">.</span><span class="n">LocalizePlural</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span><span class="w">  </span><span class="c1">// → "5 items" (English)</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;ITEM_COUNT&quot;</span><span class="p">.</span><span class="n">LocalizePlural</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span><span class="w">  </span><span class="c1">// → &quot;5 items&quot; (English)</span>
 </code></pre></div>
 <h3 id="supported-categories">Supported Categories<a class="headerlink" href="#supported-categories" title="Permanent link">&para;</a></h3>
 <table>
@@ -3996,7 +3996,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <h2 id="case-transforms">Case Transforms<a class="headerlink" href="#case-transforms" title="Permanent link">&para;</a></h2>
 <p>Apply case transforms after text lookup without creating duplicate keys:</p>
 <div class="highlight"><pre><span></span><code>Inspector:
-├── Localization Key: "UI_PLAY"
+├── Localization Key: &quot;UI_PLAY&quot;
 ├── Text Transform: UpperCase          ← None, UpperCase, LowerCase, UpperFirst, TitleCase
 </code></pre></div>
 <p>Uses <code>CultureInfo</code> for correct casing (handles Turkish İ/i).</p>
@@ -4013,7 +4013,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">isRTL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">IsCurrentLanguageRTL</span><span class="p">;</span>
 </code></pre></div>
 <p>For layout containers, add the <code>LocalizedLayoutGroup</code> component:
-<div class="highlight"><pre><span></span><code>[AddComponentMenu("OxHeart/Localization/Localized Layout Group")]
+<div class="highlight"><pre><span></span><code>[AddComponentMenu(&quot;OxHeart/Localization/Localized Layout Group&quot;)]
 // Requires: HorizontalLayoutGroup or VerticalLayoutGroup on same GameObject
 // Auto-flips child order and alignment for RTL languages
 </code></pre></div></p>
@@ -4044,7 +4044,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <h3 id="component-based">Component-Based<a class="headerlink" href="#component-based" title="Permanent link">&para;</a></h3>
 <p>Add <code>LocalizedAudio</code> to a GameObject with an <code>AudioSource</code>:</p>
 <div class="highlight"><pre><span></span><code>Inspector:
-├── Localization Key: "VO_INTRO_NARRATOR"
+├── Localization Key: &quot;VO_INTRO_NARRATOR&quot;
 ├── Auto Update: [x]                    ← reload clip on language change
 ├── Auto Play: [x]                      ← play clip after loading
 </code></pre></div>
@@ -4055,7 +4055,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 └── Japanese/VO_INTRO_NARRATOR
 </code></pre></div></p>
 <h3 id="extension-method">Extension Method<a class="headerlink" href="#extension-method" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">audioSource</span><span class="p">.</span><span class="n">SetLocalizedAudio</span><span class="p">(</span><span class="s">"VO_INTRO_NARRATOR"</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">audioSource</span><span class="p">.</span><span class="n">SetLocalizedAudio</span><span class="p">(</span><span class="s">&quot;VO_INTRO_NARRATOR&quot;</span><span class="p">);</span>
 </code></pre></div>
 <hr />
 <h2 id="advanced-features">Advanced Features<a class="headerlink" href="#advanced-features" title="Permanent link">&para;</a></h2>
@@ -4087,14 +4087,14 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <span class="w">        </span><span class="c1">// Place assets under: Resources/Localization/Tables/Assets/&lt;Language&gt;/&lt;KEY&gt;</span>
 <span class="w">        </span><span class="c1">// Folders use the SystemLanguage enum name (English, Spanish, ...), NOT ISO codes,</span>
 <span class="w">        </span><span class="c1">// e.g. Resources/Localization/Tables/Assets/English/CHARACTER_PORTRAIT</span>
-<span class="w">        </span><span class="n">Sprite</span><span class="w"> </span><span class="n">localizedSprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLocalizedAsset</span><span class="o">&lt;</span><span class="n">Sprite</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"CHARACTER_PORTRAIT"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Sprite</span><span class="w"> </span><span class="n">localizedSprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLocalizedAsset</span><span class="o">&lt;</span><span class="n">Sprite</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;CHARACTER_PORTRAIT&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">localizedSprite</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">characterPortrait</span><span class="p">.</span><span class="n">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">localizedSprite</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="c1">// Load localized audio</span>
-<span class="w">        </span><span class="n">AudioClip</span><span class="w"> </span><span class="n">localizedAudio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLocalizedAsset</span><span class="o">&lt;</span><span class="n">AudioClip</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"VOICE_GREETING"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">AudioClip</span><span class="w"> </span><span class="n">localizedAudio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLocalizedAsset</span><span class="o">&lt;</span><span class="n">AudioClip</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;VOICE_GREETING&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">localizedAudio</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">voiceAudio</span><span class="p">.</span><span class="n">clip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">localizedAudio</span><span class="p">;</span>
@@ -4128,37 +4128,37 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <span class="w">        </span><span class="c1">// Number formatting (culture-specific)</span>
 <span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1234567.89</span><span class="p">;</span>
 <span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">formattedNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatNumber</span><span class="p">(</span><span class="n">number</span><span class="p">);</span>
-<span class="w">        </span><span class="c1">// English: "1,234,567.89"</span>
-<span class="w">        </span><span class="c1">// German: "1.234.567,89"</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Number: {formattedNumber}"</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// English: &quot;1,234,567.89&quot;</span>
+<span class="w">        </span><span class="c1">// German: &quot;1.234.567,89&quot;</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Number: {formattedNumber}&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Number with custom format</span>
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">percentage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatNumber</span><span class="p">(</span><span class="mf">0.85</span><span class="p">,</span><span class="w"> </span><span class="s">"P"</span><span class="p">);</span><span class="w"> </span><span class="c1">// 85%</span>
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatNumber</span><span class="p">(</span><span class="mf">99.99</span><span class="p">,</span><span class="w"> </span><span class="s">"C"</span><span class="p">);</span><span class="w">  </span><span class="c1">// $99.99</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Percentage: {percentage}, Currency: {currency}"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">percentage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatNumber</span><span class="p">(</span><span class="mf">0.85</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;P&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// 85%</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatNumber</span><span class="p">(</span><span class="mf">99.99</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// $99.99</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Percentage: {percentage}, Currency: {currency}&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Date formatting</span>
 <span class="w">        </span><span class="n">DateTime</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">Now</span><span class="p">;</span>
 <span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">formattedDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatDateTime</span><span class="p">(</span><span class="n">now</span><span class="p">);</span>
-<span class="w">        </span><span class="c1">// English: "12/25/2024"</span>
-<span class="w">        </span><span class="c1">// German: "25.12.2024"</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Date: {formattedDate}"</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// English: &quot;12/25/2024&quot;</span>
+<span class="w">        </span><span class="c1">// German: &quot;25.12.2024&quot;</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Date: {formattedDate}&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Date with custom format</span>
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">longDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatDateTime</span><span class="p">(</span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="s">"D"</span><span class="p">);</span>
-<span class="w">        </span><span class="c1">// English: "Wednesday, December 25, 2024"</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Long Date: {longDate}"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">longDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatDateTime</span><span class="p">(</span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;D&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// English: &quot;Wednesday, December 25, 2024&quot;</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Long Date: {longDate}&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Currency formatting</span>
 <span class="w">        </span><span class="kt">decimal</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">49.99m</span><span class="p">;</span>
 <span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">formattedCurrency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatCurrency</span><span class="p">(</span><span class="n">amount</span><span class="p">);</span>
-<span class="w">        </span><span class="c1">// English (USD): "$49.99"</span>
-<span class="w">        </span><span class="c1">// Euro: "49,99 €"</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Currency: {formattedCurrency}"</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// English (USD): &quot;$49.99&quot;</span>
+<span class="w">        </span><span class="c1">// Euro: &quot;49,99 €&quot;</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Currency: {formattedCurrency}&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Currency with specific code</span>
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">euros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatCurrency</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="s">"EUR"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Euros: {euros}"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">euros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatCurrency</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;EUR&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Euros: {euros}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -4177,15 +4177,15 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <span class="w">        </span><span class="n">_localization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">ILocalizationService</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="w">        </span><span class="c1">// Get localized item name</span>
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">itemName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">$"ITEM_{itemId}_NAME"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">itemName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">$&quot;ITEM_{itemId}_NAME&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="n">itemNameText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">itemName</span><span class="p">;</span>
 
 <span class="w">        </span><span class="c1">// Get localized description with parameters</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">descParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">"damage"</span><span class="p">,</span><span class="w"> </span><span class="n">damage</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;damage&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">damage</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
 <span class="w">        </span><span class="p">};</span>
-<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">itemDesc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">$"ITEM_{itemId}_DESC"</span><span class="p">,</span><span class="w"> </span><span class="n">descParams</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">itemDesc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">$&quot;ITEM_{itemId}_DESC&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">descParams</span><span class="p">);</span>
 <span class="w">        </span><span class="n">itemDescText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">itemDesc</span><span class="p">;</span>
 
 <span class="w">        </span><span class="c1">// Format stats with localized numbers and currency</span>
@@ -4193,13 +4193,13 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">priceFormatted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">FormatCurrency</span><span class="p">((</span><span class="kt">decimal</span><span class="p">)</span><span class="n">price</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">itemStatsText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetTextFormatted</span><span class="p">(</span>
-<span class="w">            </span><span class="s">"ITEM_STATS_FORMAT"</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;ITEM_STATS_FORMAT&quot;</span><span class="p">,</span>
 <span class="w">            </span><span class="n">damageFormatted</span><span class="p">,</span>
 <span class="w">            </span><span class="n">priceFormatted</span>
 <span class="w">        </span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Load localized icon</span>
-<span class="w">        </span><span class="n">Sprite</span><span class="w"> </span><span class="n">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLocalizedAsset</span><span class="o">&lt;</span><span class="n">Sprite</span><span class="o">&gt;</span><span class="p">(</span><span class="s">$"ITEM_{itemId}_ICON"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Sprite</span><span class="w"> </span><span class="n">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLocalizedAsset</span><span class="o">&lt;</span><span class="n">Sprite</span><span class="o">&gt;</span><span class="p">(</span><span class="s">$&quot;ITEM_{itemId}_ICON&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">icon</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">itemIcon</span><span class="p">.</span><span class="n">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">icon</span><span class="p">;</span>
@@ -4213,7 +4213,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 └─&gt; Key not found in Japanese column of StringTable.csv
     └─&gt; Check fallback language: English column
         └─&gt; Key found! Return English translation
-        └─&gt; Key not found! Return "#KEY_NAME#"
+        └─&gt; Key not found! Return &quot;#KEY_NAME#&quot;
 </code></pre></div>
 <p><strong>How it works:</strong>
 1. System looks up the key in the selected language's column
@@ -4243,7 +4243,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">LocalizationEvents</span><span class="p">.</span><span class="n">LanguageChangedEvent</span><span class="w"> </span><span class="n">evt</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Language changed via event system: {evt.NewLanguage}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Language changed via event system: {evt.NewLanguage}&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">UpdateAudioLanguage</span><span class="p">(</span><span class="n">evt</span><span class="p">.</span><span class="n">NewLanguage</span><span class="p">);</span>
 <span class="w">        </span><span class="n">UpdateUILanguage</span><span class="p">(</span><span class="n">evt</span><span class="p">.</span><span class="n">NewLanguage</span><span class="p">);</span>
@@ -4300,13 +4300,13 @@ DIALOG_NPC_QUEST,I have a quest for you
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="4-handle-missing-translations-gracefully">4. Handle Missing Translations Gracefully<a class="headerlink" href="#4-handle-missing-translations-gracefully" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">"SOME_KEY"</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">&quot;SOME_KEY&quot;</span><span class="p">);</span>
 
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">StartsWith</span><span class="p">(</span><span class="s">"#"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">EndsWith</span><span class="p">(</span><span class="s">"#"</span><span class="p">))</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">StartsWith</span><span class="p">(</span><span class="s">&quot;#&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">EndsWith</span><span class="p">(</span><span class="s">&quot;#&quot;</span><span class="p">))</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// Translation missing, use fallback</span>
-<span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Default Text"</span><span class="p">;</span>
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="s">$"Translation missing for key: {text}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Default Text&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="s">$&quot;Translation missing for key: {text}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="5-test-with-pseudo-localization">5. Test With Pseudo-Localization<a class="headerlink" href="#5-test-with-pseudo-localization" title="Permanent link">&para;</a></h3>
@@ -4326,7 +4326,7 @@ UI_SETTINGS,[!!! Sëttîñgs !!!]
 <div class="highlight"><pre><span></span><code><span class="c1">// BAD - Calls GetText every frame</span>
 <span class="k">void</span><span class="w"> </span><span class="nf">Update</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">scoreText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">"UI_SCORE"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">scoreText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">&quot;UI_SCORE&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// GOOD - Updates only when language changes</span>
@@ -4338,7 +4338,7 @@ UI_SETTINGS,[!!! Sëttîñgs !!!]
 
 <span class="k">void</span><span class="w"> </span><span class="nf">UpdateScoreText</span><span class="p">(</span><span class="n">SystemLanguage</span><span class="w"> </span><span class="n">lang</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">scoreText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">"UI_SCORE"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">scoreText</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetText</span><span class="p">(</span><span class="s">&quot;UI_SCORE&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>

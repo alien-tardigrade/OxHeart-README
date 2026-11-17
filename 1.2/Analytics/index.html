@@ -2098,14 +2098,14 @@
 <div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">analytics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IAnalyticsService</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="c1">// Simple event</span>
-<span class="n">analytics</span><span class="p">.</span><span class="n">TrackEvent</span><span class="p">(</span><span class="s">"game_started"</span><span class="p">);</span>
+<span class="n">analytics</span><span class="p">.</span><span class="n">TrackEvent</span><span class="p">(</span><span class="s">&quot;game_started&quot;</span><span class="p">);</span>
 
 <span class="c1">// Event with parameters</span>
-<span class="n">analytics</span><span class="p">.</span><span class="n">TrackEvent</span><span class="p">(</span><span class="s">"level_complete"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object</span><span class="o">&gt;</span>
+<span class="n">analytics</span><span class="p">.</span><span class="n">TrackEvent</span><span class="p">(</span><span class="s">&quot;level_complete&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object</span><span class="o">&gt;</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">"level"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">"score"</span><span class="p">,</span><span class="w"> </span><span class="mi">12500</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">"time_seconds"</span><span class="p">,</span><span class="w"> </span><span class="mf">45.2</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;level&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">12500</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;time_seconds&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">45.2</span><span class="w"> </span><span class="p">}</span>
 <span class="p">});</span>
 </code></pre></div>
 <p><code>TrackEvent</code> is fire-and-forget. The backend owns batching, buffering, and transmission — your game code doesn't need to care.</p>
@@ -2130,7 +2130,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* SDK init */</span><span class="w"> </span><span class="p">}</span>
 
 <span class="w">    </span><span class="c1">// NOTE: the engine does NOT call this on a service you registered yourself.</span>
-<span class="w">    </span><span class="c1">// Call it from your own teardown - see "Lifecycle" below.</span>
+<span class="w">    </span><span class="c1">// Call it from your own teardown - see &quot;Lifecycle&quot; below.</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Shutdown</span><span class="p">()</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="cm">/* flush/teardown */</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 
@@ -2184,7 +2184,7 @@ more for analytics than for most services — a backend that batches events in m
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MyAnalyticsService</span><span class="p">();</span>
 <span class="w">    </span><span class="n">service</span><span class="p">.</span><span class="n">Initialize</span><span class="p">();</span>
 
-<span class="w">    </span><span class="c1">// RegisterManaged also enrols the service in the engine's lifecycle, so it receives</span>
+<span class="w">    </span><span class="c1">// RegisterManaged also enrols the service in the engine&#39;s lifecycle, so it receives</span>
 <span class="w">    </span><span class="c1">// LateInitialize() (safe to resolve other services) and Shutdown() on engine shutdown.</span>
 <span class="w">    </span><span class="n">serviceLocator</span><span class="p">.</span><span class="n">RegisterManaged</span><span class="o">&lt;</span><span class="n">IAnalyticsService</span><span class="o">&gt;</span><span class="p">(</span><span class="n">service</span><span class="p">);</span>
 <span class="p">}</span>

@@ -2427,7 +2427,7 @@
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">PlayerDeathEvent</span><span class="w"> </span><span class="n">eventData</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Player died at {eventData.DeathPosition} due to {eventData.CauseOfDeath}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Player died at {eventData.DeathPosition} due to {eventData.CauseOfDeath}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 <span class="c1">// Alternative: Manual registration (less common for MonoBehaviours)</span>
@@ -2455,7 +2455,7 @@
 
 <span class="cm">    public void OnGameEvent(PlayerDeathEvent eventData)</span>
 <span class="cm">    {</span>
-<span class="cm">        Debug.Log($"Player died at {eventData.DeathPosition}");</span>
+<span class="cm">        Debug.Log($&quot;Player died at {eventData.DeathPosition}&quot;);</span>
 <span class="cm">    }</span>
 <span class="cm">}</span>
 <span class="cm">*/</span>
@@ -2469,7 +2469,7 @@
 <span class="w">        </span><span class="c1">// Get a pooled event instance</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">deathEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GameEvent</span><span class="p">.</span><span class="n">GetEvent</span><span class="o">&lt;</span><span class="n">PlayerDeathEvent</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="w">        </span><span class="n">deathEvent</span><span class="p">.</span><span class="n">DeathPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">;</span>
-<span class="w">        </span><span class="n">deathEvent</span><span class="p">.</span><span class="n">CauseOfDeath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Fall damage"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">deathEvent</span><span class="p">.</span><span class="n">CauseOfDeath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Fall damage&quot;</span><span class="p">;</span>
 
 <span class="w">        </span><span class="n">GameEvent</span><span class="p">.</span><span class="n">Trigger</span><span class="p">(</span><span class="n">deathEvent</span><span class="p">);</span>
 <span class="w">        </span><span class="c1">// The event is automatically returned to the pool after triggering</span>
@@ -2489,7 +2489,7 @@
 
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">deathEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GameEvent</span><span class="p">.</span><span class="n">GetEvent</span><span class="o">&lt;</span><span class="n">PlayerDeathEvent</span><span class="o">&gt;</span><span class="p">();</span><span class="w"> </span><span class="c1">// Still use pooling</span>
 <span class="w">        </span><span class="n">deathEvent</span><span class="p">.</span><span class="n">DeathPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">;</span>
-<span class="w">        </span><span class="n">deathEvent</span><span class="p">.</span><span class="n">CauseOfDeath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Fall damage"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">deathEvent</span><span class="p">.</span><span class="n">CauseOfDeath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Fall damage&quot;</span><span class="p">;</span>
 <span class="w">        </span><span class="n">_eventManager</span><span class="p">.</span><span class="n">TriggerEvent</span><span class="p">(</span><span class="n">deathEvent</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -2559,7 +2559,7 @@
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">AudioEvents</span><span class="p">.</span><span class="n">SoundStarted</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Track</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Track</span><span class="p">.</span><span class="n">Name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Music"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Track</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Track</span><span class="p">.</span><span class="n">Name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;Music&quot;</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">ShowNowPlaying</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">AudioId</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
@@ -2573,7 +2573,7 @@
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GameEvent</span><span class="p">.</span><span class="n">GetEvent</span><span class="o">&lt;</span><span class="n">LevelConditionEvent</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="w">        </span><span class="n">conditions</span><span class="p">.</span><span class="n">Weather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Rainy"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">conditions</span><span class="p">.</span><span class="n">Weather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Rainy&quot;</span><span class="p">;</span>
 <span class="w">        </span><span class="n">conditions</span><span class="p">.</span><span class="n">DefenseModifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8f</span><span class="p">;</span><span class="w"> </span><span class="c1">// -20% defense</span>
 <span class="w">        </span><span class="n">GameEvent</span><span class="p">.</span><span class="n">Trigger</span><span class="p">(</span><span class="n">conditions</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
@@ -2628,7 +2628,7 @@
 <span class="kt">var</span><span class="w"> </span><span class="n">eventManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IEventManager</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eventManager</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Event manager not registered — enable Enable Event Manager"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Event manager not registered — enable Enable Event Manager&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>

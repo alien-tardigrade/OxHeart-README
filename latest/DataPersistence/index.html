@@ -2780,12 +2780,12 @@
 
 <span class="c1">// Access or create data</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saveSystem</span><span class="p">.</span><span class="n">GetData</span><span class="o">&lt;</span><span class="n">PlayerData</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="n">player</span><span class="p">.</span><span class="n">PlayerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hero"</span><span class="p">;</span>
+<span class="n">player</span><span class="p">.</span><span class="n">PlayerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hero&quot;</span><span class="p">;</span>
 <span class="n">player</span><span class="p">.</span><span class="n">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
 
 <span class="c1">// Save/Load</span>
-<span class="n">saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span>
-<span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span>
+<span class="n">saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span>
 </code></pre></div></p>
 <p>Note: This file reflects recent improvements to the Save System. It aligns with the current OxHeart implementation: engine-wide compression/obfuscation/encryption live in OxHeartConfig, AutoSave uses SaveConfig if present, saves use atomic writes, and the save management API is available.</p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
@@ -2872,7 +2872,7 @@
 <span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">SaveFileInfo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">ListSavesAsync</span><span class="p">();</span>
 
 <span class="c1">// Delete a save</span>
-<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">DeleteAsync</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">DeleteAsync</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span>
 
 <span class="c1">// Get the most recent save</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">latest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">GetLatestAsync</span><span class="p">();</span>
@@ -2883,8 +2883,8 @@
 <p><code>SaveFileInfo</code> provides file-level metadata (name, timestamp, size) and is separate from your game's <code>SaveMetadata</code>.</p>
 <h3 id="debounced-change-driven-saves-requestsave">Debounced Change-Driven Saves (<code>RequestSave</code>)<a class="headerlink" href="#debounced-change-driven-saves-requestsave" title="Permanent link">&para;</a></h3>
 <p>If your game saves on every player action (a move, a placement, a stat tick), calling <code>SaveGame</code>/<code>SaveGameAsync</code> per change rewrites the whole save file once per change — needless flash/SD-card wear on Steam Deck and mobile. Use <code>RequestSave</code> instead:</p>
-<div class="highlight"><pre><span></span><code><span class="n">_saveSystem</span><span class="p">.</span><span class="n">RequestSave</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span><span class="w">                </span><span class="c1">// marks the slot dirty and returns immediately</span>
-<span class="n">_saveSystem</span><span class="p">.</span><span class="n">RequestSave</span><span class="p">(</span><span class="s">"save1"</span><span class="p">,</span><span class="w"> </span><span class="n">urgent</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w">  </span><span class="c1">// a precious write (a solve, a checkpoint) — lands on the next frame</span>
+<div class="highlight"><pre><span></span><code><span class="n">_saveSystem</span><span class="p">.</span><span class="n">RequestSave</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span><span class="w">                </span><span class="c1">// marks the slot dirty and returns immediately</span>
+<span class="n">_saveSystem</span><span class="p">.</span><span class="n">RequestSave</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">urgent</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w">  </span><span class="c1">// a precious write (a solve, a checkpoint) — lands on the next frame</span>
 <span class="n">_saveSystem</span><span class="p">.</span><span class="n">FlushPendingSaves</span><span class="p">();</span><span class="w">                 </span><span class="c1">// synchronous checkpoint: every dirty slot is on disk when this returns</span>
 </code></pre></div>
 <p>How it behaves:</p>
@@ -2904,9 +2904,9 @@
 <h3 id="rolling-backup-and-automatic-restore">Rolling Backup and Automatic Restore<a class="headerlink" href="#rolling-backup-and-automatic-restore" title="Permanent link">&para;</a></h3>
 <p>Every overwrite of a save slot preserves the file's previous contents as a rolling one-deep backup next to it — <code>save1.osav</code> gets <code>save1.osav.bak</code> (the <code>.bak</code> suffix is appended to the full filename, whatever extension your protection mode uses). The first write of a slot creates no backup; each later write replaces the backup with the previous primary.</p>
 <p>On load, if the primary file fails any validation step (JSON parse, checksum, schema version), it is quarantined exactly as before — and the engine then tries the backup with the <strong>same</strong> validation. A healthy backup loads transparently, and the primary is re-minted from it; <code>LoadGame</code> returns <code>true</code> and the game never sees the failure except through the report:</p>
-<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">loaded</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LastLoadReport</span><span class="o">?.</span><span class="n">RecoveredFromBackup</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">true</span><span class="p">)</span>
-<span class="w">    </span><span class="n">ShowNotice</span><span class="p">(</span><span class="s">"Your progress was restored from a backup."</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ShowNotice</span><span class="p">(</span><span class="s">&quot;Your progress was restored from a backup.&quot;</span><span class="p">);</span>
 </code></pre></div>
 <p>Details and semantics:</p>
 <ul>
@@ -2990,7 +2990,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlayerData</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PersistableData</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// Unique identifier for this data class</span>
-<span class="w">        </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"player"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;player&quot;</span><span class="p">;</span>
 
 <span class="w">        </span><span class="c1">// Serialized fields</span>
 <span class="w">        </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">playerName</span><span class="p">;</span>
@@ -3055,7 +3055,7 @@
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">playerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">GetData</span><span class="o">&lt;</span><span class="n">PlayerData</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="w">        </span><span class="c1">// Initialize with default values if needed</span>
-<span class="w">        </span><span class="n">playerData</span><span class="p">.</span><span class="n">PlayerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hero"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">playerData</span><span class="p">.</span><span class="n">PlayerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hero&quot;</span><span class="p">;</span>
 <span class="w">        </span><span class="n">playerData</span><span class="p">.</span><span class="n">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
 <span class="w">        </span><span class="n">playerData</span><span class="p">.</span><span class="n">Position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">zero</span><span class="p">;</span>
 
@@ -3074,13 +3074,13 @@
 
 <span class="w">        </span><span class="k">try</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">// Save to "save1" slot</span>
-<span class="w">            </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Game saved successfully"</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// Save to &quot;save1&quot; slot</span>
+<span class="w">            </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Game saved successfully&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$"Save failed: {e.Message}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$&quot;Save failed: {e.Message}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -3088,25 +3088,25 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">LoadGame</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// Check if save exists before loading</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">"save1"</span><span class="p">))</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">))</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"save1"</span><span class="p">))</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">))</span>
 <span class="w">            </span><span class="p">{</span>
 <span class="w">                </span><span class="c1">// Access loaded data</span>
 <span class="w">                </span><span class="kt">var</span><span class="w"> </span><span class="n">playerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">GetData</span><span class="o">&lt;</span><span class="n">PlayerData</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="w">                </span><span class="c1">// Apply loaded values to game state</span>
 <span class="w">                </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">playerData</span><span class="p">.</span><span class="n">Position</span><span class="p">;</span>
-<span class="w">                </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Loaded player: {playerData.PlayerName}, Health: {playerData.Health}"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Loaded player: {playerData.PlayerName}, Health: {playerData.Health}&quot;</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">else</span>
 <span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Failed to load save file"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Failed to load save file&quot;</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">else</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"No save file found"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;No save file found&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -3115,12 +3115,12 @@
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">try</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGameAsync</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Game saved asynchronously"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGameAsync</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Game saved asynchronously&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$"Async save failed: {e.Message}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$&quot;Async save failed: {e.Message}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -3154,15 +3154,15 @@
 <h3 id="save-slots">Save Slots<a class="headerlink" href="#save-slots" title="Permanent link">&para;</a></h3>
 <p>The system supports multiple save files:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Save to different slots</span>
-<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"quicksave"</span><span class="p">);</span>
-<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
-<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"autosave"</span><span class="p">);</span>
+<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;quicksave&quot;</span><span class="p">);</span>
+<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
+<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;autosave&quot;</span><span class="p">);</span>
 
 <span class="c1">// Load from specific slot</span>
-<span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 
 <span class="c1">// Check if a save exists</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">"quicksave"</span><span class="p">))</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">&quot;quicksave&quot;</span><span class="p">))</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// Save exists</span>
 <span class="p">}</span>
@@ -3173,7 +3173,7 @@
 <div class="highlight"><pre><span></span><code>Auto Save Settings:
 ├─ Auto Save Enabled: true
 ├─ Auto Save Interval: 300 (seconds)
-├─ Auto Save Slot: "autosave"
+├─ Auto Save Slot: &quot;autosave&quot;
 └─ Restrict Auto Save To Gameplay: true
 </code></pre></div>
 <p>Auto-save starts automatically when the service initializes (if enabled in config). Use <code>DefaultSaveConfig</code> at <code>Resources/Configs/DefaultSaveConfig.asset</code> so AutoSave can auto-discover settings.</p>
@@ -3276,7 +3276,7 @@
 <span class="k">async</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">QuickSaveWithToast</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_quickSave</span><span class="p">.</span><span class="n">QuickSaveAsync</span><span class="p">();</span><span class="w">      </span><span class="c1">// returns the slot name written</span>
-<span class="w">    </span><span class="n">ShowToast</span><span class="p">(</span><span class="s">$"Saved to {slot}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ShowToast</span><span class="p">(</span><span class="s">$&quot;Saved to {slot}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The <code>void</code> methods still behave exactly as before — they now delegate to the awaitable versions and swallow-and-log any failure; only the awaitable methods surface exceptions to you. A quick save is written immediately: it is not affected by the <code>RequestSave</code> write-debounce.</p>
@@ -3346,10 +3346,10 @@
 <p>Changing <code>encryptionKeySeed</code> changes the derived key, so <strong>existing obfuscated saves would normally
 be quarantined</strong> (they no longer decode). To rotate safely, keep the old seed as a legacy key:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// OxHeartConfig</span>
-<span class="n">encryptionKeySeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"games.mystudio.mygame.v2"</span><span class="p">;</span><span class="w">     </span><span class="c1">// the NEW seed</span>
+<span class="n">encryptionKeySeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;games.mystudio.mygame.v2&quot;</span><span class="p">;</span><span class="w">     </span><span class="c1">// the NEW seed</span>
 <span class="n">legacyEncryptionKeySeeds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w">          </span><span class="c1">// previous seeds, newest first</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="s">"games.mystudio.mygame.v1"</span><span class="p">,</span><span class="w">                      </span><span class="c1">// the OLD seed</span>
+<span class="w">    </span><span class="s">&quot;games.mystudio.mygame.v1&quot;</span><span class="p">,</span><span class="w">                      </span><span class="c1">// the OLD seed</span>
 <span class="p">};</span>
 </code></pre></div>
 <p>On load, the deobfuscator tries the current key first, then each legacy seed. A save that only
@@ -3359,13 +3359,13 @@ no key are still quarantined exactly as before. This applies to the <strong>obfu
 list can also carry the pre-1.0 internal salt if you shipped an rc-line build without a seed. There
 is no automatic migration for the AES-encrypted path.</p>
 <p><strong>Obfuscation</strong> — automatic when enabled; no extra code at save sites:</p>
-<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGameAsync</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span><span class="w">  </span><span class="c1">// writes save1.osav</span>
-<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGameAsync</span><span class="p">(</span><span class="s">"save1"</span><span class="p">);</span><span class="w">  </span><span class="c1">// auto-detects .osav / .esave / .sav</span>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGameAsync</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// writes save1.osav</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGameAsync</span><span class="p">(</span><span class="s">&quot;save1&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// auto-detects .osav / .esave / .sav</span>
 </code></pre></div>
 <p>Direct service access (advanced):</p>
 <div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">obfuscation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IObfuscationService</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">obfuscated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obfuscation</span><span class="p">.</span><span class="n">Obfuscate</span><span class="p">(</span><span class="n">plainText</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">restored</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obfuscation</span><span class="p">.</span><span class="n">Deobfuscate</span><span class="p">(</span><span class="n">obfuscated</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">obfuscated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obfuscation</span><span class="p">.</span><span class="n">Obfuscate</span><span class="p">(</span><span class="n">plainText</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">restored</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obfuscation</span><span class="p">.</span><span class="n">Deobfuscate</span><span class="p">(</span><span class="n">obfuscated</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">);</span>
 </code></pre></div>
 <p><strong>Encryption</strong> — enable <code>encryptSaveFiles</code> in <code>OxHeartConfig</code>. Keys come from <code>SecureKeyProvider</code>, derived from your <code>encryptionKeySeed</code> (set a unique per-game seed — see the note above). <strong>Never commit production keys/seeds</strong> — inject via CI/environment at build time.</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Keys are wired by ConfigurableServiceInitializer from OxHeartConfig</span>
@@ -3424,12 +3424,12 @@ is no automatic migration for the AES-encrypted path.</p>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">SaveBeginEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Save starting for slot: {e.SaveSlot}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Save starting for slot: {e.SaveSlot}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">SaveCompleteEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Save completed for slot: {e.SaveSlot}, Success: {e.Success}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Save completed for slot: {e.SaveSlot}, Success: {e.Success}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3505,7 +3505,7 @@ is no automatic migration for the AES-encrypted path.</p>
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">ISaveSystem</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">;</span>
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">IQuickSaveService</span><span class="w"> </span><span class="n">_quickSaveService</span><span class="p">;</span>
 
-<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">defaultSlot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"save1"</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">defaultSlot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;save1&quot;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">event</span><span class="w"> </span><span class="n">Action</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">OnSaveCompleted</span><span class="p">;</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">event</span><span class="w"> </span><span class="n">Action</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">OnLoadCompleted</span><span class="p">;</span>
@@ -3546,7 +3546,7 @@ is no automatic migration for the AES-encrypted path.</p>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$"Error saving to slot {slotName}: {e.Message}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$&quot;Error saving to slot {slotName}: {e.Message}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -3554,7 +3554,7 @@ is no automatic migration for the AES-encrypted path.</p>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="n">slotName</span><span class="p">))</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="s">$"No save file found in slot: {slotName}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="s">$&quot;No save file found in slot: {slotName}&quot;</span><span class="p">);</span>
 <span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
@@ -3565,7 +3565,7 @@ is no automatic migration for the AES-encrypted path.</p>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">else</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$"Failed to load from slot: {slotName}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">$&quot;Failed to load from slot: {slotName}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">success</span><span class="p">;</span>
@@ -3575,7 +3575,7 @@ is no automatic migration for the AES-encrypted path.</p>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">// Implementation would depend on additional methods in SaveSystem</span>
 <span class="w">        </span><span class="c1">// This is just a conceptual example</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"save1"</span><span class="p">,</span><span class="w"> </span><span class="s">"save2"</span><span class="p">,</span><span class="w"> </span><span class="s">"quicksave"</span><span class="p">,</span><span class="w"> </span><span class="s">"autosave"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;save1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;save2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;quicksave&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;autosave&quot;</span><span class="w"> </span><span class="p">};</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">UpdateAllData</span><span class="p">()</span>
@@ -3611,12 +3611,12 @@ is no automatic migration for the AES-encrypted path.</p>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">SaveBeginEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Starting save to slot: {e.SaveSlot}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Starting save to slot: {e.SaveSlot}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnGameEvent</span><span class="p">(</span><span class="n">SaveCompleteEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Save {(e.Success ? "</span><span class="n">succeeded</span><span class="s">" : "</span><span class="n">failed</span><span class="s">")} for slot: {e.SaveSlot}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Save {(e.Success ? &quot;</span><span class="n">succeeded</span><span class="s">&quot; : &quot;</span><span class="n">failed</span><span class="s">&quot;)} for slot: {e.SaveSlot}&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Success</span><span class="p">)</span><span class="w"> </span><span class="n">OnSaveCompleted</span><span class="o">?.</span><span class="n">Invoke</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">SaveSlot</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>

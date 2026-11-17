@@ -3191,7 +3191,7 @@
 
 
 <h1 id="oxheart-documentation">OxHeart Documentation<a class="headerlink" href="#oxheart-documentation" title="Permanent link">&para;</a></h1>
-<p><strong>Version <code>1.2.0</code></strong> — see the <a href="CHANGELOG/">Changelog</a> for what changed.</p>
+<p><strong>Version <code>1.2.2</code></strong> — see the <a href="CHANGELOG/">Changelog</a> for what changed.</p>
 <p>Welcome to the complete documentation for OxHeart - a comprehensive, modular Unity game engine framework.</p>
 <h2 id="quick-links">Quick Links<a class="headerlink" href="#quick-links" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3498,18 +3498,18 @@ Singleton bases, Counter, LRUCache, logger helpers, and color extensions</p>
 <span class="w">        </span><span class="n">_initialized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
 
 <span class="w">        </span><span class="c1">// Use services</span>
-<span class="w">        </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/MainTheme"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/MainTheme&quot;</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Load saved game if exists</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">"autosave"</span><span class="p">))</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">&quot;autosave&quot;</span><span class="p">))</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"autosave"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;autosave&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnTimeout</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Services failed to initialize!"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Services failed to initialize!&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3562,7 +3562,7 @@ Singleton bases, Counter, LRUCache, logger helpers, and color extensions</p>
 <hr />
 <h2 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h2>
 <p>See <strong><a href="CHANGELOG/">CHANGELOG.md</a></strong> for detailed version history.</p>
-<p><strong>Current package version:</strong> <code>1.2.0</code> — see the <a href="CHANGELOG/">Changelog</a>.</p>
+<p><strong>Current package version:</strong> <code>1.2.2</code> — see the <a href="CHANGELOG/">Changelog</a>.</p>
 <hr />
 <h2 id="support-and-resources">Support and Resources<a class="headerlink" href="#support-and-resources" title="Permanent link">&para;</a></h2>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>

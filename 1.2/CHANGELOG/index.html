@@ -1860,6 +1860,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#122-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.2] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.2] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#121-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.1] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.1] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#120-2026-09-07" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1905,7 +1961,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1966,7 +2022,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2046,6 +2102,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#122-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.2] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.2] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#121-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.1] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.1] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#120-2026-09-07" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2091,7 +2203,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2152,7 +2264,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2210,6 +2322,16 @@
 <p>All notable changes to the OxHeart package will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2 id="122-2026-11-15">[1.2.2] - 2026-11-15<a class="headerlink" href="#122-2026-11-15" title="Permanent link">&para;</a></h2>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Setup Wizard no longer turns on Addressables in a project that has none set up.</strong> The wizard created its <code>DefaultResourceManagementConfig</code> with <code>enableAddressables</code> on (the field's code default), unlike the shipped default config, which ships it off. In a fresh project with the Addressables package installed but no Addressables groups yet, pressing Play after running the wizard logged three red Addressables errors ("RuntimeData is null", "Unable to load runtime data", "Invalid path in TextDataProvider") on every boot, even though assets loaded fine from Resources. The wizard now enables Addressables only when the project already has Addressables settings, the same test Validate Dependencies uses, and says so on the Create Assets step when it leaves it off. An existing config you choose to keep is never changed. <strong>If you already ran the wizard</strong> and see those errors: either create Addressables groups (<strong>Window ▸ Asset Management ▸ Addressables ▸ Groups</strong>) or set <code>enableAddressables</code> to off on your <code>DefaultResourceManagementConfig</code>. Editor tooling only — no runtime behaviour, public API, or serialized data changed.</li>
+</ul>
+<h2 id="121-2026-11-15">[1.2.1] - 2026-11-15<a class="headerlink" href="#121-2026-11-15" title="Permanent link">&para;</a></h2>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Validate Dependencies now actually finds your service registrars.</strong> The dependency checker's external-registrar scan looked for a <em>static</em> class exposing a public static <code>RegisterServices(IServiceLocator, object)</code>. No registrar can have that shape — <code>IServiceRegistrar</code> declares an <strong>instance</strong> <code>RegisterServices(IServiceLocator, ServiceConfiguration)</code> — so the scan matched nothing in any project, always reported "No external service registrars found", and told you that was normal. A project with several working registrars got the same clean bill of health as one whose registrars were broken. The scan now mirrors <code>ConfigurableServiceInitializer</code>'s own discovery filter (concrete, non-interface types implementing <code>IServiceRegistrar</code>), so the report lists what the engine will actually construct and run, and tolerates a partially loadable assembly instead of skipping it wholesale. Editor tooling only — no runtime behaviour, public API, or serialized data changed. <strong>Migration note: none.</strong></li>
+</ul>
 <h2 id="120-2026-09-07">[1.2.0] - 2026-09-07<a class="headerlink" href="#120-2026-09-07" title="Permanent link">&para;</a></h2>
 <h3 id="release-summary">Release Summary<a class="headerlink" href="#release-summary" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2236,7 +2358,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><strong>Reduced logging work on disabled and emitted paths.</strong> Dynamic game-state transition messages are gated with <code>OxLogger.IsEnabled</code>, the Unity console sink reuses a thread-local formatter, and the file sink uses constant names for normal log levels/channels while preserving fallback formatting for flags and unknown values.</li>
 </ul>
 <p><em>No public API, save format, serialized contract, dependency, or default behavior changed. <strong>Migration note: none.</strong></em></p>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>EventStopListening</code> no longer throws when the engine is already torn down.</strong> Unsubscribing ran through a guard that threw <code>InvalidOperationException: EventRegister not initialized</code> whenever the cached <code>ServiceLocator</code> was absent — which happens routinely at teardown, because Unity gives no ordering guarantee between a MonoBehaviour's <code>OnDestroy</code> and the engine's shutdown, and the cache is deliberately cleared on every Play-enter for Fast Enter Play Mode safety. Every unsubscribe therefore had to be wrapped in a guard or a <code>try</code>/<code>catch</code>, and any that was not produced a red exception on stop — for a cleanup call with nothing left to clean up. <code>EventStopListening</code> now returns silently when there is no bus, on the same reasoning that makes removing an absent dictionary key a no-op. <strong><code>EventStartListening</code> still throws, deliberately:</strong> a caller that believes it subscribed and silently receives nothing is the harder bug to find. See ADR-027. <strong>Migration note: none</strong> — code that previously guarded its unsubscribe keeps working unchanged; the guard is simply no longer required.</li>
 <li><strong>Save config cross-validation at init.</strong> <code>ImprovedGameInitializer</code> now cross-checks <code>OxHeartConfig</code> save flags (<code>compressSaveFiles</code>, <code>encryptSaveFiles</code>) against the corresponding <code>ServiceConfiguration</code> service toggles at startup, catching mismatches (e.g. compression flag enabled but Compression Service disabled) at init instead of on the first save I/O mid-session. The check is skipped entirely when <code>EnableDataPersistenceService</code> is <code>false</code>, so a project that never saves is not warned about save settings it does not use. It also surfaces via the editor Validate Setup context menu, Setup Wizard, and Dependency Checker.</li>
@@ -2297,7 +2419,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><strong>Default notification toast presenter (<code>NotificationPresenter</code>).</strong> A drop-in, sample-adjacent MonoBehaviour that renders <code>INotificationService</code> notifications as stacked, priority-coloured toasts — so buyers see notifications on screen without building UI first. Add it to any GameObject in an initialized scene (Notification + Event services enabled) and it builds its own uGUI canvas at runtime; no prefab or scene wiring required. It is a pure view: the notification service owns expiry/dismissal (and already never auto-dismisses Critical or persistent notifications), so the presenter runs <strong>no timers of its own</strong> — it adds a toast on <code>NotificationSent</code> and removes it on <code>NotificationExpired</code>/<code>NotificationDismissed</code>, honouring stacking, a configurable <code>MaxVisibleToasts</code>, priority ordering, and persistence. It lives in the <code>OxHeart-Samples</code> assembly; the engine core gains no dependency on it, and the NotificationSystem sample now spawns it automatically. <strong>Migration note: none — additive.</strong></li>
 <li><strong>Third-Party Notices generator (editor tooling) + display sample.</strong> New editor tools under <code>Tools &gt; OxHeart &gt; Legal/</code> that scan resolved UPM packages, read each package's license file (<code>LICENSE.md</code> / <code>LICENSE.txt</code> / <code>LICENSE</code> / <code>Third Party Notices.md</code>), merge them with a buyer-curated text file, and write a consolidated <code>THIRD_PARTY_NOTICES.txt</code> (default output: <code>Assets/StreamingAssets/THIRD_PARTY_NOTICES.txt</code>). A committed <code>ThirdPartyNoticesManifest</code> ScriptableObject holds paths, product name, exclude / force-include lists, and two <strong>opt-in</strong> build flags (<code>RegenerateOnBuild</code>, <code>ValidateOnBuild</code> — both off by default so the engine is never hostile-by-default). The Package Manifest window exposes one checkbox per package whose state mirrors the generator's include decision. This is editor tooling only (like the Setup Wizard) — no runtime service, no <code>ServiceConfiguration</code> toggle. Ships with the <strong>Third-Party Notices</strong> uGUI sample (<code>Samples/ThirdPartyNotices/</code>) that loads the generated file from StreamingAssets cross-platform and displays it in a scroll view, plus a click-and-run <code>ThirdPartyNotices.unity</code> scene (camera + component; no engine initializer). Docs carry an explicit "convenience tool, not legal advice — you own your attribution obligations" disclaimer. See the Third-Party Notices documentation. <strong>Migration note: none — additive.</strong></li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>The Data Persistence sample silently saved <code>0</code> when a numeric field held non-numeric text.</strong> Typing something like <code>abc</code> into <strong>Level</strong> or <strong>Gold</strong> fell through a <code>TryParse</code>-or-zero helper, so the save reported success while the value read <code>0</code> — indistinguishable from the save system having dropped it. The sample now says so: the status line names the offending field and its rejected text, and a warning goes to the console. <code>0</code> is still stored so <strong>Save</strong> never blocks, and an empty field stays a quiet <code>0</code> (that is the ordinary "nothing typed yet" case, not a mistake). No engine change — the save system stored exactly the value it was handed; only the sample's input handling was silent about coercing it.</li>
 <li><strong>The Scene Management sample gave no hint that an Addressable scene's <em>address</em> must match the key.</strong> Ticking <strong>Addressable</strong> on a scene makes Unity default its address to the full asset path (<code>Assets/…/Scenes/SceneTransitionA.unity</code>), but <code>LoadSceneAsync</code> is called with the key <code>SceneTransitionA</code> — so the Addressables load path failed with nothing explaining why. <code>ISceneService</code> itself now returns an actionable error instead of a bare "not found": a failed <code>SceneSource.Addressables</code> load names the exact address the scene needs and warns that Unity's default address (the full asset path) will never match, and a failed <code>SceneSource.BuildSettings</code> load points at <strong>File &gt; Build Settings</strong>. The sample's own failure message names the address too, and the Scene Management guide states the rule for your own scenes — including the wrinkle that <code>SceneSource.Auto</code> hides the mismatch by design (its Addressables probe is silent, so a wrongly-addressed scene quietly falls back to Build Settings and looks like it worked). Diagnostic text only — <code>SceneLoadResult.Success</code>, the failure conditions, and every API signature are unchanged.</li>

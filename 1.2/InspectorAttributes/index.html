@@ -2078,7 +2078,7 @@ inspector extension required.</p>
 <span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">GameObject</span><span class="w"> </span><span class="n">prefab</span><span class="p">;</span>
 <span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">waveSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 
-<span class="w">    </span><span class="na">[OxButton("Spawn Wave")]</span>
+<span class="w">    </span><span class="na">[OxButton(&quot;Spawn Wave&quot;)]</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SpawnWave</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">waveSize</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
@@ -2088,7 +2088,7 @@ inspector extension required.</p>
 <span class="w">    </span><span class="na">[OxButton]</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ClearAll</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// Method name is nicified automatically: "Clear All"</span>
+<span class="w">        </span><span class="c1">// Method name is nicified automatically: &quot;Clear All&quot;</span>
 <span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">enemy</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">FindObjectsByType</span><span class="o">&lt;</span><span class="n">Enemy</span><span class="o">&gt;</span><span class="p">(</span><span class="n">FindObjectsSortMode</span><span class="p">.</span><span class="n">None</span><span class="p">))</span>
 <span class="w">            </span><span class="n">Destroy</span><span class="p">(</span><span class="n">enemy</span><span class="p">.</span><span class="n">gameObject</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>

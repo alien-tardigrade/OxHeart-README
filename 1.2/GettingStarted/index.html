@@ -3466,8 +3466,8 @@ and Physics modules are declared too and are present in a normal Unity 6 project
 <li>Name it: <code>ResourcePathConfig</code></li>
 <li>Configure paths in Inspector:</li>
 </ol>
-<div class="highlight"><pre><span></span><code>Engine Resource Root: ""              &lt;-- Empty for game projects
-Configs Path: "Configs/"              &lt;-- Where your configs live
+<div class="highlight"><pre><span></span><code>Engine Resource Root: &quot;&quot;              &lt;-- Empty for game projects
+Configs Path: &quot;Configs/&quot;              &lt;-- Where your configs live
 </code></pre></div>
 <h3 id="step-45-create-your-entry-scene">Step 4.5: Create Your Entry Scene<a class="headerlink" href="#step-45-create-your-entry-scene" title="Permanent link">&para;</a></h3>
 <p>This is the first scene that loads when your game starts. You can name it anything (Boot, Init, Main, etc.).</p>
@@ -3492,7 +3492,7 @@ Configs Path: "Configs/"              &lt;-- Where your configs live
 <p>The "Boot" scene is simply your game's entry point - the first scene that loads. There's nothing special about it from the engine's perspective. It's where you place the <code>ImprovedGameInitializer</code> to start the engine.</p>
 <h3 id="scene-hierarchy">Scene Hierarchy<a class="headerlink" href="#scene-hierarchy" title="Permanent link">&para;</a></h3>
 <p>Your entry scene should look like this:</p>
-<div class="highlight"><pre><span></span><code>Your Entry Scene (e.g., "Boot", "Init", "Main")
+<div class="highlight"><pre><span></span><code>Your Entry Scene (e.g., &quot;Boot&quot;, &quot;Init&quot;, &quot;Main&quot;)
 ├── EngineInitializer           [ImprovedGameInitializer component]
 ├── Main Camera                 [AudioListener component]
 └── EventSystem                 [For UI - optional]
@@ -3559,17 +3559,17 @@ Configs Path: "Configs/"              &lt;-- Where your configs live
 <span class="w">        </span><span class="n">_eventManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IEventManager</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="w">        </span><span class="n">_isInitialized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
 
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Game ready!"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Game ready!&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnServicesTimeout</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Services failed to initialize!"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Services failed to initialize!&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">void</span><span class="w"> </span><span class="nf">Update</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// Guard against using services before they're ready</span>
+<span class="w">        </span><span class="c1">// Guard against using services before they&#39;re ready</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_isInitialized</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
 
 <span class="w">        </span><span class="c1">// Your game logic here</span>
@@ -3586,15 +3586,15 @@ Configs Path: "Configs/"              &lt;-- Where your configs live
 <h3 id="monobehaviour-extensions-shortcuts">MonoBehaviour Extensions (Shortcuts)<a class="headerlink" href="#monobehaviour-extensions-shortcuts" title="Permanent link">&para;</a></h3>
 <p>OxHeart provides extension methods for common operations:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Audio (requires AudioService enabled)</span>
-<span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/Click"</span><span class="p">);</span>
-<span class="k">this</span><span class="p">.</span><span class="n">PlaySoundAtPosition</span><span class="p">(</span><span class="s">"Audio/Explosion"</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/Click&quot;</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">PlaySoundAtPosition</span><span class="p">(</span><span class="s">&quot;Audio/Explosion&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">);</span>
 
 <span class="c1">// Object Pooling (requires ObjectPoolService enabled)</span>
 <span class="n">GameObject</span><span class="w"> </span><span class="n">enemy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">Spawn</span><span class="p">(</span><span class="n">enemyPrefab</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">rotation</span><span class="p">);</span>
 <span class="k">this</span><span class="p">.</span><span class="n">Despawn</span><span class="p">(</span><span class="n">enemy</span><span class="p">);</span>
 
 <span class="c1">// Delayed calls</span>
-<span class="k">this</span><span class="p">.</span><span class="n">DelayedCall</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"After 2 seconds"</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">DelayedCall</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;After 2 seconds&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">);</span>
 </code></pre></div>
 <blockquote>
 <p><strong>Event listening is not a plain MonoBehaviour shortcut.</strong> <code>EventStartListening&lt;T&gt;()</code> / <code>EventStopListening&lt;T&gt;()</code> are extension methods on <code>IEventListener&lt;T&gt;</code>, not on <code>MonoBehaviour</code>, so they only compile from a type that implements that interface — e.g. <code>public class GameOverUI : MonoBehaviour, IEventListener&lt;PlayerDiedEvent&gt;</code>. Inside such a type you can call <code>this.EventStartListening&lt;PlayerDiedEvent&gt;();</code>. See the event-listening example later in this guide.</p>
@@ -3612,11 +3612,11 @@ Configs Path: "Configs/"              &lt;-- Where your configs live
 3. Place in: <code>Assets/Resources/Configs/</code></p>
 <p><strong>Audio Config Settings:</strong>
 <div class="highlight"><pre><span></span><code>Tracks:
-├── Track: "Music"   | Volume: 1.0 | Mute: false
-├── Track: "SFX"     | Volume: 1.0 | Mute: false
-└── Track: "UI"      | Volume: 1.0 | Mute: false
-└── Track: "Voice"   | Volume: 1.0 | Mute: false
-└── Track: "Ambient"   | Volume: 1.0 | Mute: false
+├── Track: &quot;Music&quot;   | Volume: 1.0 | Mute: false
+├── Track: &quot;SFX&quot;     | Volume: 1.0 | Mute: false
+└── Track: &quot;UI&quot;      | Volume: 1.0 | Mute: false
+└── Track: &quot;Voice&quot;   | Volume: 1.0 | Mute: false
+└── Track: &quot;Ambient&quot;   | Volume: 1.0 | Mute: false
 
 Pool Settings:
 ├── Use Object Pooling: true
@@ -3625,10 +3625,10 @@ Pool Settings:
 </code></pre></div></p>
 <p><strong>Usage:</strong>
 <div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">audioService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IAudioService</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="n">audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/MySound"</span><span class="p">);</span>
+<span class="n">audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/MySound&quot;</span><span class="p">);</span>
 
 <span class="c1">// Or use extension</span>
-<span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/MySound"</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/MySound&quot;</span><span class="p">);</span>
 </code></pre></div></p>
 <hr />
 <h3 id="save-system">Save System<a class="headerlink" href="#save-system" title="Permanent link">&para;</a></h3>
@@ -3644,9 +3644,9 @@ Pool Settings:
 3. Place in: <code>Assets/Resources/Configs/</code></p>
 <p><strong>Save Config Settings:</strong>
 <div class="highlight"><pre><span></span><code>Save Settings (SaveConfig):
-├── Default Save Slot: "save1"
-├── Quick Save Slot: "quicksave"
-├── Auto Save Slot: "autosave"
+├── Default Save Slot: &quot;save1&quot;
+├── Quick Save Slot: &quot;quicksave&quot;
+├── Auto Save Slot: &quot;autosave&quot;
 ├── Max Save Slots: 10
 └── Auto Save Interval: 300
 
@@ -3658,7 +3658,7 @@ Note: save directory and file extensions are configured on OxHeartConfig, not Sa
 <span class="na">[Serializable]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlayerSaveData</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PersistableData</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"player"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;player&quot;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100f</span><span class="p">;</span>
@@ -3674,12 +3674,12 @@ Note: save directory and file extensions are configured on OxHeartConfig, not Sa
 <span class="n">playerData</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">;</span>
 
 <span class="c1">// Save</span>
-<span class="n">saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="n">saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 
 <span class="c1">// Load</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">))</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">))</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">loadedData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saveSystem</span><span class="p">.</span><span class="n">GetData</span><span class="o">&lt;</span><span class="n">PlayerSaveData</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="w">    </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loadedData</span><span class="p">.</span><span class="n">position</span><span class="p">;</span>
 <span class="p">}</span>
@@ -3707,8 +3707,8 @@ Use Unity's Input System package directly for input actions.</p>
 
 <span class="w">    </span><span class="k">void</span><span class="w"> </span><span class="nf">OnEnable</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actions</span><span class="p">.</span><span class="n">FindActionMap</span><span class="p">(</span><span class="s">"Player"</span><span class="p">,</span><span class="w"> </span><span class="n">throwIfNotFound</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
-<span class="w">        </span><span class="n">_move</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">FindAction</span><span class="p">(</span><span class="s">"Move"</span><span class="p">,</span><span class="w"> </span><span class="n">throwIfNotFound</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actions</span><span class="p">.</span><span class="n">FindActionMap</span><span class="p">(</span><span class="s">&quot;Player&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">throwIfNotFound</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+<span class="w">        </span><span class="n">_move</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">FindAction</span><span class="p">(</span><span class="s">&quot;Move&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">throwIfNotFound</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
 <span class="w">        </span><span class="n">player</span><span class="p">.</span><span class="n">Enable</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -3728,7 +3728,7 @@ Use Unity's Input System package directly for input actions.</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Spawn from pool</span>
 <span class="n">GameObject</span><span class="w"> </span><span class="n">bullet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">Spawn</span><span class="p">(</span><span class="n">bulletPrefab</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">rotation</span><span class="p">);</span>
 
-<span class="c1">// Return to pool (don't use Destroy!)</span>
+<span class="c1">// Return to pool (don&#39;t use Destroy!)</span>
 <span class="k">this</span><span class="p">.</span><span class="n">Despawn</span><span class="p">(</span><span class="n">bullet</span><span class="p">);</span>
 
 <span class="c1">// Pre-warm pool</span>
@@ -3759,11 +3759,11 @@ UI_SETTINGS,Main Menu,Settings,Paramètres,Einstellungen
 <span class="kt">var</span><span class="w"> </span><span class="n">locService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">ILocalizationService</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="c1">// Canonical pattern: build a LocString (table + key) and Format it.</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">locService</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"UI_PLAY"</span><span class="p">));</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">locService</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UI_PLAY&quot;</span><span class="p">));</span>
 <span class="n">locService</span><span class="p">.</span><span class="n">SetLanguage</span><span class="p">(</span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">French</span><span class="p">);</span>
 
-<span class="c1">// Plurals: "5 items" (English), "5 objets" (French)</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">plural</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">locService</span><span class="p">.</span><span class="n">GetPluralText</span><span class="p">(</span><span class="s">"ITEM_COUNT"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="c1">// Plurals: &quot;5 items&quot; (English), &quot;5 objets&quot; (French)</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">plural</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">locService</span><span class="p">.</span><span class="n">GetPluralText</span><span class="p">(</span><span class="s">&quot;ITEM_COUNT&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
 
 <span class="c1">// RTL detection</span>
 <span class="kt">bool</span><span class="w"> </span><span class="n">isRTL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">locService</span><span class="p">.</span><span class="n">IsCurrentLanguageRTL</span><span class="p">;</span>
@@ -3793,10 +3793,10 @@ tick driver at runtime so timers/scheduler update automatically.</p>
 <span class="n">timeService</span><span class="p">.</span><span class="n">SetTimeScale</span><span class="p">(</span><span class="mf">0.5f</span><span class="p">);</span>
 
 <span class="c1">// Timers</span>
-<span class="n">timeService</span><span class="p">.</span><span class="n">CreateTimer</span><span class="p">(</span><span class="mf">5f</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Timer done!"</span><span class="p">)).</span><span class="n">Start</span><span class="p">();</span>
+<span class="n">timeService</span><span class="p">.</span><span class="n">CreateTimer</span><span class="p">(</span><span class="mf">5f</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Timer done!&quot;</span><span class="p">)).</span><span class="n">Start</span><span class="p">();</span>
 
 <span class="c1">// Delayed call extension</span>
-<span class="k">this</span><span class="p">.</span><span class="n">DelayedCall</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Delayed!"</span><span class="p">),</span><span class="w"> </span><span class="mf">2f</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">DelayedCall</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Delayed!&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">2f</span><span class="p">);</span>
 </code></pre></div></p>
 <hr />
 <h3 id="game-state-manager">Game State Manager<a class="headerlink" href="#game-state-manager" title="Permanent link">&para;</a></h3>
@@ -3839,8 +3839,8 @@ tick driver at runtime so timers/scheduler update automatically.</p>
 </code></pre></div></p>
 <p><strong>Usage:</strong>
 <div class="highlight"><pre><span></span><code><span class="k">this</span><span class="p">.</span><span class="n">SendNotification</span><span class="p">(</span>
-<span class="w">    </span><span class="s">"Achievement Unlocked!"</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"You defeated your first enemy"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;Achievement Unlocked!&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;You defeated your first enemy&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="n">NotificationCategory</span><span class="p">.</span><span class="n">Achievement</span>
 <span class="p">);</span>
 </code></pre></div></p>
@@ -3876,7 +3876,7 @@ Always unsubscribe listeners in <code>OnDisable</code>/<code>OnDestroy</code> to
 <span class="kt">var</span><span class="w"> </span><span class="n">audioService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IAudioService</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="c1">// 3. Use the service</span>
-<span class="n">audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/Click"</span><span class="p">);</span>
+<span class="n">audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/Click&quot;</span><span class="p">);</span>
 </code></pre></div></p>
 <h3 id="configuration-driven-design">Configuration-Driven Design<a class="headerlink" href="#configuration-driven-design" title="Permanent link">&para;</a></h3>
 <p>OxHeart uses ScriptableObjects for configuration:</p>
@@ -3926,20 +3926,20 @@ Always unsubscribe listeners in <code>OnDisable</code>/<code>OnDestroy</code> to
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">ServiceAwaiter</span><span class="p">.</span><span class="n">WaitForServices</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"=== OxHeart Test ==="</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;=== OxHeart Test ===&quot;</span><span class="p">);</span>
 
 <span class="w">            </span><span class="c1">// Test EventManager</span>
 <span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IEventManager</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"EventManager: {(events != null ? "</span><span class="n">OK</span><span class="s">" : "</span><span class="n">FAIL</span><span class="s">")}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;EventManager: {(events != null ? &quot;</span><span class="n">OK</span><span class="s">&quot; : &quot;</span><span class="n">FAIL</span><span class="s">&quot;)}&quot;</span><span class="p">);</span>
 
 <span class="w">            </span><span class="c1">// Test other services you enabled</span>
 <span class="w">            </span><span class="c1">// var audio = ServiceLocator.Instance.Get&lt;IAudioService&gt;();</span>
-<span class="w">            </span><span class="c1">// Debug.Log($"AudioService: {(audio != null ? "OK" : "FAIL")}");</span>
+<span class="w">            </span><span class="c1">// Debug.Log($&quot;AudioService: {(audio != null ? &quot;OK&quot; : &quot;FAIL&quot;)}&quot;);</span>
 
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"=== Test Complete ==="</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;=== Test Complete ===&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">},</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Services failed to initialize!"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">&quot;Services failed to initialize!&quot;</span><span class="p">);</span>
 <span class="w">        </span><span class="p">});</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -4052,7 +4052,7 @@ Always unsubscribe listeners in <code>OnDisable</code>/<code>OnDestroy</code> to
 <span class="w">    </span><span class="n">ServiceAwaiter</span><span class="p">.</span><span class="n">WaitForServices</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">UseServices</span><span class="p">,</span><span class="w"> </span><span class="n">OnFail</span><span class="p">);</span>
 </code></pre></div>
 <h3 id="common-extensions">Common Extensions<a class="headerlink" href="#common-extensions" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"path"</span><span class="p">);</span><span class="w">           </span><span class="c1">// Audio</span>
+<div class="highlight"><pre><span></span><code><span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;path&quot;</span><span class="p">);</span><span class="w">           </span><span class="c1">// Audio</span>
 <span class="k">this</span><span class="p">.</span><span class="n">Spawn</span><span class="p">(</span><span class="n">prefab</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">rot</span><span class="p">);</span><span class="w">     </span><span class="c1">// Pool</span>
 <span class="k">this</span><span class="p">.</span><span class="n">Despawn</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span><span class="w">                </span><span class="c1">// Pool</span>
 <span class="k">this</span><span class="p">.</span><span class="n">EventStartListening</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span><span class="w">    </span><span class="c1">// Events</span>

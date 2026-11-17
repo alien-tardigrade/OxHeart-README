@@ -2320,15 +2320,15 @@
 <div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Runtime.Logger</span><span class="p">;</span>
 
 <span class="c1">// Basic logging</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Player spawned"</span><span class="p">);</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="s">"Health is low"</span><span class="p">);</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">Error</span><span class="p">(</span><span class="s">"Failed to load asset"</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Player spawned&quot;</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="s">&quot;Health is low&quot;</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">Error</span><span class="p">(</span><span class="s">&quot;Failed to load asset&quot;</span><span class="p">);</span>
 
 <span class="c1">// Debug level (filtered out when LOGLevel &gt; Debug)</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">DebugLog</span><span class="p">(</span><span class="s">"Cache miss for texture"</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">DebugLog</span><span class="p">(</span><span class="s">&quot;Cache miss for texture&quot;</span><span class="p">);</span>
 
 <span class="c1">// Emphasis level (renders as warning with lilac color)</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">LogEmphasis</span><span class="p">(</span><span class="s">"=== INITIALIZATION COMPLETE ==="</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">LogEmphasis</span><span class="p">(</span><span class="s">&quot;=== INITIALIZATION COMPLETE ===&quot;</span><span class="p">);</span>
 </code></pre></div>
 <h2 id="log-levels">Log Levels<a class="headerlink" href="#log-levels" title="Permanent link">&para;</a></h2>
 <table>
@@ -2383,7 +2383,7 @@
 <h3 id="release-build-stripping">Release Build Stripping<a class="headerlink" href="#release-build-stripping" title="Permanent link">&para;</a></h3>
 <p><code>Log</code>, <code>DebugLog</code>, and <code>LogEmphasis</code> methods are decorated with <code>[Conditional("UNITY_EDITOR"), Conditional("DEBUG")]</code>. In release builds (where neither symbol is defined), the <strong>entire call site is stripped by the compiler</strong> — including argument evaluation. This means:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// In a release build, this line compiles to nothing — ExpensiveDebugInfo() is never called</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">DebugLog</span><span class="p">(</span><span class="s">$"State: {ExpensiveDebugInfo()}"</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">DebugLog</span><span class="p">(</span><span class="s">$&quot;State: {ExpensiveDebugInfo()}&quot;</span><span class="p">);</span>
 </code></pre></div>
 <p><code>Warning</code> and <code>Error</code> are always available in all build configurations.</p>
 <p>Because those methods remain in release builds, gate allocation-sensitive messages before formatting
@@ -2391,7 +2391,7 @@ them. Their compatibility signature accepts <code>object</code>, so passing a ba
 the logger can reject a disabled level or channel:</p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">OxLogger</span><span class="p">.</span><span class="n">IsEnabled</span><span class="p">(</span><span class="n">LogLevel</span><span class="p">.</span><span class="n">Warning</span><span class="p">,</span><span class="w"> </span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Resource</span><span class="p">))</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Resource</span><span class="p">,</span><span class="w"> </span><span class="s">$"Retry count: {retryCount}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Resource</span><span class="p">,</span><span class="w"> </span><span class="s">$&quot;Retry count: {retryCount}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="log-channels">Log Channels<a class="headerlink" href="#log-channels" title="Permanent link">&para;</a></h2>
@@ -2400,8 +2400,8 @@ the logger can reject a disabled level or channel:</p>
 <span class="n">OxLogger</span><span class="p">.</span><span class="n">LOGChannels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Audio</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Resource</span><span class="p">;</span>
 
 <span class="c1">// Log with a channel (filtered if channel not enabled)</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Audio</span><span class="p">,</span><span class="w"> </span><span class="s">"Playing background music"</span><span class="p">);</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Resource</span><span class="p">,</span><span class="w"> </span><span class="s">"Asset not found, using fallback"</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Audio</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Playing background music&quot;</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="n">LogChannel</span><span class="p">.</span><span class="n">Resource</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Asset not found, using fallback&quot;</span><span class="p">);</span>
 
 <span class="c1">// Enable all channels</span>
 <span class="n">OxLogger</span><span class="p">.</span><span class="n">LOGChannels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LogChannel</span><span class="p">.</span><span class="n">All</span><span class="p">;</span>
@@ -2421,7 +2421,7 @@ the logger can reject a disabled level or channel:</p>
 <span class="c1">// Check if a level/channel is enabled (useful for expensive message construction)</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">OxLogger</span><span class="p">.</span><span class="n">IsEnabled</span><span class="p">(</span><span class="n">LogLevel</span><span class="p">.</span><span class="n">Debug</span><span class="p">))</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">DebugLog</span><span class="p">(</span><span class="s">$"Complex debug info: {ExpensiveComputation()}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">DebugLog</span><span class="p">(</span><span class="s">$&quot;Complex debug info: {ExpensiveComputation()}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="sinks">Sinks<a class="headerlink" href="#sinks" title="Permanent link">&para;</a></h2>
@@ -2447,7 +2447,7 @@ the logger can reject a disabled level or channel:</p>
 
 <span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">evt</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">history</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"[{evt.Level}] {evt.Message}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;[{evt.Level}] {evt.Message}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Clear the history</span>
@@ -2459,13 +2459,13 @@ the logger can reject a disabled level or channel:</p>
 <p>The caller class name shown in console output is derived from the file path via <code>Path.GetFileNameWithoutExtension()</code> (convention: <code>MyClass.cs</code> = <code>MyClass</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Console output includes caller info automatically:</span>
 <span class="c1">// [f1234] [01:23.456] MyClass.MyMethod: &lt;color=#00FFFF&gt;Player spawned&lt;/color&gt;</span>
-<span class="n">OxLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Player spawned"</span><span class="p">);</span>
+<span class="n">OxLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Player spawned&quot;</span><span class="p">);</span>
 </code></pre></div>
 <p>Caller information is also available on <code>LogEvent</code> objects from the history API:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">GetLogHistory</span><span class="p">();</span>
 <span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">evt</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">history</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"{evt.CallerClassName}.{evt.CallerMemberName}:{evt.CallerLineNumber} — {evt.Message}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;{evt.CallerClassName}.{evt.CallerMemberName}:{evt.CallerLineNumber} — {evt.Message}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="thread-safety">Thread Safety<a class="headerlink" href="#thread-safety" title="Permanent link">&para;</a></h2>

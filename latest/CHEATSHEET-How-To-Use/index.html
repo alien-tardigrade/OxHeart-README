@@ -3967,7 +3967,7 @@ Support Services:
 
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnServicesTimeout</span><span class="p">()</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">Error</span><span class="p">(</span><span class="s">"Timed out waiting for services"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">Error</span><span class="p">(</span><span class="s">&quot;Timed out waiting for services&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -4014,7 +4014,7 @@ Support Services:
 <div class="highlight"><pre><span></span><code>Audio Settings:
 ├─ Tracks (List)
 │  └─ Track Entry:
-│     ├─ Name: "Music"/"SFX"/"UI"/"Voice" - Track identifier
+│     ├─ Name: &quot;Music&quot;/&quot;SFX&quot;/&quot;UI&quot;/&quot;Voice&quot; - Track identifier
 │     ├─ Volume: 0-1 - Default volume for track
 │     ├─ Mute: true/false - Start muted
 │     ├─ Max Concurrent Sounds: -1 = unlimited, &gt;0 = limit
@@ -4051,11 +4051,11 @@ Support Services:
 </code></pre></div>
 <h3 id="basic-usage">Basic Usage<a class="headerlink" href="#basic-usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Play 2D sound</span>
-<span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/UIClick"</span><span class="p">);</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/UIClick"</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/UIClick&quot;</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/UIClick&quot;</span><span class="p">);</span>
 
 <span class="c1">// Play 3D sound</span>
-<span class="k">this</span><span class="p">.</span><span class="n">PlaySoundAtPosition</span><span class="p">(</span><span class="s">"Audio/Explosion"</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">PlaySoundAtPosition</span><span class="p">(</span><span class="s">&quot;Audio/Explosion&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">);</span>
 
 <span class="c1">// With options</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlayOptions</span>
@@ -4064,9 +4064,9 @@ Support Services:
 <span class="w">    </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.2f</span><span class="p">,</span>
 <span class="w">    </span><span class="n">loop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
 <span class="w">    </span><span class="n">fadeIn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
-<span class="w">    </span><span class="n">track</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">"SFX"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">track</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">&quot;SFX&quot;</span><span class="p">)</span>
 <span class="p">};</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"Audio/Music"</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;Audio/Music&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 
 <span class="c1">// Control playback — Volume is a property on the handle;</span>
 <span class="c1">// pause/resume/stop are service methods that take the handle</span>
@@ -4076,8 +4076,8 @@ Support Services:
 <span class="n">_audioService</span><span class="p">.</span><span class="n">StopSound</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w">   </span><span class="c1">// or handle.Dispose() to stop and release</span>
 
 <span class="c1">// Track control</span>
-<span class="n">_audioService</span><span class="p">.</span><span class="n">SetTrackVolume</span><span class="p">(</span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">"Music"</span><span class="p">),</span><span class="w"> </span><span class="mf">0.7f</span><span class="p">);</span>
-<span class="n">_audioService</span><span class="p">.</span><span class="n">SetTrackMute</span><span class="p">(</span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">"SFX"</span><span class="p">),</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+<span class="n">_audioService</span><span class="p">.</span><span class="n">SetTrackVolume</span><span class="p">(</span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">&quot;Music&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">0.7f</span><span class="p">);</span>
+<span class="n">_audioService</span><span class="p">.</span><span class="n">SetTrackMute</span><span class="p">(</span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">&quot;SFX&quot;</span><span class="p">),</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
 </code></pre></div>
 <h3 id="randomized-playback-pitchvolume-jitter-variant-pools">Randomized Playback (pitch/volume jitter + variant pools)<a class="headerlink" href="#randomized-playback-pitchvolume-jitter-variant-pools" title="Permanent link">&para;</a></h3>
 <p>Use when the same action fires repeatedly (UI clicks, footsteps) and identical-sounding playback feels robotic. Types live in <code>OxHeart.Core.Audio.Data</code>; entry points are extension methods in <code>OxHeart.Core.Audio.Extensions</code>.</p>
@@ -4087,18 +4087,18 @@ Support Services:
 <span class="c1">// Hold the pool as a field so no-immediate-repeat state persists across calls</span>
 <span class="k">private</span><span class="w"> </span><span class="n">RandomAudioPool</span><span class="w"> </span><span class="n">_clickPool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RandomAudioPool</span><span class="p">(</span><span class="k">new</span><span class="p">[]</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="s">"sfx_ui_click_a"</span><span class="p">,</span><span class="w"> </span><span class="s">"sfx_ui_click_b"</span><span class="p">,</span><span class="w"> </span><span class="s">"sfx_ui_click_c"</span>
+<span class="w">    </span><span class="s">&quot;sfx_ui_click_a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sfx_ui_click_b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sfx_ui_click_c&quot;</span>
 <span class="p">});</span>
 
 <span class="c1">// Per-click:</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">baseOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlayOptions</span><span class="p">.</span><span class="n">Default</span><span class="p">;</span>
-<span class="n">baseOptions</span><span class="p">.</span><span class="n">track</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">"UI"</span><span class="p">);</span>
+<span class="n">baseOptions</span><span class="p">.</span><span class="n">track</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">GetTrack</span><span class="p">(</span><span class="s">&quot;UI&quot;</span><span class="p">);</span>
 
 <span class="c1">// Pool overload — picks a variant + applies jitter</span>
 <span class="k">await</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlayRandomAsync</span><span class="p">(</span><span class="n">_clickPool</span><span class="p">,</span><span class="w"> </span><span class="n">baseOptions</span><span class="p">,</span><span class="w"> </span><span class="n">PlayRandomization</span><span class="p">.</span><span class="n">Default</span><span class="p">);</span>
 
 <span class="c1">// Single-id overload — just jitter, no pool</span>
-<span class="k">await</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlayRandomAsync</span><span class="p">(</span><span class="s">"sfx_ui_click"</span><span class="p">,</span><span class="w"> </span><span class="n">baseOptions</span><span class="p">,</span><span class="w"> </span><span class="n">PlayRandomization</span><span class="p">.</span><span class="n">Default</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlayRandomAsync</span><span class="p">(</span><span class="s">&quot;sfx_ui_click&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">baseOptions</span><span class="p">,</span><span class="w"> </span><span class="n">PlayRandomization</span><span class="p">.</span><span class="n">Default</span><span class="p">);</span>
 
 <span class="c1">// Presets: PlayRandomization.Default (light jitter) or .None (no jitter)</span>
 <span class="c1">// Or build your own:</span>
@@ -4107,7 +4107,7 @@ Support Services:
 <span class="c1">// Fire-and-forget: observe faults via the ObserveFault extension</span>
 <span class="c1">// (zero-alloc static ContinueWith on OnlyOnFaulted, logs LogChannel.Custom1)</span>
 <span class="n">_audioService</span><span class="p">.</span><span class="n">PlayRandomAsync</span><span class="p">(</span><span class="n">_clickPool</span><span class="p">,</span><span class="w"> </span><span class="n">baseOptions</span><span class="p">,</span><span class="w"> </span><span class="n">PlayRandomization</span><span class="p">.</span><span class="n">Default</span><span class="p">)</span>
-<span class="w">             </span><span class="p">.</span><span class="n">ObserveFault</span><span class="p">(</span><span class="s">"[MyComponent]"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">.</span><span class="n">ObserveFault</span><span class="p">(</span><span class="s">&quot;[MyComponent]&quot;</span><span class="p">);</span>
 </code></pre></div>
 <p><strong>Notes:</strong>
 - <code>IAudioService</code>/<code>AudioService</code> are unchanged — these are extension methods that compose existing <code>PlaySoundAsync</code>.
@@ -4128,7 +4128,7 @@ Support Services:
 <span class="w">        </span><span class="n">_lastSfxTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">_audioService</span><span class="p">.</span><span class="n">PlayRandomAsync</span><span class="p">(</span><span class="n">_pool</span><span class="p">,</span><span class="w"> </span><span class="n">baseOptions</span><span class="p">,</span><span class="w"> </span><span class="n">rotateRandomization</span><span class="p">)</span>
-<span class="w">                 </span><span class="p">.</span><span class="n">ObserveFault</span><span class="p">(</span><span class="s">"[RotateSfx]"</span><span class="p">);</span>
+<span class="w">                 </span><span class="p">.</span><span class="n">ObserveFault</span><span class="p">(</span><span class="s">&quot;[RotateSfx]&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Only apply to continuous-input actions. Discrete events (pick/release, button click, snap, solve) don't need throttling.</p>
@@ -4165,22 +4165,22 @@ Support Services:
 <span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnServicesReady</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">_playlist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IMusicPlaylistService</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="w">    </span><span class="n">_playlist</span><span class="p">.</span><span class="n">OnTrackChanged</span><span class="w">      </span><span class="o">+=</span><span class="w"> </span><span class="n">id</span><span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Now playing: {id}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">_playlist</span><span class="p">.</span><span class="n">OnTrackChanged</span><span class="w">      </span><span class="o">+=</span><span class="w"> </span><span class="n">id</span><span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Now playing: {id}&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="n">_playlist</span><span class="p">.</span><span class="n">OnTrackEntryChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">UpdateNowPlayingUI</span><span class="p">(</span><span class="n">entry</span><span class="p">);</span>
-<span class="w">    </span><span class="n">_playlist</span><span class="p">.</span><span class="n">OnPlaylistCompleted</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">pl</span><span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Finished"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">_playlist</span><span class="p">.</span><span class="n">OnPlaylistCompleted</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">pl</span><span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Finished&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Authored playlist (MusicPlaylist asset)</span>
 <span class="n">_playlist</span><span class="p">.</span><span class="n">Play</span><span class="p">(</span><span class="n">forestThemePlaylist</span><span class="p">);</span>
 
 <span class="c1">// Runtime string list (no metadata)</span>
-<span class="n">_playlist</span><span class="p">.</span><span class="n">Play</span><span class="p">(</span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"music_a"</span><span class="p">,</span><span class="w"> </span><span class="s">"music_b"</span><span class="p">,</span><span class="w"> </span><span class="s">"music_c"</span><span class="w"> </span><span class="p">});</span>
+<span class="n">_playlist</span><span class="p">.</span><span class="n">Play</span><span class="p">(</span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;music_a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;music_b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;music_c&quot;</span><span class="w"> </span><span class="p">});</span>
 
 <span class="c1">// Runtime list with per-track metadata and gain</span>
 <span class="n">_playlist</span><span class="p">.</span><span class="n">Play</span><span class="p">(</span><span class="k">new</span><span class="p">[]</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">PlaylistTrackEntry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">addressableId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"music_a"</span><span class="p">,</span><span class="w"> </span><span class="n">gainDb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">3f</span><span class="p">,</span><span class="w"> </span><span class="n">displayTitle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Forest Dawn"</span><span class="p">,</span><span class="w"> </span><span class="n">artist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Composer"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">PlaylistTrackEntry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">addressableId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"music_b"</span><span class="p">,</span><span class="w"> </span><span class="n">gainDb</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="mf">0f</span><span class="p">,</span><span class="w"> </span><span class="n">displayTitle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Deep Grove"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">PlaylistTrackEntry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">addressableId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;music_a&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">gainDb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">3f</span><span class="p">,</span><span class="w"> </span><span class="n">displayTitle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Forest Dawn&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">artist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Composer&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">PlaylistTrackEntry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">addressableId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;music_b&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">gainDb</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="mf">0f</span><span class="p">,</span><span class="w"> </span><span class="n">displayTitle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Deep Grove&quot;</span><span class="w"> </span><span class="p">},</span>
 <span class="p">});</span>
 
 <span class="c1">// Controls</span>
@@ -4278,8 +4278,8 @@ Resource Service Settings:
 <span class="k">async</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">LoadAssets</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// String-based loading</span>
-<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">texture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">Texture2D</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"UI/ButtonTexture"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">prefab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">GameObject</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Prefabs/Enemy"</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">texture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">Texture2D</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;UI/ButtonTexture&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">prefab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">GameObject</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Prefabs/Enemy&quot;</span><span class="p">);</span>
 
 <span class="w">    </span><span class="c1">// With options</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ResourceLoadOptions</span>
@@ -4287,7 +4287,7 @@ Resource Service Settings:
 <span class="w">        </span><span class="n">Priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ResourceLoadPriority</span><span class="p">.</span><span class="n">High</span><span class="p">,</span>
 <span class="w">        </span><span class="n">KeepInMemory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span>
 <span class="w">    </span><span class="p">};</span>
-<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">audio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">AudioClip</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Audio/Music"</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">audio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">AudioClip</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Audio/Music&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// AssetReference loading (if using Addressables)</span>
@@ -4306,7 +4306,7 @@ Resource Service Settings:
 <span class="c1">// Cleanup</span>
 <span class="k">void</span><span class="w"> </span><span class="nf">OnDestroy</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">Release</span><span class="p">(</span><span class="s">"path/to/asset"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">Release</span><span class="p">(</span><span class="s">&quot;path/to/asset&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="cp">#if UNITY_ADDRESSABLES</span>
 <span class="w">    </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">Release</span><span class="p">(</span><span class="n">enemyPrefabRef</span><span class="p">);</span>
 <span class="w">    </span><span class="cp">#endif</span>
@@ -4378,10 +4378,10 @@ Pool settings can be configured per-prefab when spawning.</p>
 </ol>
 <h3 id="saveconfig-options">SaveConfig Options<a class="headerlink" href="#saveconfig-options" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>Game Behavior:
-├─ Default Save Slot: "save1" - Default slot name
+├─ Default Save Slot: &quot;save1&quot; - Default slot name
 ├─ Enable Auto Save: true/false - Enable automatic saving
 ├─ Auto Save Interval: 300 - Seconds between auto-saves
-├─ Auto Save Slot: "autosave" - Dedicated auto-save slot
+├─ Auto Save Slot: &quot;autosave&quot; - Dedicated auto-save slot
 ├─ Auto Save On Scene Change: true/false - Also save after a Single-mode scene load completes
 ├─ Restrict Auto Save To Gameplay: true/false - Skip MainMenu/Boot/Loading scenes
 ├─ Enable Quick Save: true/false - Enable quick save/load
@@ -4402,7 +4402,7 @@ Note: Engine-wide save directory, file extensions, compression, obfuscation, and
 <div class="highlight"><pre><span></span><code><span class="na">[Serializable]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlayerData</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PersistableData</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"player"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;player&quot;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">level</span><span class="p">;</span>
 <span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">position</span><span class="p">;</span>
@@ -4423,23 +4423,23 @@ Note: Engine-wide save directory, file extensions, compression, obfuscation, and
 <span class="n">playerData</span><span class="p">.</span><span class="n">Position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">;</span>
 
 <span class="c1">// Save</span>
-<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGame</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 
 <span class="c1">// Load</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">))</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasSaveFile</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">))</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGame</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">loadedData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">GetData</span><span class="o">&lt;</span><span class="n">PlayerData</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="w">    </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loadedData</span><span class="p">.</span><span class="n">Position</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="c1">// Async operations</span>
-<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGameAsync</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGameAsync</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">SaveGameAsync</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">LoadGameAsync</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 
 <span class="c1">// List / delete / latest / any</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">ListSavesAsync</span><span class="p">();</span>
-<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">DeleteAsync</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">DeleteAsync</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">latest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">GetLatestAsync</span><span class="p">();</span>
 <span class="kt">bool</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_saveSystem</span><span class="p">.</span><span class="n">HasAnySavesAsync</span><span class="p">();</span>
 </code></pre></div>
@@ -4451,7 +4451,7 @@ Note: Engine-wide save directory, file extensions, compression, obfuscation, and
 </code></pre></div>
 <h3 id="paths-and-extensions">Paths and Extensions<a class="headerlink" href="#paths-and-extensions" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SaveSettings</span><span class="p">();</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">GetSaveFilePath</span><span class="p">(</span><span class="s">"slot1"</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">GetSaveFilePath</span><span class="p">(</span><span class="s">&quot;slot1&quot;</span><span class="p">);</span>
 <span class="kt">string</span><span class="w"> </span><span class="n">ext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">GetFileExtension</span><span class="p">();</span><span class="w"> </span><span class="c1">// do not hardcode .sav/.osav/.esave</span>
 </code></pre></div>
 <h3 id="security-notes">Security Notes<a class="headerlink" href="#security-notes" title="Permanent link">&para;</a></h3>
@@ -4471,7 +4471,7 @@ Note: Engine-wide save directory, file extensions, compression, obfuscation, and
 Use System Language: true/false - Auto-detect the language from the OS
 Supported Languages: List&lt;SystemLanguage&gt; - Languages your game ships
 │  └─ Add an entry per language you support
-Localization Tables Path: "Localization/Tables" - Path relative to a Resources folder
+Localization Tables Path: &quot;Localization/Tables&quot; - Path relative to a Resources folder
 Localization Format: CSV/JSON - File format for the translation tables
 Preload All Languages: true/false - Eager-load every supported language at startup
 Language Fallbacks: List&lt;LanguageFallback&gt; - Per-language fallback chain
@@ -4503,9 +4503,9 @@ ITEM_SWORD_DESC,Items,A sharp blade,Une lame tranchante,Eine scharfe Klinge,鋭�
 <h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Get text</span>
 <span class="c1">// using OxHeart.Core.Localization.LocString;</span>
-<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localizationService</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"UI_WELCOME"</span><span class="p">));</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localizationService</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UI_WELCOME&quot;</span><span class="p">));</span>
 <span class="kt">string</span><span class="w"> </span><span class="n">formatted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localizationService</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span>
-<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">"SCORE_TEXT"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DynamicVar</span><span class="p">(</span><span class="s">"score"</span><span class="p">,</span><span class="w"> </span><span class="n">playerScore</span><span class="p">)));</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">LocString</span><span class="p">(</span><span class="n">LocTable</span><span class="p">.</span><span class="n">UI</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SCORE_TEXT&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DynamicVar</span><span class="p">(</span><span class="s">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">playerScore</span><span class="p">)));</span>
 
 <span class="c1">// Change language</span>
 <span class="n">_localizationService</span><span class="p">.</span><span class="n">SetLanguage</span><span class="p">(</span><span class="n">SystemLanguage</span><span class="p">.</span><span class="n">French</span><span class="p">);</span>
@@ -4538,7 +4538,7 @@ Audio Channel:
 └─ Use For: Music, sound effects
 
 Custom Channels:
-└─ Create via: timeService.CreateChannel("name", inheritsGlobal)
+└─ Create via: timeService.CreateChannel(&quot;name&quot;, inheritsGlobal)
 </code></pre></div>
 <h3 id="time-service-features">Time Service Features<a class="headerlink" href="#time-service-features" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>Global Controls:
@@ -4559,19 +4559,19 @@ Timer Types:
 <span class="n">_timeService</span><span class="p">.</span><span class="n">ResumeGlobal</span><span class="p">();</span>
 
 <span class="c1">// Channel-specific time</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">gameplayChannel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_timeService</span><span class="p">.</span><span class="n">GetChannel</span><span class="p">(</span><span class="s">"Gameplay"</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">gameplayChannel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_timeService</span><span class="p">.</span><span class="n">GetChannel</span><span class="p">(</span><span class="s">&quot;Gameplay&quot;</span><span class="p">);</span>
 <span class="n">gameplayChannel</span><span class="p">.</span><span class="n">SetTimeScale</span><span class="p">(</span><span class="mf">0.25f</span><span class="p">);</span>
 <span class="kt">float</span><span class="w"> </span><span class="n">deltaTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gameplayChannel</span><span class="p">.</span><span class="n">DeltaTime</span><span class="p">;</span>
 
 <span class="c1">// Timers</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_timeService</span><span class="p">.</span><span class="n">CreateTimer</span><span class="p">(</span><span class="mf">5.0f</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Timer done!"</span><span class="p">));</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_timeService</span><span class="p">.</span><span class="n">CreateTimer</span><span class="p">(</span><span class="mf">5.0f</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Timer done!&quot;</span><span class="p">));</span>
 <span class="n">timer</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
 
 <span class="c1">// Scheduling</span>
-<span class="n">_timeService</span><span class="p">.</span><span class="n">Scheduler</span><span class="p">.</span><span class="n">Schedule</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"Delayed!"</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">);</span>
+<span class="n">_timeService</span><span class="p">.</span><span class="n">Scheduler</span><span class="p">.</span><span class="n">Schedule</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Delayed!&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">);</span>
 
 <span class="c1">// MonoBehaviour extensions</span>
-<span class="k">this</span><span class="p">.</span><span class="n">DelayedCall</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"After 3 seconds"</span><span class="p">),</span><span class="w"> </span><span class="mf">3.0f</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">DelayedCall</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;After 3 seconds&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">3.0f</span><span class="p">);</span>
 </code></pre></div>
 <hr />
 <h2 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h2>
@@ -4609,16 +4609,16 @@ Management:
 </code></pre></div>
 <h3 id="send-notifications">Send Notifications<a class="headerlink" href="#send-notifications" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Simple notification</span>
-<span class="k">this</span><span class="p">.</span><span class="n">SendNotification</span><span class="p">(</span><span class="s">"Title"</span><span class="p">,</span><span class="w"> </span><span class="s">"Message"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationCategory</span><span class="p">.</span><span class="n">Gameplay</span><span class="p">);</span>
+<span class="k">this</span><span class="p">.</span><span class="n">SendNotification</span><span class="p">(</span><span class="s">&quot;Title&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Message&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationCategory</span><span class="p">.</span><span class="n">Gameplay</span><span class="p">);</span>
 
 <span class="c1">// With options</span>
 <span class="k">this</span><span class="p">.</span><span class="n">SendNotification</span><span class="p">(</span>
-<span class="w">    </span><span class="s">"Quest Complete"</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"You earned 100 gold!"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;Quest Complete&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;You earned 100 gold!&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="n">NotificationCategory</span><span class="p">.</span><span class="n">Gameplay</span><span class="p">,</span>
 <span class="w">    </span><span class="n">NotificationPriority</span><span class="p">.</span><span class="n">High</span><span class="p">,</span>
 <span class="w">    </span><span class="n">duration</span><span class="p">:</span><span class="w"> </span><span class="mf">5f</span><span class="p">,</span>
-<span class="w">    </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"gold"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;gold&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 <span class="p">);</span>
 </code></pre></div>
 <h3 id="subscribe-to-notifications">Subscribe to Notifications<a class="headerlink" href="#subscribe-to-notifications" title="Permanent link">&para;</a></h3>
@@ -4634,7 +4634,7 @@ Management:
 
 <span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">HandleNotification</span><span class="p">(</span><span class="n">INotification</span><span class="w"> </span><span class="n">notification</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"{notification.Title}: {notification.Message}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;{notification.Title}: {notification.Message}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
@@ -4715,8 +4715,8 @@ State Events:
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">audioService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceLocator</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">IAudioService</span><span class="o">&gt;</span><span class="p">();</span>
 
 <span class="w">        </span><span class="c1">// All operations are thread-safe</span>
-<span class="w">        </span><span class="n">resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">Texture2D</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"background_texture"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">"notification_sound"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">resourceService</span><span class="p">.</span><span class="n">LoadAsync</span><span class="o">&lt;</span><span class="n">Texture2D</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;background_texture&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">audioService</span><span class="p">.</span><span class="n">PlaySound</span><span class="p">(</span><span class="s">&quot;notification_sound&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -4728,8 +4728,8 @@ State Events:
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// This logs active handle counts</span>
 <span class="w">    </span><span class="n">_resourceService</span><span class="p">.</span><span class="n">GetResourceStats</span><span class="p">();</span>
-<span class="w">    </span><span class="c1">// Output: "Active AssetReference handles: 5"</span>
-<span class="w">    </span><span class="c1">// Output: "Active AddressableResourceLoader handles: 12"</span>
+<span class="w">    </span><span class="c1">// Output: &quot;Active AssetReference handles: 5&quot;</span>
+<span class="w">    </span><span class="c1">// Output: &quot;Active AddressableResourceLoader handles: 12&quot;</span>
 <span class="p">}</span>
 <span class="cp">#endif</span>
 </code></pre></div>
@@ -4766,7 +4766,7 @@ State Events:
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="c1">// Release resources</span>
-<span class="w">    </span><span class="n">_resourceService</span><span class="o">?.</span><span class="n">Release</span><span class="p">(</span><span class="s">"assetPath"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">_resourceService</span><span class="o">?.</span><span class="n">Release</span><span class="p">(</span><span class="s">&quot;assetPath&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h3>
@@ -4777,7 +4777,7 @@ State Events:
 <span class="p">}</span>
 <span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ServiceNotFoundException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">Error</span><span class="p">(</span><span class="s">$"Service not found: {ex.Message}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">OxLogger</span><span class="p">.</span><span class="n">Error</span><span class="p">(</span><span class="s">$&quot;Service not found: {ex.Message}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="null-checking-pattern">Null Checking Pattern<a class="headerlink" href="#null-checking-pattern" title="Permanent link">&para;</a></h3>

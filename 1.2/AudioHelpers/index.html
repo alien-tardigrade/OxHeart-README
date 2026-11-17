@@ -2163,19 +2163,19 @@
 <p><strong>Basic Usage:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Get reference and control playback</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">audioPlayer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">SimpleAudioPlayer</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="n">audioPlayer</span><span class="p">.</span><span class="n">SetAudioId</span><span class="p">(</span><span class="s">"Audio/Music/LevelTheme"</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w"> </span><span class="c1">// Play immediately</span>
+<span class="n">audioPlayer</span><span class="p">.</span><span class="n">SetAudioId</span><span class="p">(</span><span class="s">&quot;Audio/Music/LevelTheme&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w"> </span><span class="c1">// Play immediately</span>
 <span class="n">audioPlayer</span><span class="p">.</span><span class="n">Stop</span><span class="p">();</span><span class="w"> </span><span class="c1">// Stop with fade-out</span>
 </code></pre></div></p>
 <p><strong>Dynamic Audio Switching:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1">// Switch between different audio based on game state</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">inCombat</span><span class="p">)</span>
-<span class="w">    </span><span class="n">audioPlayer</span><span class="p">.</span><span class="n">SetAudioId</span><span class="p">(</span><span class="s">"Audio/Music/Combat"</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+<span class="w">    </span><span class="n">audioPlayer</span><span class="p">.</span><span class="n">SetAudioId</span><span class="p">(</span><span class="s">&quot;Audio/Music/Combat&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
 <span class="k">else</span>
-<span class="w">    </span><span class="n">audioPlayer</span><span class="p">.</span><span class="n">SetAudioId</span><span class="p">(</span><span class="s">"Audio/Music/Exploration"</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+<span class="w">    </span><span class="n">audioPlayer</span><span class="p">.</span><span class="n">SetAudioId</span><span class="p">(</span><span class="s">&quot;Audio/Music/Exploration&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
 </code></pre></div></p>
 <p><strong>Check Playback Status:</strong>
 <div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">audioPlayer</span><span class="p">.</span><span class="n">IsPlaying</span><span class="p">)</span>
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$"Currently playing: {audioPlayer.CurrentAudioId}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Currently playing: {audioPlayer.CurrentAudioId}&quot;</span><span class="p">);</span>
 </code></pre></div></p>
 <h3 id="configuration-options">Configuration Options<a class="headerlink" href="#configuration-options" title="Permanent link">&para;</a></h3>
 <table>

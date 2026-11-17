@@ -2180,10 +2180,10 @@ fails at runtime (services come back <code>null</code>, registrars never run).</
 <p>OxHeart imports as a <code>.unitypackage</code> that lands at <code>Assets/OxHeart/</code>, and it ships a
 <code>link.xml</code> at <code>Assets/OxHeart/link.xml</code>, which preserves all four runtime assemblies:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;linker&gt;</span>
-<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"OxHeart-Core"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"OxHeart-Runtime"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"OxHeart-Helpers"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"OxHeart-Utility"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Core&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Runtime&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Helpers&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;OxHeart-Utility&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/linker&gt;</span>
 </code></pre></div>
 <p>Unity honors any <code>link.xml</code> located <strong>anywhere under the project's <code>Assets/</code> folder</strong>, so
@@ -2222,9 +2222,9 @@ references them statically. Add <code>[Preserve]</code>:</p>
 see at all. Either add <code>[Preserve]</code> to both the interface and the implementation, or add
 them to a <code>link.xml</code> in your project's <code>Assets/</code> folder:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;linker&gt;</span>
-<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"MyGame"</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"MyGame.Services.IWalletService"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"MyGame.Services.WalletService"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;MyGame&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;MyGame.Services.IWalletService&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;MyGame.Services.WalletService&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/assembly&gt;</span>
 <span class="nt">&lt;/linker&gt;</span>
 </code></pre></div>
@@ -2241,7 +2241,7 @@ member, so the key is simply <strong>absent from the save file</strong>: no exce
 quarantine. The data is gone and nothing tells you.</p>
 <div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlayerSave</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PersistableData</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"player"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DataId</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;player&quot;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Coins</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// ← at risk if your code never reads Coins</span>
 <span class="p">}</span>
@@ -2285,8 +2285,8 @@ its key still disappears. Two things do work:</p>
 <li><strong>Root the type in your own <code>link.xml</code></strong> — any <code>link.xml</code> under <code>Assets/</code> is honored:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;linker&gt;</span>
-<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"Assembly-CSharp"</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">"MyGame.Saves.PlayerSave"</span><span class="w"> </span><span class="na">preserve=</span><span class="s">"all"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;assembly</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;Assembly-CSharp&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">fullname=</span><span class="s">&quot;MyGame.Saves.PlayerSave&quot;</span><span class="w"> </span><span class="na">preserve=</span><span class="s">&quot;all&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/assembly&gt;</span>
 <span class="nt">&lt;/linker&gt;</span>
 </code></pre></div>
