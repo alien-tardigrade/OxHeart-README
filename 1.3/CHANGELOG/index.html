@@ -1,0 +1,2711 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Modular Unity 6 game framework — audio, saves, events, localization, deterministic RNG, and more.">
+      
+      
+        <meta name="author" content="MooMoo Games">
+      
+      
+        <link rel="canonical" href="https://oxheart.moomoo.games/CHANGELOG/">
+      
+      
+        <link rel="prev" href="../Architecture/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Changelog - OxHeart Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Hanken+Grotesk:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Hanken Grotesk";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OxHeart Documentation" class="md-header__button md-logo" aria-label="OxHeart Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OxHeart Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OxHeart Documentation" class="md-nav__button md-logo" aria-label="OxHeart Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    OxHeart Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_QUICKSTART/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (5 min)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GettingStarted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full Setup Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SetupWizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup Wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-SERVICES-CHECKLIST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHEATSHEET-How-To-Use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Editor Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MenuReference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LegalComplianceWorkflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legal & Compliance Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ThirdPartyNotices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third-Party Notices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ReleaseCompliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Compliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LocalizationHealth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Localization Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ServiceLocator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Locator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ImprovedGameInitializer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Initializer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ServiceDependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Async/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Async APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Services
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game Services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AudioHelpers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio Helpers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DataPersistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Localization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LOCALIZATION_MIGRATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Localization Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ResourceManagement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SceneManagement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scene Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GameSettings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Analytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ObjectPool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TimeManagement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GameState/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HelperUtilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helper Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Logger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inspector
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inspector
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../InspectorAttributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inspector Attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IL2CPP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IL2CPP & Code Stripping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnterPlayMode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Enter Play Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#131-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.3.1] - 2026-12-02
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.3.1] - 2026-12-02">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#130-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.3.0] - 2026-12-02
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.3.0] - 2026-12-02">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#122-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.2] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.2] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#121-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.1] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.1] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120-2026-09-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.0] - 2026-09-07
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.0] - 2026-09-07">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-summary_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-2026-08-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.1.0] - 2026-08-14
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.1.0] - 2026-08-14">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-summary_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#131-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.3.1] - 2026-12-02
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.3.1] - 2026-12-02">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#130-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.3.0] - 2026-12-02
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.3.0] - 2026-12-02">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#122-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.2] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.2] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#121-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.1] - 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.1] - 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120-2026-09-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.2.0] - 2026-09-07
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.2.0] - 2026-09-07">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-summary_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-2026-08-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.1.0] - 2026-08-14
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.1.0] - 2026-08-14">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-summary_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<p>All notable changes to the OxHeart package will be documented in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
+and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2 id="131-2026-12-02">[1.3.1] - 2026-12-02<a class="headerlink" href="#131-2026-12-02" title="Permanent link">&para;</a></h2>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Localization sample's Noto Sans Hebrew font imports cleanly on Unity 6.6.</strong> Its import settings were saved in an older font-importer format that Unity 6.6 rejects ("below the supported minimum"). They are re-saved in the current format; the font, its GUID and every reference to it are unchanged.</li>
+</ul>
+<h2 id="130-2026-12-02">[1.3.0] - 2026-12-02<a class="headerlink" href="#130-2026-12-02" title="Permanent link">&para;</a></h2>
+<h3 id="release-summary">Release Summary<a class="headerlink" href="#release-summary" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Hebrew right-to-left text for TextMeshPro:</strong> numbers, times, Latin words and brackets now read correctly inside Hebrew, including across line wraps, through the new <code>RtlText</code> support that <code>LocalizedText</code> and <code>LocalizedFontApplier</code> attach automatically. Inserted values such as <code>{name}{score}</code> keep their order.</li>
+<li><strong>Hebrew plurals and fallbacks:</strong> the Hebrew dual (<code>[two]</code>) is resolved, a missing plural variant falls back to <code>[other]</code> in the same language before the fallback chain, and each fallback language uses its own plural rules.</li>
+<li><strong>Per-language fonts:</strong> <code>LanguageFontEntry.tmpFallbacks</code> is now applied (and removed again on language switch, shutdown and leaving Play Mode), and <code>LocalizationService.Initialize(LocalizationConfig)</code> honours <code>config.fontConfig</code>.</li>
+<li><strong>Samples:</strong> the Localization sample adds Hebrew, using the bundled Noto Sans Hebrew font (SIL Open Font License 1.1) through <code>LocalizedFontConfig</code>. It needs TMP Essential Resources.</li>
+<li><strong>Robustness:</strong> localized TMP text no longer throws when TMP Essential Resources are missing, and <strong>Validate Dependencies</strong> reports them.</li>
+<li><strong>Upgrade impact:</strong> no breaking API, save-data or serialized-data changes. New interface members (<code>IStringProvider.TryGetStringExact</code>, <code>ILocalizationService.RtlSignAttachesToNumber</code>) have default implementations, so custom providers and services keep compiling. Two behaviour changes are worth a look: a missing plural variant now shows the same language's <code>[other]</code> text instead of the bare key, and the Localization Health scanner reports missing Hebrew <code>[two]</code> rows under LOC020 (Info when <code>[other]</code> is translated). Projects that never use a right-to-left language see no change in alignment or direction.</li>
+</ul>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Right-to-left text support for TextMeshPro: numbers and Latin text now read correctly inside Hebrew — including when a line wraps.</strong> TextMeshPro's right-to-left mode lays characters out leftwards in the order they are stored, which is right for Hebrew letters and wrong for anything that reads left to right: <code>רמה 12</code> showed the number as <code>21</code>, version strings and times came out reversed, and Latin words such as a product name rendered backwards. The new <code>OxHeart.Core.Localization.Bidi.RtlText</code> (<code>Attach(TMP_Text)</code> / <code>Detach(TMP_Text)</code> / <code>IsAttached(TMP_Text)</code>) applies the Unicode Bidirectional Algorithm in the two halves UAX #9 describes: a TMP <code>ITextPreprocessor</code> (<code>RtlTextPreprocessor</code>) resolves each paragraph's levels and mirrors brackets before layout, and a handler on <code>TMP_Text.OnPreRenderText</code> reorders every laid-out line afterwards by translating glyph quads inside the vertex buffers (all materials and sprite meshes) and updating <code>characterInfo</code> to match — so a left-to-right phrase that wraps onto several lines reads in order, links hit-test where glyphs are drawn, and vertex-animation scripts see the drawn positions. Numbers keep their separators, <code>%</code> and currency signs (<code>1.2.3</code>, <code>12:30</code>, <code>50%</code>, <code>$5</code>); brackets are mirrored; TMP rich-text tags stay on the same characters and are atomic. <code>LocalizedText</code> and <code>LocalizedFontApplier</code> attach it automatically while Hebrew is active and detach it on switching back; a <code>textPreprocessor</code> you already set yourself is never replaced (in that case nothing is attached — neither half), and text inside a <code>TMP_InputField</code> is never attached. Pure Hebrew text passes through unchanged with no allocation, and the per-line pass allocates nothing once warm. Limits are listed in the Localization documentation (decorations that start or end inside a reordered run, embeddings U+202A–U+202E).  Formatted updates (<code>SetText("רמה {0}", 12)</code>, <code>SetText(StringBuilder)</code>, <code>SetCharArray</code>) are supported — they skip TMP's preprocessor, so the post-layout step resolves levels from the laid-out characters when it cannot trust the preprocessor's (brackets are not mirrored on that path). Adjacent inserted values (<code>{name}{count}</code>) stay separate runs, also when markup such as <code>&lt;b&gt;</code> sits between them, and a label that previously showed an isolated pair never leaks its levels into a later formatted update. Only TMP's own tags count as markup: <code>&lt;PLAYER&gt;</code> is visible text, and <code>richText = false</code> makes every tag-shaped string text (<code>RtlText</code> follows <code>richText</code>, also when toggled later). <strong>Migration note:</strong> none. The component's <code>text</code> property still returns your original string.</li>
+<li><strong><code>LocalizationConfig.rtlSignAttachesToNumber</code></strong> (default on) — in a right-to-left language a <code>+</code>/<code>-</code> directly before a digit, at the start of the text or after a space, is part of the number, so <code>-5</code> displays as <code>-5</code> instead of <code>5-</code>. Turn it off for the standard algorithm's result.</li>
+<li><strong>Inserted values keep their order inside right-to-left sentences.</strong> A value inserted into a translated string (<code>{name}</code>, <code>{count}</code>) — for example a Latin player name followed by a number inside a Hebrew sentence — could merge with its neighbours and land on the wrong side. <code>LocalizedText</code> now wraps each inserted value in an invisible first-strong isolate (U+2068…U+2069) while a right-to-left language is active and <code>RtlText</code> is attached to its label; <code>RtlText</code> removes the marks before TMP lays the text out. Strings returned to your code are <strong>not</strong> changed by default: the new <strong><code>LocalizationConfig.rtlIsolateInsertedValues</code></strong> (default off) extends the same wrapping to <code>GetText</code>, <code>Format</code>, <code>GetTextFormatted</code> and <code>GetPluralText</code> — turn it on only when you assign those strings through <code>label.text</code> (for example <code>label.text = localization.Format(locString)</code>) on a TMP label that has <code>RtlText</code> attached. Do not pass them to <code>SetText</code> or <code>SetCharArray</code> — those bypass the text preprocessor, so TMP cannot strip the isolate characters and draws them as boxes — and keep them out of plain TMP, legacy <code>UI.Text</code>, logs, saves and comparisons. Left-to-right languages are never wrapped. <strong>Migration note:</strong> none.</li>
+<li><strong><code>IStringProvider.TryGetStringExact</code></strong> — a silent, exact-language probe (<code>true</code> only for a non-empty translation in that language; never falls back, never logs). Added as a default interface member, so existing providers keep compiling: the default probes through <code>GetString</code> and treats the <code>#key#</code> sentinel and empty strings as missing. <code>CSVStringProvider</code> and <code>JsonStringProvider</code> override it with a real lookup. <code>ILocalizationService.RtlSignAttachesToNumber</code> is likewise a default interface member (<code>true</code>).</li>
+<li><strong>The Localization sample now includes Hebrew.</strong> Its TextMeshPro label demonstrates mixed scripts, wrapping, brackets, and inserted values. The sample bundles the Noto Sans Hebrew Regular font (SIL Open Font License 1.1; the license ships beside it in <code>Samples/Localization/Fonts/OFL.txt</code>) and switches to it through <code>LocalizedFontConfig</code>, with Liberation Sans added as a <code>tmpFallbacks</code> entry for Latin letters — the same per-language font setup a game uses. The sample needs TMP Essential Resources (<strong>Window ▸ TextMeshPro ▸ Import TMP Essential Resources</strong>).</li>
+</ul>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>LocalizedFontApplier</code> now handles right-to-left languages.</strong> It switched font and size but never set TMP's right-to-left mode or flipped alignment, so text set from code (chat, logs) rendered left to right in Hebrew. It now applies the same direction handling as <code>LocalizedText</code>. In a project that never activates a right-to-left language it still does not touch alignment or direction.</li>
+<li><strong><code>LanguageFontEntry.tmpFallbacks</code> is now applied.</strong> The field's tooltip promised the fonts would be appended to the font's fallback list at runtime, but nothing read it, so glyphs missing from a language's primary font (for example kanji outside a subset atlas) rendered as empty boxes. While a language is active its fallbacks are now added to that language's TMP font — ahead of any empty slot, where TMP stops searching — and removed again on language switch, service shutdown, or when leaving Play Mode in the Editor. The Editor cleanup also runs for manually initialized services. Fallbacks already in the font's own list are never touched. Glyphs a font borrowed from a fallback are dropped from its lookup whenever its fallbacks change, so two languages sharing one primary font (Japanese and Chinese over a Latin font) never show each other's kanji.</li>
+<li><strong>Hebrew plurals resolve the dual (<code>[two]</code>).</strong> Hebrew was treated as one/other like English; CLDR gives it one/two/other, so a translator's <code>KEY[two]</code> row (יומיים, "two days") was never used. Count 2 now selects <code>[two]</code>. <strong>Migration note:</strong> Add a Hebrew <code>[two]</code> cell for a distinct dual such as יומיים. A missing or empty Hebrew <code>[two]</code> cell uses the Hebrew <code>[other]</code> translation when available. Localization Health reports LOC020 at <strong>Info</strong> severity when <code>[other]</code> supplies the translation, and at <strong>Warning</strong> severity when both cells are missing.</li>
+<li><strong>A missing plural variant now falls back within the same language first: <code>KEY[category]</code> → <code>KEY[other]</code> → bare <code>KEY</code>, and only then the language fallback chain</strong> (applying the same order in each fallback language). Previously a missing category variant dropped straight to the bare key, or to the <code>#KEY#</code> miss sentinel when there was none, and an empty Hebrew <code>KEY[two]</code> cell fell through to the <em>default language's</em> <code>[two]</code> text before Hebrew <code>[other]</code> was tried. An empty cell now counts as missing. This is what keeps existing Hebrew tables without <code>[two]</code> rows working: count 2 shows the Hebrew <code>[other]</code> text. It applies to every language with a missing category (for example a Polish table with no <code>[few]</code> rows now shows <code>[other]</code> rather than the bare key). <strong>Migration note:</strong> if your tables define both <code>KEY[other]</code> and a bare <code>KEY</code> with different text, a missing category now shows the <code>[other]</code> text.</li>
+<li><strong>Plural fallback probing no longer logs warnings.</strong> Looking up a Hebrew count of 2 in a table without <code>[two]</code> rows logged three "key not found" warnings per cached template. The probes are now silent; a key that is missing from every language still warns exactly as before.</li>
+<li><strong>Legacy <code>UI.Text</code> now warns once per component</strong> when a right-to-left language is applied to it (<code>LocalizedText</code>, <code>LocalizedFontApplier</code>): legacy Text cannot lay out right-to-left text, so Hebrew rendered reversed with no explanation. Use TextMeshPro for right-to-left languages.</li>
+<li><strong><code>LocalizationService.Initialize(LocalizationConfig)</code> now uses <code>config.fontConfig</code>.</strong> Only the parameterless <code>Initialize()</code> assigned the font config, so a service started from an explicit config (dependency injection, tests) ignored <code>LocalizationConfig.fontConfig</code> — including the initial language's <code>tmpFallbacks</code>. The supplied config's font config is now resolved before the initial language is set. The parameterless <code>Initialize()</code> keeps its precedence: a <code>LocalizedFontConfig</code> registered in the <code>ServiceLocator</code> still wins. <em>(Affected shipped 1.2.)</em></li>
+<li><strong><code>JsonStringProvider</code> can load Hebrew — and every language the plural rules cover.</strong> Its language-code table (ISO 639-3 folder names) had no entry for <code>SystemLanguage.Hebrew</code>, so a Hebrew JSON table was skipped with "No ISO code for Hebrew". Added <code>heb</code>, <code>ara</code>, and the codes for Chinese (<code>zhs</code>, shares the simplified folder), Vietnamese, Indonesian, Greek, Bulgarian, Catalan, Slovak, Slovenian, Latvian, Lithuanian, Estonian, Belarusian, Serbo-Croatian, Afrikaans, Basque, Icelandic and Faroese. <em>(Affected shipped 1.2.)</em></li>
+<li><strong>Plural fallback uses each language's own grammar.</strong> A plural lookup that fell back to another language still used the <em>active</em> language's plural category: with Japanese active and a key that exists only in English, count 1 looked up English <code>[other]</code> and showed "1 items". The category is now resolved per language being probed, and the template cache is keyed by the categories of the whole fallback chain (bounded by keys × a few combinations, never by count; zero allocation on a hit). <em>(Affected shipped 1.2.)</em></li>
+<li><strong>Plural fallback loads each language it reaches and walks the whole chain.</strong> The silent plural probe only read what was already in memory, so with the JSON provider (and <code>preloadAllLanguages</code> off) a Japanese-first session could return <code>#ITEM#</code> although the English fallback held <code>ITEM[one]</code>/<code>ITEM[other]</code>. Each language in the chain is now loaded when the lookup reaches it. A chain longer than ten languages is walked in full too (uncached beyond ten) instead of silently stopping. <em>(Affected the unreleased plural-order change; the cold-load case also affected shipped 1.2 JSON setups.)</em></li>
+<li><strong>Language fallback reaches the default after a cycle and releases unused tables.</strong> If a configured fallback chain loops, localization still tries the default language. Switching languages releases tables loaded on demand that are outside the new fallback chain. The default language and preloaded tables stay resident.</li>
+<li><strong>The default <code>StringTable.csv</code> now has a Hebrew column.</strong> The engine's shipped Resources table (<code>Runtime/Resources/Localization/Tables/StringTable.csv</code>) had no Hebrew column, so adding Hebrew to <code>LocalizationConfig.supportedLanguages</code> logged "Language column not found" when the table loaded. It now carries Hebrew translations for its five keys.</li>
+<li><strong>Localized TMP text no longer throws when TMP Essential Resources are missing.</strong> In a project that had not imported them (<strong>Window ▸ TextMeshPro ▸ Import TMP Essential Resources</strong>), switching language threw a <code>NullReferenceException</code> inside TextMeshPro when <code>LocalizedText</code> or <code>LocalizedFontApplier</code> applied a per-language font — including in the Localization sample. The font change is now skipped with one warning per label that names the menu item, and <strong>Tools ▸ OxHeart ▸ Validate Dependencies</strong> reports the missing resources (its old check only tested for the TextMeshPro type, which Unity 6 always has).</li>
+</ul>
+<h2 id="122-2026-11-15">[1.2.2] - 2026-11-15<a class="headerlink" href="#122-2026-11-15" title="Permanent link">&para;</a></h2>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Setup Wizard no longer turns on Addressables in a project that has none set up.</strong> The wizard created its <code>DefaultResourceManagementConfig</code> with <code>enableAddressables</code> on (the field's code default), unlike the shipped default config, which ships it off. In a fresh project with the Addressables package installed but no Addressables groups yet, pressing Play after running the wizard logged three red Addressables errors ("RuntimeData is null", "Unable to load runtime data", "Invalid path in TextDataProvider") on every boot, even though assets loaded fine from Resources. The wizard now enables Addressables only when the project already has Addressables settings, the same test Validate Dependencies uses, and says so on the Create Assets step when it leaves it off. An existing config you choose to keep is never changed. <strong>If you already ran the wizard</strong> and see those errors: either create Addressables groups (<strong>Window ▸ Asset Management ▸ Addressables ▸ Groups</strong>) or set <code>enableAddressables</code> to off on your <code>DefaultResourceManagementConfig</code>. Editor tooling only — no runtime behaviour, public API, or serialized data changed.</li>
+</ul>
+<h2 id="121-2026-11-15">[1.2.1] - 2026-11-15<a class="headerlink" href="#121-2026-11-15" title="Permanent link">&para;</a></h2>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Validate Dependencies now actually finds your service registrars.</strong> The dependency checker's external-registrar scan looked for a <em>static</em> class exposing a public static <code>RegisterServices(IServiceLocator, object)</code>. No registrar can have that shape — <code>IServiceRegistrar</code> declares an <strong>instance</strong> <code>RegisterServices(IServiceLocator, ServiceConfiguration)</code> — so the scan matched nothing in any project, always reported "No external service registrars found", and told you that was normal. A project with several working registrars got the same clean bill of health as one whose registrars were broken. The scan now mirrors <code>ConfigurableServiceInitializer</code>'s own discovery filter (concrete, non-interface types implementing <code>IServiceRegistrar</code>), so the report lists what the engine will actually construct and run, and tolerates a partially loadable assembly instead of skipping it wholesale. Editor tooling only — no runtime behaviour, public API, or serialized data changed. <strong>Migration note: none.</strong></li>
+</ul>
+<h2 id="120-2026-09-07">[1.2.0] - 2026-09-07<a class="headerlink" href="#120-2026-09-07" title="Permanent link">&para;</a></h2>
+<h3 id="release-summary_1">Release Summary<a class="headerlink" href="#release-summary_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>New capabilities:</strong> adds an opt-in analytics abstraction, a Localization Health scanner, the <code>[OxButton]</code> inspector attribute, and Release Compliance tooling for producing and validating third-party compliance artifacts.</li>
+<li><strong>Service lifecycle:</strong> adds <code>IServiceLocator.RegisterManaged&lt;T&gt;()</code> for custom services that should participate in OxHeart's <code>LateInitialize()</code> and <code>Shutdown()</code> lifecycle.</li>
+<li><strong>Performance and reliability:</strong> reduces allocation and repeated-work overhead across save/load, resources, notifications, audio, events, diagnostics, and logging, while improving notification teardown and presentation behaviour.</li>
+<li><strong>Editor and sample fixes:</strong> makes compliance output reproducible across machines, improves localization report accuracy, fixes first-run notice generation, and removes a false registrar conflict from the Core Script Examples sample.</li>
+<li><strong>Unity compatibility and setup guidance:</strong> removes Unity 6000.6 deprecation warnings and corrects the documented dependency, import-order, and <code>link.xml</code> guidance for Asset Store installations.</li>
+<li><strong>Upgrade impact:</strong> there are no breaking changes to existing APIs, save data, serialized data, dependencies, or default behaviour, and existing projects require no migration. If you opt into <code>RegisterManaged&lt;T&gt;()</code>, remove any separate <code>Application.quitting</code> teardown for that service so <code>Shutdown()</code> is not called twice.</li>
+</ul>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Analytics abstraction (<code>IAnalyticsService</code>).</strong> A new optional, opt-in service (off by default — enable "Analytics Service" in <code>ServiceConfiguration</code>, under <em>Feature Services</em>) providing a single fire-and-forget <code>TrackEvent(name, parameters)</code> call site for telemetry. When enabled without a backend, the engine registers <code>NullAnalyticsService</code> — a silent no-op (ADR-018 null-object pattern). Buyers provide their own implementation via <code>IServiceRegistrar</code>; the registrar overwrites the default at startup with no engine code changes. The interface is intentionally minimal: <code>TrackEvent</code>, <code>IsEnabled</code>, <code>SetEnabled</code> — no batching, session tracking, or config SO, since those belong in the backend. See the Analytics documentation, <code>Samples~/Scripts/13_AnalyticsSample.cs</code> for the call site, and the new interactive <strong><code>Samples~/Analytics/</code></strong> folder sample (config, scene, README) for a buffering backend registered with <code>RegisterManaged</code> and a Simulate Quit button that shows <code>Shutdown()</code> flushing the batch — matching the standard Scene Management and Game Settings established in 1.1. The sample's registrar activates only when the <code>AnalyticsSample</code> component is present in the loaded scene, so importing the sample never installs its console backend over your own in ordinary game scenes. <strong>Migration note: none — additive and off by default.</strong></li>
+<li><strong><code>IServiceLocator.RegisterManaged&lt;T&gt;()</code> — opt-in engine lifecycle for services you register yourself.</strong> A service created inside an <code>IServiceRegistrar</code> and handed to <code>Register</code> has always been yours to initialize and tear down: the engine calls <code>LateInitialize()</code> and <code>Shutdown()</code> only on services it created (from a <code>ServiceConfiguration</code> toggle or a <code>ServiceRegistrationInfo</code> entry). That left the two documented extension points behaving differently, and made the ADR-007 guidance to "use <code>LateInitialize()</code> for cross-dependencies" a no-op for registrars. <code>RegisterManaged</code> registers exactly like <code>Register</code> and additionally enrols the instance in the engine's lifecycle, so it receives <code>LateInitialize()</code> and <code>Shutdown()</code>; if it supersedes a service the engine created, that instance is retired rather than left enrolled and unreachable. It never calls <code>Initialize()</code> — registrars run after service creation, so initialize before registering, as the samples do. <strong>Migration note: none.</strong> <code>Register</code> is unchanged, so existing registrars behave exactly as before; the member ships as a default interface member that falls through to <code>Register</code>, so a custom <code>IServiceLocator</code> keeps compiling untouched (same approach as <code>ISaveSystem.RequestSave</code>). If you adopt <code>RegisterManaged</code>, drop any <code>Application.quitting</code> teardown you added for that service, or its <code>Shutdown()</code> will run twice.</li>
+<li><strong>Localization Health scanner (editor tooling) — diagnostic scanner for tables, configs, and asset references.</strong> New interactive window at <code>Tools &gt; OxHeart &gt; Localization &gt; Localization Health Scanner</code> and reorganized menu. Scans localization CSV tables and <code>LocalizationConfig</code> assets to detect duplicate keys (<code>LOC001</code>), malformed rows (<code>LOC002</code>), missing language cells (<code>LOC003</code>), missing language headers (<code>LOC004</code>), empty tables (<code>LOC005</code>), named and indexed placeholder mismatches (<code>LOC010</code>, <code>LOC011</code>, <code>LOC012</code>), plural category gaps (<code>LOC020</code>) and unused plural forms (<code>LOC021</code>) via direct <code>PluralRules</code> probing, cyclic language fallbacks (<code>LOC030</code>), unsupported fallback targets (<code>LOC031</code>), table/config language mismatches (<code>LOC032</code>, <code>LOC033</code>), and unresolvable localized asset references (<code>LOC040</code>). Reports can be exported to deterministic JSON and Markdown. Absorbs and updates <code>LocValidator</code>, preserving existing CI entry points (<code>LocValidator.ValidateAll()</code> and <code>ValidateFile()</code>). Editor tooling only — no runtime service, no <code>ServiceConfiguration</code> toggle. See the Localization Health documentation. <strong>Migration note: none — additive.</strong></li>
+<li><strong><code>[OxButton]</code> inspector attribute.</strong> Place <code>[OxButton]</code> on any parameterless method in a <code>MonoBehaviour</code> or <code>ScriptableObject</code> to render a clickable button in the Inspector — no custom editor required. Supports a custom label (<code>[OxButton("Do The Thing")]</code>), works on private methods, records Undo, supports multi-object editing, and respects inheritance. The fallback editor uses <code>isFallback = true</code>, so it never interferes with types that already have a <code>CustomEditor</code>. See <code>Samples~/Scripts/14_OxButtonSample.cs</code>. <strong>Migration note: none — purely additive.</strong></li>
+<li><strong>Release Compliance (editor tooling) — extends the Third-Party Notices generator.</strong> New menu items under <code>Tools &gt; OxHeart &gt; Legal/</code>: <strong>Generate Compliance Artifacts</strong> writes a deterministic <code>compliance-manifest.json</code> (per-component identity, version, source, direct/transitive from <code>packages-lock.json</code>, resolution method, confidence, evidence) and a concise <code>CREDITS.md</code> (one line per package, no license bodies) to <code>Assets/Legal/</code>, alongside the existing <code>THIRD_PARTY_NOTICES.txt</code>; <strong>Preview Compliance Diff</strong> logs added/removed/changed components without writing. Persistent decisions (manual entries, per-field overrides, orphan keep/remove/map) live in <code>ProjectSettings/OxHeartComplianceOverrides.json</code> — <strong>outside</strong> the package, so a package upgrade cannot overwrite them. License ids resolve from each package's declared <code>package.json</code> <code>license</code> field, and — since most Unity packages declare none — otherwise from <strong>distinctive markers in the <code>LICENSE</code> file text</strong> (an explicit <code>SPDX-License-Identifier:</code> tag, or a canonical license phrase: MIT / Apache-2.0 / BSD / ISC / MPL-2.0 / the Unity Companion and Unity Package Distribution licenses → <code>LicenseRef-Unity-*</code>). Anything without a confident match stays <code>UNKNOWN</code> — <strong>never guessed</strong> — and can be filled with a field override. Manifest and credits are deterministic (sorted, no timestamps) so they diff cleanly in review/CI. An <strong>opt-in build hook</strong> can warn or fail a player build when a component's license is <code>UNKNOWN</code> or when compliance changed since the last accepted manifest (both <strong>off by default</strong>); the artifact output folder, overrides path, and policy levels are configured on the Third-Party Notices manifest asset, and the same actions are available from its window. Editor tooling only (like the Setup Wizard) — no runtime service, no <code>ServiceConfiguration</code> toggle. <strong>Convenience tool, not legal advice — it covers the third-party UPM-package surface only, not trademark, marketing/AI disclosures, or loose-<code>Assets/</code> licenses.</strong> See the Release Compliance documentation. <strong>Migration note: none — additive.</strong></li>
+</ul>
+<h3 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Completed the N4 GC-polish batch across the affected runtime paths.</strong> Audio and notification enum lookups now use explicit comparers rather than relying on <code>EqualityComparer&lt;T&gt;.Default</code>. <strong>This is hardening, not a measured saving on 6000.0:</strong> measured in an IL2CPP player on Unity 6000.0.82f1, the default comparer allocates <strong>0 bytes over 2,000,000 lookups</strong>, so it no longer boxes there — the explicit comparers protect against the AOT runtimes where it did, and against the specialization changing again.  recurring audio cleanup reuses its delay and scratch collections; notification-history reads reuse an immutable view until history changes; and dictionary-based game events copy into their pooled parameter storage instead of replacing it.</li>
+<li><strong>Reduced save/load allocation and repeated-work overhead without changing the save contract.</strong> <code>SaveSystem</code> builds a multi-domain container with one final checksum calculation instead of hashing after every domain mutation, <code>GameSaveData</code> maintains exact runtime byte accounting, and compression/encryption avoid avoidable growing-stream and <code>ToArray()</code> copies. Public <code>GameSaveData</code> mutation methods still update integrity immediately, and the serialized payload/checksum scheme is unchanged.</li>
+<li><strong>Bound resource-cache bookkeeping and made health diagnostics cheaper.</strong> Resource memory totals are maintained on cache mutation, stats use one cache pass, eviction-order entries are removed with their cache entries, release-by-object uses reverse indexes, and repeated runtime health checks reuse service-interface discovery instead of rescanning and reflection-invoking the locator.</li>
+<li><strong>Reduced logging work on disabled and emitted paths.</strong> Dynamic game-state transition messages are gated with <code>OxLogger.IsEnabled</code>, the Unity console sink reuses a thread-local formatter, and the file sink uses constant names for normal log levels/channels while preserving fallback formatting for flags and unknown values.</li>
+</ul>
+<p><em>No public API, save format, serialized contract, dependency, or default behavior changed. <strong>Migration note: none.</strong></em></p>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>EventStopListening</code> no longer throws when the engine is already torn down.</strong> Unsubscribing ran through a guard that threw <code>InvalidOperationException: EventRegister not initialized</code> whenever the cached <code>ServiceLocator</code> was absent — which happens routinely at teardown, because Unity gives no ordering guarantee between a MonoBehaviour's <code>OnDestroy</code> and the engine's shutdown, and the cache is deliberately cleared on every Play-enter for Fast Enter Play Mode safety. Every unsubscribe therefore had to be wrapped in a guard or a <code>try</code>/<code>catch</code>, and any that was not produced a red exception on stop — for a cleanup call with nothing left to clean up. <code>EventStopListening</code> now returns silently when there is no bus, on the same reasoning that makes removing an absent dictionary key a no-op. <strong><code>EventStartListening</code> still throws, deliberately:</strong> a caller that believes it subscribed and silently receives nothing is the harder bug to find. See ADR-027. <strong>Migration note: none</strong> — code that previously guarded its unsubscribe keeps working unchanged; the guard is simply no longer required.</li>
+<li><strong>Save config cross-validation at init.</strong> <code>ImprovedGameInitializer</code> now cross-checks <code>OxHeartConfig</code> save flags (<code>compressSaveFiles</code>, <code>encryptSaveFiles</code>) against the corresponding <code>ServiceConfiguration</code> service toggles at startup, catching mismatches (e.g. compression flag enabled but Compression Service disabled) at init instead of on the first save I/O mid-session. The check is skipped entirely when <code>EnableDataPersistenceService</code> is <code>false</code>, so a project that never saves is not warned about save settings it does not use. It also surfaces via the editor Validate Setup context menu, Setup Wizard, and Dependency Checker.</li>
+<li>
+<p><strong>Obfuscation/encryption precedence hardened.</strong> <code>SaveConfig.ToRuntimeSettings()</code> now uses an explicit conditional (<code>UseEncryption = ... &amp;&amp; !ObfuscateSaveFiles</code>) instead of relying on property-setter side-effects and assignment order in an object initializer — reordering two lines could previously have silently flipped which protection was applied. A runtime warning is now emitted when both flags reach the runtime as <code>true</code> (covering the <code>OnValidate</code> editor-only gap for script-generated or YAML-edited config assets).</p>
+</li>
+<li>
+<p><strong>Importing the package into a Unity 6000.6 project no longer logs eight deprecation warnings.</strong> Unity 6000.6 ships two new compiler analyzers that the engine tripped on every compile — <code>UAC0009</code> (the <code>DEVELOPMENT_BUILD</code> preprocessor directive is deprecated in favour of the managed-code-variant directives) and <code>UAC0005</code> (<code>AppDomain.CurrentDomain.GetAssemblies()</code> may return assemblies Unity has already unloaded, risking errors or leaks). Warnings only — the package compiled and ran correctly on 6000.6 throughout — and nothing here changes behaviour on any Unity version. Every <code>DEVELOPMENT_BUILD</code> guard is now <code>DEBUG</code>, including the six <code>[Conditional]</code> attributes on <code>OxLogger</code>'s <code>Log</code>/<code>DebugLog</code>/<code>LogEmphasis</code> (and <code>GameLogger</code>'s). Unity defines <code>DEBUG</code> in the editor and in development player builds and leaves it undefined in release players — exactly where <code>DEVELOPMENT_BUILD</code> was defined — so the ADR-006 release-stripping contract documented in the Logger guide is unchanged: those call sites, argument evaluation included, still compile to nothing in a release build. The reflection scans that enumerate loaded assemblies (external <code>IServiceRegistrar</code> discovery, runtime service-interface discovery, and the editor's dependency checker, save-type validator and sample-scene builder) now route through a single helper that calls Unity's <code>CurrentAssemblies.GetLoadedAssemblies()</code> on 6000.6+ and keeps the previous <code>AppDomain</code> call, unchanged, on 6000.0–6000.5 where that API does not exist — the declared 6000.0 floor is untouched. <strong>Migration note: none</strong> — but if your own game code guards debug-only paths with <code>#if DEVELOPMENT_BUILD</code>, you will see the same <code>UAC0009</code> warning on 6000.6; the fix is the same swap to <code>#if DEBUG</code>, or <code>Debug.isDebugBuild</code> for a runtime check.</p>
+</li>
+<li>
+<p><strong>Third-Party Notices: the Package Manifest window's "Generate Notices" button no longer throws when the curated file doesn't exist yet.</strong> It now creates the commented stub curated file first (matching the <code>Tools &gt; OxHeart &gt; Legal &gt; Generate Third-Party Notices</code> menu item, which already did) instead of failing with <code>FileNotFoundException: Curated notices source is configured but missing</code>. The two entry points are now consistent. <strong>Migration note: none.</strong></p>
+</li>
+<li><strong>Release Compliance: evidence for a package resolved outside the project folder no longer varies by machine.</strong> External evidence is now anchored on the package id (<code>&lt;external&gt;/com.example.foo/package.json</code>) rather than on where the package happens to sit on disk, so the same dependency produces byte-identical manifest entries on a developer machine and on CI, and a package checked out directly into a home folder can no longer leak the user name into a committed artifact.</li>
+<li><strong>Release Compliance: a build no longer fails over an incidental error when no policy is armed.</strong> With only <em>Regenerate on build</em> enabled, a failure to write the artifacts (locked file, read-only output folder) logs an error and lets the build continue. When <strong>On UNKNOWN license</strong> or <strong>On changes</strong> is set to <code>Warn</code>/<code>Fail</code>, an incidental failure still fails the build — that configuration asked for a gate.</li>
+<li><strong>Localization Health: <code>LOC040</code> is no longer reported once per <code>LocalizationConfig</code>.</strong> Findings are deduplicated across configs by expected path, key, and type, so two configs sharing a tables path report a missing asset once; configs with genuinely different tables paths still each report.</li>
+<li>
+<p><strong>Localization Health: exported reports now list the component sources that were scanned.</strong> <code>componentSources</code> was always empty; it is now populated with the distinct prefab and scene paths the localized asset references came from.</p>
+</li>
+<li>
+<p><strong><code>NotificationPresenter</code> now waits for the event bus instead of giving up.</strong> Services initialize asynchronously, so the presenter's <code>OnEnable</code> routinely ran before <code>IEventManager</code> was registered; it checked once, logged a warning, and never subscribed — leaving the presenter permanently deaf on a cold Play. It now retries until the bus is available. The warning it used to print was also wrong: it advised enabling an "Event Service" toggle on <code>ServiceConfiguration</code>, but the event service is a <strong>core</strong> service that is always registered and has no such toggle, so the advice sent buyers looking for a checkbox that does not exist.</p>
+</li>
+<li><strong><code>NotificationPresenter</code> no longer shows an untracked notification forever.</strong> The bundled presenter added a toast on <code>NotificationSent</code> and removed it only on <code>Expired</code>/<code>Dismissed</code> — events that never arrive for a notification sent with <code>Duration &lt;= 0</code> and <code>IsPersistent</code> false, so <em>any</em> buyer sending one got a permanent toast. It now applies its own display lifetime to exactly that case, configurable via <strong>Untracked Toast Seconds</strong> (default 3s; set 0 to disable). Persistent notifications are deliberately excluded — staying until dismissed is what they are for. <strong>Migration note: none</strong> — behaviour changes only for notifications that previously could never be removed.</li>
+<li><strong>Notification sample: Damage toasts stayed on screen permanently.</strong> <code>DamageNotification</code> passed a <code>Duration</code> of <code>0f</code> commented "Instant", but a duration of 0 does not mean <em>show briefly</em> — <code>NotificationService</code> reads it as <strong>do not track</strong>: the notification is announced but never added to the active set, so it is never scheduled for auto-dismiss, no <code>NotificationExpired</code> or <code>NotificationDismissed</code> event ever names it, and <strong>Clear All cannot reach it either</strong>. Every other type in the sample cleared; Damage accumulated until the scene ended. It now uses a real 2-second duration, and the misleading comment is replaced with what the value actually means.</li>
+<li><strong>Importing the Core Script Examples sample through Package Manager no longer logs a false registrar conflict.</strong> That path compiles <code>09_GameServiceRegistrarSample.cs</code> once in <code>Assembly-CSharp</code> and once in <code>OxHeart-Samples</code>; the duplicate <code>GameServiceRegistrar</code> now stands down when the wallet sample has already been registered. The guard and its cross-assembly marker live only in the bundled sample. Engine-level registrar conflict detection is unchanged: genuine two-registrar collisions still log an error naming both assemblies. <strong>Migration note: none — sample-only additive fix.</strong></li>
+</ul>
+<h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Release Compliance:</strong> the license-resolution section now describes what the tool actually does — <code>package.json</code> and the <code>LICENSE</code> file are <strong>both</strong> read and reconciled, and <em>conflicting</em> evidence resolves to <code>UNKNOWN</code> rather than silently preferring one source. Added the reconciliation table, the <code>&lt;external&gt;/…</code> evidence form for packages resolved outside the project folder, a note that the manifest carries the disclaimer and scope statement, and an explanation of why the build gate evaluates policy <em>before</em> writing. Corrected the overrides filename in the artifact table (<code>OxHeartComplianceOverrides.json</code>, not <code>compliance-overrides.json</code>), and rewrote the orphan-decisions section: <code>map</code> rebinds a field override onto a detected replacement id, while <code>keep</code>/<code>remove</code> record review intent and do not add or drop components.</li>
+<li><strong>Localization Health:</strong> documented the three config-sanity findings that were missing from the table (<code>LOC034_INVALID_LANGUAGE_HEADER</code>, <code>LOC035_DEFAULT_LANGUAGE_NOT_SUPPORTED</code>, <code>LOC036_EMPTY_SUPPORTED_LANGUAGES</code>), corrected the <code>LOC001</code> runtime consequence (the <strong>last</strong> duplicate silently overwrites earlier rows — the scanner's own message already said so), and added a <strong>Scope and Limitations</strong> section covering table discovery by convention, per-config <code>LOC040</code> evaluation, and runtime-composed keys.</li>
+<li><strong>Analytics:</strong> added a <strong>Lifecycle</strong> section. The engine calls <code>Initialize()</code>/<code>LateInitialize()</code>/<code>Shutdown()</code> only on services it creates from <code>ServiceConfiguration</code>; a backend registered through <code>IServiceRegistrar</code> is outside that list, so a batching backend must flush on quit itself. The same boundary is now stated in the ADR-007 rules in the Architecture guide.</li>
+<li><strong>Menu Reference:</strong> added the two Release Compliance commands (<strong>Generate Compliance Artifacts</strong>, <strong>Preview Compliance Diff</strong>), which were missing.</li>
+<li><strong>Documentation home:</strong> the service index now lists Scene Management, Game Settings, and Analytics, adds an Editor Tooling section, and lists the Analytics sample. The Architecture guide's ADR index extends through ADR-024.</li>
+<li><strong><code>Third Party Notices.md</code> corrected — it understated the packages OxHeart declares and gave the wrong import order.</strong> Addressables was listed as <strong>2.5.0</strong>; the declared dependency is <strong>2.9.1</strong>. Two declared built-in modules, <code>com.unity.modules.audio</code> and <code>com.unity.modules.physics</code>, were missing from the table entirely. The introduction also stated that Unity installs OxHeart's package dependencies automatically — true for a UPM install, <strong>false for the Asset Store <code>.unitypackage</code></strong>, which is how you received OxHeart: Addressables and Newtonsoft JSON must be installed through Package Manager <em>before</em> importing, or the package will not compile. The publisher line also still carried pre-rebrand product naming. Nothing about your licence obligations changed; the file now describes the dependency set accurately.</li>
+<li><strong><code>Documentation~/README.md</code> System Requirements corrected</strong> — same stale Addressables 2.5.0 claim, no uGUI entry, no mention of the built-in Audio and Physics modules, and no import-order warning. It now matches the package README and the notices file.</li>
+<li><strong>A hardcoded version was removed from the Deterministic RNG sample's README</strong>, which used <code>.../1.1.0/Rng/</code> as a literal example of the imported-sample path.</li>
+<li><strong>Corrected the <code>link.xml</code> placement guidance, which promised protection on an install path that would not have had it.</strong> The bundled <code>link.xml</code> comment and the IL2CPP guide both stated that Unity honours a <code>link.xml</code> at a UPM <em>package</em> root. It does not — package-root link files are intentionally ignored by the linker, and the supported mechanisms for a UPM package are an assembly-embedded <code>link.xml</code> or <code>IUnityLinkerProcessor.GenerateAdditionalLinkXmlFile</code>. <strong>Your project is unaffected in OxHeart's shipped form:</strong> the Asset Store <code>.unitypackage</code> restores to <code>Assets/OxHeart/</code>, and Unity honours a <code>link.xml</code> anywhere under <code>Assets/</code> — which is the mechanism the file has always actually relied on. What was wrong was the promise made for a different install path: the Quick Start also documented an "Add package from disk / git URL" route, and on that route the bundled file would have been silently ignored while the IL2CPP guide said engine types were "safe at any stripping level with no action on your part" — the linker would then have stripped the engine's reflection-created service constructors, surfacing at boot as <code>Cannot register null service of type I…</code> in an IL2CPP player only, with no compile error and no Editor symptom. The Quick Start no longer documents that route (<code>.unitypackage</code> import is the supported install), and both the comment and the guide now state the real rule plus what to do if you relocate the folder into <code>Packages/</code> yourself: copy the four <code>&lt;assembly&gt;</code> entries into a <code>link.xml</code> under your own <code>Assets/</code>. Documentation and one XML comment only — no code, public API, serialized field, or <code>&lt;assembly&gt;</code> entry changed. <strong>Migration note: none.</strong></li>
+<li><strong>Dropped stale "in 1.0" phrasing</strong> from the cheat sheet, config guide, docs README and Time Management page, and removed the <code>1.0.x</code> sections from this changelog. Those versions were internal pre-release checkpoints that were never published, so they described releases no buyer received.</li>
+<li><strong>DataPersistence: encryption/obfuscation precedence corrected.</strong> <code>DataPersistence.md</code> previously stated that encryption takes precedence over obfuscation at runtime — the code does the opposite (obfuscation wins in all three resolution paths). Corrected to document the actual behaviour: obfuscation and encryption are mutually exclusive, obfuscation takes precedence.</li>
+<li><strong>DataPersistence: compression one-way-door warning added.</strong> <code>DataPersistence.md</code> § Compression and the Puzzle profile line in <code>02-SERVICES-CHECKLIST.md</code> now warn that changing <code>compressSaveFiles</code> after release invalidates every existing save file (compression state is not self-describing on disk, unlike obfuscation/encryption which are recorded in the file extension).</li>
+<li><strong>Analytics: added a "What Your Backend Owns" section.</strong> Documents the boundaries the minimal interface leaves to the backend: asynchronous SDK start-up (<code>Initialize()</code> is synchronous and the engine has no "ready" concept — buffer events until your SDK accepts them, as the bundled sample backend does), consent (the engine neither gathers nor stores it, and never starts collection for you), event-name and parameter validation (passed through unvalidated; <code>IReadOnlyDictionary&lt;string, object&gt;</code> is deliberately wider than most backends accept, so convert in your wrapper), and batching/retries/offline queueing.</li>
+</ul>
+<h2 id="110-2026-08-14">[1.1.0] - 2026-08-14<a class="headerlink" href="#110-2026-08-14" title="Permanent link">&para;</a></h2>
+<h3 id="release-summary_2">Release Summary<a class="headerlink" href="#release-summary_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>First public release:</strong> OxHeart 1.1.0 is the package's debut release on the Unity Asset Store; earlier <code>1.0.x</code> versions were internal development checkpoints and were never published.</li>
+<li><strong>New game services:</strong> introduces opt-in Scene Management and Game Settings services, including asynchronous scene transitions, progress and fades, persistent display settings, and safe resolution confirmation and rollback.</li>
+<li><strong>Editor tooling:</strong> adds IL2CPP save-type validation and a Third-Party Notices generator to catch stripping-sensitive save fields and help projects assemble dependency attribution.</li>
+<li><strong>Ready-to-use presentation and samples:</strong> adds a default notification toast presenter and expands the bundled samples with scene-management, game-settings, persistence, audio, notification, and legal-notice improvements.</li>
+<li><strong>Reliability and compatibility:</strong> fixes Unity math-structure persistence, notification clearing, Addressables startup and version compatibility, optional Input System handling, audio sample lifecycle, and several misleading or incomplete diagnostics.</li>
+<li><strong>Product foundation:</strong> establishes the OxHeart package identity, removes the nonfunctional pre-release Asset Updater subsystem, and strengthens IL2CPP and versioned-documentation guidance before the public debut.</li>
+<li><strong>Upgrade impact:</strong> no migration is required because this was the first publicly available OxHeart version. The normal Semantic Versioning compatibility contract applies from this release onward.</li>
+</ul>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>Tools &gt; OxHeart &gt; Validate Save Types</code> — catches save fields IL2CPP stripping would silently drop.</strong> Scans every <code>PersistableData</code> subclass in your project and reports public <strong>auto-properties</strong>, the one save-data shape the managed linker can remove without any runtime signal. If nothing in your own code ever calls such a getter — ordinary for data written during play and read back only by the loader — the linker strips it, the serializer never sees the member, and its key is simply absent from the save file: no exception, no warning, no quarantine entry. The report names each type and property and gives the two fixes that work (a <code>[SerializeField]</code> backing field, or a <code>link.xml</code> entry), including the caveat that changing shape renames the serialized key and so needs a <code>SchemaVersion</code> bump plus a migration. This is deliberately an <strong>editor</strong> check: after stripping, reflection has no baseline to compare against, so a player build cannot detect what it lost — the shape has to be caught before the linker runs. Types in the engine's own assemblies are skipped, since the package-root <code>link.xml</code> already preserves them. Editor tooling only — no runtime service, no <code>ServiceConfiguration</code> toggle, no runtime cost. <strong>Migration note: none — additive.</strong></li>
+<li><strong>Scene Management service (<code>ISceneService</code>).</strong> A new optional, opt-in service (off by default — enable "Scene Service" in <code>ServiceConfiguration</code>, under <em>Game Services</em>) for async scene load/unload with progress. <code>LoadSceneAsync(nameOrKey, options)</code> streams a scene from the Build Settings list or Addressables — one <code>SceneSource.Auto</code> option resolves Addressables-then-build-settings and <strong>falls back quietly with no error-log noise</strong> when Addressables has no entry for the key (the P1 quiet-fallback contract). Progress is reported as a monotonic <code>0 → 1</code> (Unity's <code>allowSceneActivation</code> 0.9 activation quirk is mapped) through both a direct <code>OnLoadProgress</code> event and pooled <code>SceneEvents.LoadStarted</code>/<code>LoadProgress</code>/<code>LoadCompleted</code> bus events. Optional CanvasGroup fade-out/fade-in is driven by the service's <strong>own</strong> <code>DontDestroyOnLoad</code> overlay canvas — it never touches your camera or game UI — and an optional <code>AutoSaveBeforeLoad</code> requests an immediate save through the AutoSave service before the load (warn-and-skip if AutoSave is disabled). The service is graceful: a missing scene, an empty key, or a load superseded by a newer one returns a failed <code>SceneLoadResult</code> and <strong>never throws</strong>; a second load cancels the first (single in-flight load, no queue — deliberately no scene-dependency graph). <code>SceneServiceConfig</code> supplies the fade colour, opt-in fade durations, and overlay sort order. Ships with the <strong>Scene Management</strong> sample (<code>Samples/SceneManagement/</code>): <code>SceneTransitionSample</code> + <code>SceneTransitionA</code>/<code>SceneTransitionB</code> scenes demonstrating Auto / Build Settings / Addressables loads with fades and an on-screen progress bar. See the "Scene Management" documentation and ADR-024. <strong>Migration note: none — additive and off by default.</strong></li>
+<li><strong>Game Settings service (<code>IGameSettingsService</code>).</strong> A new optional, opt-in service (off by default — enable "Game Settings Service" in <code>ServiceConfiguration</code>) that owns the standard graphics/display options — quality tier, resolution + fullscreen mode, vsync, target frame rate — persisting them across restarts (PlayerPrefs), applying them on init, and raising <code>SettingsChanged</code>. Resolution changes go through a revert/confirm safety: <code>ApplyResolution(...)</code> applies the new mode immediately and returns an <code>IResolutionChangeHandle</code>; unless you <code>Confirm()</code> it before the timeout it auto-reverts to the last confirmed resolution. The countdown runs on the Time service's <strong>unscaled</strong> clock, so it still fires while the game is paused (<code>timeScale = 0</code>), and an unconfirmed change is reverted on the <strong>next launch</strong> — so a bad mode can never strand the player, even across a crash or quit mid-countdown. Per-setting "manage" toggles on the new <code>GameSettingsConfig</code> let a game hand only some settings to the service. Requires the Time service (on by default). Ships with a click-and-run <code>GameSettings.unity</code> scene wrapping the existing runtime-built options panel — the "Screen now" readout reports the actual measured frame rate (a <code>Time.unscaledDeltaTime</code>-based counter, averaged and refreshed twice a second) alongside the Target FPS setting, so stepping the target visibly caps the real rate rather than only showing the value you chose. <code>CurrentResolution</code> tracks the resolution the service itself last applied rather than reading <code>Screen.currentResolution</code> back — in windowed / <code>FullScreenWindow</code> (the default fullscreen mode), that Unity API reports the display's native mode and never reflects a <code>Screen.SetResolution</code> call, which made a confirmed resolution change look like it silently failed to persist even though it had genuinely saved and was correctly re-applied on the next launch. <code>CurrentResolution</code> still falls back to the raw display read when resolution is unmanaged. See the "Game Settings" documentation and ADR-023. <strong>Migration note: none — additive and off by default.</strong></li>
+<li><strong>Default notification toast presenter (<code>NotificationPresenter</code>).</strong> A drop-in, sample-adjacent MonoBehaviour that renders <code>INotificationService</code> notifications as stacked, priority-coloured toasts — so buyers see notifications on screen without building UI first. Add it to any GameObject in an initialized scene (Notification + Event services enabled) and it builds its own uGUI canvas at runtime; no prefab or scene wiring required. It is a pure view: the notification service owns expiry/dismissal (and already never auto-dismisses Critical or persistent notifications), so the presenter runs <strong>no timers of its own</strong> — it adds a toast on <code>NotificationSent</code> and removes it on <code>NotificationExpired</code>/<code>NotificationDismissed</code>, honouring stacking, a configurable <code>MaxVisibleToasts</code>, priority ordering, and persistence. It lives in the <code>OxHeart-Samples</code> assembly; the engine core gains no dependency on it, and the NotificationSystem sample now spawns it automatically. <strong>Migration note: none — additive.</strong></li>
+<li><strong>Third-Party Notices generator (editor tooling) + display sample.</strong> New editor tools under <code>Tools &gt; OxHeart &gt; Legal/</code> that scan resolved UPM packages, read each package's license file (<code>LICENSE.md</code> / <code>LICENSE.txt</code> / <code>LICENSE</code> / <code>Third Party Notices.md</code>), merge them with a buyer-curated text file, and write a consolidated <code>THIRD_PARTY_NOTICES.txt</code> (default output: <code>Assets/StreamingAssets/THIRD_PARTY_NOTICES.txt</code>). A committed <code>ThirdPartyNoticesManifest</code> ScriptableObject holds paths, product name, exclude / force-include lists, and two <strong>opt-in</strong> build flags (<code>RegenerateOnBuild</code>, <code>ValidateOnBuild</code> — both off by default so the engine is never hostile-by-default). The Package Manifest window exposes one checkbox per package whose state mirrors the generator's include decision. This is editor tooling only (like the Setup Wizard) — no runtime service, no <code>ServiceConfiguration</code> toggle. Ships with the <strong>Third-Party Notices</strong> uGUI sample (<code>Samples/ThirdPartyNotices/</code>) that loads the generated file from StreamingAssets cross-platform and displays it in a scroll view, plus a click-and-run <code>ThirdPartyNotices.unity</code> scene (camera + component; no engine initializer). Docs carry an explicit "convenience tool, not legal advice — you own your attribution obligations" disclaimer. See the Third-Party Notices documentation. <strong>Migration note: none — additive.</strong></li>
+</ul>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Data Persistence sample silently saved <code>0</code> when a numeric field held non-numeric text.</strong> Typing something like <code>abc</code> into <strong>Level</strong> or <strong>Gold</strong> fell through a <code>TryParse</code>-or-zero helper, so the save reported success while the value read <code>0</code> — indistinguishable from the save system having dropped it. The sample now says so: the status line names the offending field and its rejected text, and a warning goes to the console. <code>0</code> is still stored so <strong>Save</strong> never blocks, and an empty field stays a quiet <code>0</code> (that is the ordinary "nothing typed yet" case, not a mistake). No engine change — the save system stored exactly the value it was handed; only the sample's input handling was silent about coercing it.</li>
+<li><strong>The Scene Management sample gave no hint that an Addressable scene's <em>address</em> must match the key.</strong> Ticking <strong>Addressable</strong> on a scene makes Unity default its address to the full asset path (<code>Assets/…/Scenes/SceneTransitionA.unity</code>), but <code>LoadSceneAsync</code> is called with the key <code>SceneTransitionA</code> — so the Addressables load path failed with nothing explaining why. <code>ISceneService</code> itself now returns an actionable error instead of a bare "not found": a failed <code>SceneSource.Addressables</code> load names the exact address the scene needs and warns that Unity's default address (the full asset path) will never match, and a failed <code>SceneSource.BuildSettings</code> load points at <strong>File &gt; Build Settings</strong>. The sample's own failure message names the address too, and the Scene Management guide states the rule for your own scenes — including the wrinkle that <code>SceneSource.Auto</code> hides the mismatch by design (its Addressables probe is silent, so a wrongly-addressed scene quietly falls back to Build Settings and looks like it worked). Diagnostic text only — <code>SceneLoadResult.Success</code>, the failure conditions, and every API signature are unchanged.</li>
+<li><strong><code>ClearNotifications()</code> left cleared notifications on screen forever.</strong> The method emptied the active set directly, so it raised no event at all — unlike <code>DismissNotification()</code> (which raises <code>NotificationDismissed</code>) and the auto-expire path (which raises <code>NotificationExpired</code>). Worse, clearing also <em>suppressed</em> the already-scheduled <code>NotificationExpired</code>: that path is guarded by an internal "was it still active?" check, which now found nothing to remove, so the event never fired either. Any UI driven by the documented notification events — including the bundled <code>NotificationPresenter</code> toast presenter new in this release — was therefore never told the notifications had gone, and kept displaying them permanently, for every notification regardless of duration. Reproducible in the <strong>Notification System</strong> sample: pressing <strong>Clear All</strong> emptied the service but left every toast on screen. A bulk clear is a manual removal, so it now raises one <code>NotificationDismissed</code> per cleared notification, exactly as a single dismiss does; the <code>Dismissed</code>-vs-<code>Expired</code> distinction that lets consumers tell a user action from a timeout is unchanged. Routing the clear through the shared removal helper also cancels each notification's pending auto-dismiss task, which the previous implementation left scheduled to fire and quietly no-op. <strong>Migration note: none — if you subscribe to <code>NotificationDismissed</code> you will now receive one event per notification when <code>ClearNotifications()</code> is called, which is the behaviour the event contract always implied.</strong></li>
+<li><strong>The declared Addressables dependency floor (<code>2.5.0</code>) does not compile on Unity 6000.5+.</strong> Confirmed by importing the package into a clean project on Unity 6000.5.8f1 with <code>com.unity.addressables</code> at the declared <code>2.5.0</code> floor: compilation failed with <code>error CS0619: 'Object.GetInstanceID()' is obsolete: 'Use GetEntityId instead.'</code> inside Addressables' own source (<code>AsyncOperationBase.cs</code>, <code>VirtualAssetBundle.cs</code>). Unity 6000.5 hard-obsoletes <code>Object.GetInstanceID()</code> (an error, not a warning), and Addressables 2.5.0 still calls it — a genuine compile-time incompatibility baked into that package version, not a soft recommendation. <code>2.5.0</code> continues to compile fine on Unity 6000.0.81f1; <code>2.9.1</code> was confirmed clean on both 6000.0.81f1 and 6000.5.8f1 in the same clean-project test. The floor in <code>package.json</code> is now <code>2.9.1</code>. Every EditMode/PlayMode/IL2CPP run in this repository has in fact compiled against <code>2.9.1</code> all along — the <em>shipped</em> dependency declaration was the only place still advertising the older, now-broken floor. <strong>Migration note: none</strong> — a strictly higher dependency floor, and no buyers have imported the incorrect one.</li>
+<li><strong>Every scene logged red Addressables console errors on boot in a fresh buyer project.</strong> The shipped <code>DefaultResourceManagementConfig.asset</code> — which every sample and every fresh consuming project resolves <code>ResourceManagementConfig</code> to by convention, since <code>ServiceConfiguration.resourceManagementConfigName</code> is blank everywhere — carried <code>enableAddressables: 1</code>. Any project that had not built Addressables groups (the default out-of-box state for anyone evaluating the free samples) got <code>Addressables.InitializeAsync()</code> called anyway, and Addressables logs its own "Unable to load runtime data" errors via internal <code>Debug.LogError</code>/<code>LogWarningFormat</code> calls as a side effect of running the operation — before the engine's own <code>try/catch</code> around the awaited handle ever gets control back, so no amount of exception handling in <code>ResourceService</code> could suppress it. Confirmed live in a clean buyer-simulation project: a built player was console-clean with the flag off and produced three Addressables errors on every affected scene with it on. <strong><code>enableAddressables</code> now ships <code>false</code> on the default config.</strong> All 13 samples load their assets from <code>Resources</code> and were unaffected by the change. <code>ResourceManagementConfig.enableAddressables</code>'s C# field default is unchanged (<code>true</code>) — that default is the intentional ADR-001 fallback used only when no config is registered at all — this fix is to the shipped <strong>asset's</strong> serialized value, not the class default. Flip it on once you have built Addressables groups for your project. <strong>Migration note: none</strong> — 1.1.0 is the debut, and any project that already built Addressables groups and wants the shipped default to demonstrate them can flip the one checkbox back on.</li>
+<li><strong>Sample scenes required the optional Input System package, breaking 8 of the 13 samples without it.</strong> Every EventSystem-bearing sample scene serialized an <code>InputSystemUIInputModule</code>, because the scene generator attached whichever input module existed on the machine that authored the scene — and that machine had <code>com.unity.inputsystem</code> installed. In a project without the package the component resolved to a <strong>missing script</strong>, leaving the EventSystem with no input module at all, so the on-screen buttons in Getting Started, Audio, Save/Load, Events, Localization, Notifications, Object Pooling and RNG did nothing. This contradicted the README's promise that with neither input backend available the samples "still compile, run, and work from their on-screen UI buttons" — the one configuration it explicitly guaranteed was the one that broke. The scenes now carry <code>SampleEventSystemInstaller</code>, which adds the right module at runtime: <code>InputSystemUIInputModule</code> when the package is genuinely installed and the new backend is active, <code>StandaloneInputModule</code> otherwise, and a clear warning when neither backend is usable. <code>com.unity.inputsystem</code> remains undeclared in <code>package.json</code> — the engine still never reads input. <strong>Migration note: none.</strong></li>
+<li><strong>A registrar-name conflict between two <code>IServiceRegistrar</code> implementations sharing a type name was undiagnosable.</strong> <code>09_GameServiceRegistrarSample.cs</code> explicitly recommends copying its <code>GameServiceRegistrar</code> pattern into your own game code — if that copy keeps the sample's original class name (an easy copy-first-rename-later slip) and the bundled sample stays compiled too, <code>ConfigurableServiceInitializer</code>'s reflection-based registrar scan finds and runs both, and the second one's registrations collide with the first's. The resulting log, <code>Service conflict: ... already registered by 'GameServiceRegistrar', now being overwritten by 'GameServiceRegistrar'</code>, named both sides identically, giving no way to tell that two different assemblies — not one buggy registrar calling itself — were involved. The conflict log now includes each registrar's assembly (<code>'GameServiceRegistrar [YourGame]'</code> vs <code>'GameServiceRegistrar [OxHeart-Samples]'</code>), so the actual cause is visible immediately. Diagnostic-only change — no behavior, timing, or registration outcome is different. <strong>Migration note: none.</strong></li>
+<li><strong>BasicAudio sample: music stopped responding to mute/volume, and couldn't be restarted, after playing for a few seconds.</strong> <code>PlayerController.PlayMusicSound()</code> played the bundled <code>Demo_Music</code> clip (8s) without <code>loop: true</code>, so it played once and completed naturally during ordinary testing — well within the time it takes to toggle mute and drag the volume slider. <code>AudioService</code> correctly disposes a completed one-shot's handle per its documented lifecycle (ADR-004), but the sample's <code>_musicHandle</code> field was never cleared, only <code>IsValid</code> flipped to false: <code>ApplyVolumeToMusic()</code> silently no-op'd on the stale handle (mute/volume appeared dead) and <code>PlayMusicSound()</code>'s dedup guard (<code>_musicHandle != null</code>) permanently blocked restarting. Fixed by playing the music bed with <code>loop: true</code> (matching its intended "keeps playing until stopped" role) and changing the guard to <code>_musicHandle != null &amp;&amp; _musicHandle.IsValid</code>, so the sample recovers even if a future clip swap makes it non-looping again. Sample-only change — no engine API affected. <strong>Migration note: none.</strong></li>
+<li><strong>Saving a <code>Vector3</code> (or <code>Quaternion</code>, <code>Color</code>, <code>Rect</code>, <code>Bounds</code>, …) threw instead of saving.</strong> Storing any Unity math struct in a <code>PersistableData</code> failed with <code>JsonSerializationException: Self referencing loop detected for property 'normalized'</code>. The cause: <code>Vector3.normalized</code> returns a <code>Vector3</code>, which has its own <code>normalized</code>, so a general-purpose serializer reflecting over properties never terminates. The <code>08_DataPersistenceSample</code> sample stored a <code>Vector3</code> position and hit this, and no test covered it. <code>JsonDataSerializer</code> now registers converters for <code>Vector2</code>/<code>Vector3</code>/<code>Vector4</code>, <code>Vector2Int</code>/<code>Vector3Int</code>, <code>Quaternion</code>, <code>Color</code>, <code>Color32</code>, <code>Rect</code> and <code>Bounds</code>, each writing only the type's real components — which terminates the recursion and keeps payloads small (a <code>Vector3</code> is three numbers, not the dozen derived members reflection would otherwise walk). Deserialization tolerates missing components (they read as zero) and ignores unknown ones, so a save written by an older or newer build still loads. <strong>Migration note: none</strong> — the previous behaviour was an exception, so no existing save file can contain one of these values. The written shapes (<code>{"x":…,"y":…,"z":…}</code>) are now part of the save format and are frozen under the same rule as <code>ModelId</code> strings and the checksum scheme.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Removed: the Asset Updater / asset-versioning subsystem.</strong> <code>AssetUpdaterService</code>, <code>IAssetUpdaterService</code>, <code>VersionCatalog</code>, <code>SemanticVersion</code>, <code>AssetVersionInfo</code>, the resource-service versioning extensions, the <code>enableAssetUpdaterService</code> toggle on <code>ServiceConfiguration</code>, the three Asset Updater fields on <code>ResourceManagementConfig</code> (<code>remoteCatalogUrl</code>, <code>localCatalogFileName</code>, <code>assetDownloadSubPath</code>), and the <code>VersionedAssetsExample</code> sample have all been deleted. The subsystem could not do what it advertised: the three config fields were never read (the initializer hardcoded an empty catalog URL and fixed <code>persistentDataPath</code> locations), and — more fundamentally — <strong>wiring them would not have helped</strong>, because downloaded files landed in a directory no resource loader ever consults, while the versioning extensions synthesized <code>assetId_version</code> keys and passed them through the ordinary Resources/Addressables/StreamingAssets loaders. There was no path from downloaded bytes to a loadable asset. The bundled sample also resolved a concrete type that was never registered, and the remote catalog's JSON schema was documented nowhere. Rather than ship a service whose core promise cannot be met, it is removed. Teams needing remote content today should use Addressables' own remote catalog support directly. <strong>No compatibility stubs or <code>[Obsolete]</code> shims were left behind</strong> — they would preserve exactly the dead surface this removal exists to eliminate. <strong>Migration note: none — this subsystem never reached a buyer.</strong> It was disabled by default, and no release of this package was ever public (see ADR-026); <code>1.1.0</code> is the debut. If you enabled the toggle while evaluating a pre-release build, remove your <code>IAssetUpdaterService</code> usages — nothing else in the engine referenced it, and every other <code>ResourceManagementConfig</code> and <code>ServiceConfiguration</code> setting is unchanged.</li>
+<li><strong>The engine is now OxHeart.</strong> The package has been renamed from its previous identity throughout: package id (<code>games.moomoo.oxheart</code>), display name, namespace root (<code>OxHeart.*</code>), assembly definitions (<code>OxHeart-Core</code>, <code>-Runtime</code>, <code>-Helpers</code>, <code>-Utility</code>, <code>-Editor</code>, <code>-Samples</code>), every public type that carried the old product name (<code>OxHeartConfig</code>, <code>IOxHeartService</code>, ...), the compile define symbols (<code>OXHEART_DEV</code>, <code>OXHEART_TESTS_ENABLED</code>, <code>OXHEART_STARTUP_DIAGNOSTICS</code>), the editor menu roots (<code>Tools &gt; OxHeart</code>, <code>Assets → Create → OxHeart</code>, <code>Add Component → OxHeart</code>), the documentation site, and the repository and support URLs in <code>package.json</code>. The logger keeps the short form <code>OxLogger</code>. The brand is spelled <strong><code>OxHeart</code></strong> everywhere — internal capital, never <code>Oxheart</code>.</li>
+<li><strong>Nothing in the save contract moved.</strong> No save file format, <code>ModelId</code>, checksum scheme, or quarantine reason code (<code>JSN</code> / <code>CHK</code> / <code>SCH</code>, including the <code>-BAK</code> variants) changed. Five string literals deliberately <strong>keep their pre-rename spelling</strong> because they are save-format contract rather than branding: the package-default obfuscation salt and its companion secret in <code>SecureKeyProvider</code>, the AES key-derivation suffix in <code>AesEncryptionService</code>, the fallback XOR key in <code>XorObfuscationService</code>, and the <code>PlayerPrefs</code> key in <code>GameSettingsService</code>. The first four feed <code>SHA256</code> key derivation — renaming them would produce a valid-looking <em>wrong</em> key and fail silently, so they are frozen, marked in source, and pinned by a regression suite replaying key vectors captured before the rename. See ADR-025.</li>
+<li><strong>Migration note: none.</strong> No version of this package was ever publicly released — 1.0.0 and every 1.0.x tag after it were internal checkpoints. 1.1.0 is the debut release, so there is no upgrade path from an older name and no deprecation shims for it. This is why a rename ships in a minor rather than a major; see ADR-026. From 1.1.0 onward the normal SemVer contract applies in full.</li>
+<li><strong>Sample save types now use <code>[SerializeField]</code> backing fields instead of auto-properties.</strong> <code>DemoProfileData</code> (DataPersistence sample) and <code>PlayerData</code> (<code>08_DataPersistenceSample</code>) changed shape so the samples model the pattern that is safe under IL2CPP managed stripping — see the IL2CPP entry under Documentation. Public API is unchanged: the same <code>PlayerName</code>/<code>Level</code>/<code>Gold</code>/<code>Position</code>/<code>PlayTime</code> properties exist with the same types and accessibility, so sample code and anything copied from it compiles and behaves identically. Only the serialized key names inside the samples' own save files change (<code>Gold</code> → <code>_gold</code>), which affects nothing but a sample save written by a pre-release build. <strong>Migration note: none.</strong></li>
+<li><strong>Sample asset renamed: <code>Samples/TestConfig.asset</code> → <code>Samples/SampleOxHeartConfig.asset</code>.</strong> It is an <code>OxHeartConfig</code> sample asset, not a test artifact, and the old name read as one inside a shipped package. The asset GUID is unchanged, so any reference to it keeps resolving. <strong>Migration note: none</strong> — nothing in the package referenced this asset by GUID or by name, and 1.1.0 is the debut release.</li>
+<li><strong>Release tooling: releases are now cut from persistent <code>release/vX.Y.x</code> line branches, never from <code>develop</code>.</strong> <code>Scripts/create-release.sh</code> creates the line on the first cut of a minor; from then on every rc, final, and patch of that minor is a version-bump commit + annotated tag <strong>on the line</strong>. <code>main</code> is merged only for a final (non-rc) cut of the newest line, and the line back-merges to <code>develop</code> only when it is the newest line — patches to older lines touch neither (their fixes originate on <code>develop</code> and reach the line via <code>Scripts/backport-commit.sh</code>). New guards refuse malformed versions, existing tags, dirty trees on branch switches, and behind-origin branches. A new interactive <code>Scripts/release-wizard.sh</code> shows the live pipeline state (git, Asset Store review status via <code>_internal/RELEASE_STATE.json</code>, docs site) with a suggested next step, and drives cuts, store-submission prep, verdict recording, and docs publishing. Engine-internal only — no package code, public API, or asset changes. <strong>Migration note: none for buyers; maintainers cut from line branches from now on (see <code>_internal/Documentation/Release/RELEASE_PIPELINE.md</code>).</strong></li>
+<li><strong>Release tooling: <code>backport-commit.sh</code> no longer offers its inline patch release; <code>publish-theme-only.sh</code> speaks the versioned publisher.</strong> The backport script's "create patch release?" path bumped only <code>package.json</code> (skipping <code>OxHeartVersion.cs</code>, <code>CHANGELOG.md</code>, and the README badges — a tag that fails the release checklist's own version sweep); it now ends by pointing at <code>create-release.sh</code> for the cut. <code>publish-theme-only.sh</code> derives the docs minor from its frozen snapshot and passes it to the now-versioned <code>publish-docs-local.sh</code> (preserving the site's <code>latest</code> alias), instead of calling it with the removed argument-less signature. Maintainer tooling only — no package code changes.</li>
+</ul>
+<h3 id="documentation_1">Documentation<a class="headerlink" href="#documentation_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>IL2CPP guide: corrected the save-type stripping advice, which was insufficient.</strong> The guide told you to add <code>[Preserve]</code> to a <code>PersistableData</code> subclass that is only constructed by deserialization. That is true as far as it goes, but it misses the case that actually causes damage: stripping applies to <strong>members</strong>, not only whole types. A public <strong>auto-property whose getter is never called anywhere in your own code</strong> — ordinary for save data written during play and read back only by the loader — can be removed by the linker even though its class survives. Newtonsoft then never sees the member and the key is <strong>silently absent from the save file</strong>: no exception, no warning, no quarantine entry. Verified on Unity 6000.0 / IL2CPP / Managed Stripping High with the data class in a game assembly: <code>[Preserve]</code> on the class <strong>does not</strong> rescue it — the object still serializes, minus that property. What does work, and is now documented with a comparison table: a <code>[SerializeField]</code> private backing field (the recommended shape — the engine's contract resolver picks these up on purpose, including private fields declared on base classes) or an explicit <code>link.xml</code> entry for the type. Also notes that switching an existing auto-property to a backing field changes the serialized key (<code>Coins</code> → <code>_coins</code>) and therefore needs a <code>SchemaVersion</code> bump and a migration step. No code changed — public fields, <code>[SerializeField]</code> fields, and auto-properties your code does read were already safe, and Newtonsoft itself was never at risk.</li>
+<li><strong>The hosted docs site is now versioned per minor.</strong> The site publishes one folder per minor (<code>/1.0/</code>, <code>/1.1/</code>, ...) with a root <code>versions.json</code> driving Material's header version selector (<code>extra.version.provider: mike</code> in <code>mkdocs.yml</code>), and the root URL redirects to the latest published version. <code>Tools/publish-docs-local.sh</code> now takes the docs version (<code>&lt;X.Y&gt; [--latest]</code>), stages into that version's folder only, and refuses a version that does not match the tree's <code>package.json</code> — so docs builds stay anchored to the released tag. Publishing (commit + push of <code>gh-pages</code>) remains a manual, owner-reviewed step. Pages built before this change (the <code>/1.0/</code> content) do not show the version selector; new versions do.</li>
+</ul>
+<hr />
+<p><em>1.1.0 is the first public release of OxHeart on the Unity Asset Store. Earlier
+<code>1.0.x</code> versions were internal pre-release checkpoints and were never published,
+so no changelog history precedes 1.1.0.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

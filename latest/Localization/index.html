@@ -1423,6 +1423,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fallback-fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fallback Fonts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#japanese-and-chinese-fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Japanese and Chinese Fonts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#automatic-font-switching" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1505,6 +1527,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#lookup-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup order
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1534,10 +1567,43 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#setup_1" class="md-nav__link">
+  <a href="#numbers-and-latin-text-inside-hebrew" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setup
+        Numbers and Latin Text Inside Hebrew
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inserted-values-names-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inserted Values (Names, Numbers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
       
     </span>
   </a>
@@ -2910,6 +2976,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fallback-fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fallback Fonts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#japanese-and-chinese-fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Japanese and Chinese Fonts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#automatic-font-switching" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2992,6 +3080,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#lookup-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup order
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3021,10 +3120,43 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#setup_1" class="md-nav__link">
+  <a href="#numbers-and-latin-text-inside-hebrew" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setup
+        Numbers and Latin Text Inside Hebrew
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inserted-values-names-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inserted Values (Names, Numbers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
       
     </span>
   </a>
@@ -3399,7 +3531,7 @@
 <li><strong>Font Localization</strong>: Per-language font switching for CJK, Arabic, Cyrillic, etc.</li>
 <li><strong>Plural Rules</strong>: CLDR plural categories (zero/one/two/few/many/other) for 30+ languages</li>
 <li><strong>Case Transforms</strong>: UpperCase, LowerCase, TitleCase, UpperFirst applied after lookup</li>
-<li><strong>RTL Support</strong>: Automatic text direction and alignment flipping for Arabic/Hebrew</li>
+<li><strong>RTL Support</strong>: Automatic text direction, alignment flipping, and correct ordering of numbers and Latin text inside Hebrew (TextMeshPro). Arabic letter shaping is not included — see <a href="#rtl-language-support">RTL Language Support</a></li>
 <li><strong>Per-Language Memory</strong>: Split CSV files, load/unload per language, auto-split on build</li>
 <li><strong>Localized Audio</strong>: Component-based audio clip switching on language change</li>
 <li><strong>Text Formatting</strong>: Culture-specific number, date, and currency formatting</li>
@@ -3919,11 +4051,28 @@ Language Fonts:
 │   └── Size Scale: 1.2                     ← multiplied with designer-set font size
 ├── Japanese
 │   ├── TMP Font: NotoSansJP-Regular
+│   ├── Fallbacks: [NotoSansJP-Kanji-Ext]   ← extra glyph sources while Japanese is active
 │   └── Size Scale: 1.1
 └── Arabic
     ├── TMP Font: NotoSansArabic-Regular
     └── Size Scale: 1.0
 </code></pre></div>
+<h3 id="fallback-fonts">Fallback Fonts<a class="headerlink" href="#fallback-fonts" title="Permanent link">&para;</a></h3>
+<p>The <strong>Fallbacks</strong> list on a language entry is appended to that entry's TMP font's own fallback
+list while the language is active, and removed again when you switch language or the service
+shuts down. Fonts already in the TMP font's fallback list are left alone. Use it when one font
+asset can't hold every glyph the language needs — for example a Japanese font built from a
+common-kanji subset, with a second asset carrying the rest. If an entry has no TMP font of its
+own, the fallbacks attach to the <strong>Default Font</strong>.</p>
+<h3 id="japanese-and-chinese-fonts">Japanese and Chinese Fonts<a class="headerlink" href="#japanese-and-chinese-fonts" title="Permanent link">&para;</a></h3>
+<p>Japanese and Chinese share character codes but draw many of them differently (Han
+unification), so give each its own entry and font — a Chinese font renders Japanese text with
+visibly wrong glyph shapes, and vice versa. A full Japanese character set is far larger than a
+static TMP atlas holds comfortably; use a <strong>Dynamic</strong> TMP font asset, or a static subset plus
+<strong>Fallbacks</strong> for the remainder.</p>
+<p>Line breaking for Japanese is done by TextMeshPro, not by this system: TMP breaks between
+Japanese characters and applies the "can't start / can't end a line" rules from the <strong>Line
+Breaking Rules</strong> in your TMP Settings asset. Vertical text and furigana are not supported.</p>
 <h3 id="automatic-font-switching">Automatic Font Switching<a class="headerlink" href="#automatic-font-switching" title="Permanent link">&para;</a></h3>
 <p><code>LocalizedText</code> components automatically apply the correct font on language change when <code>Update Font</code> is enabled (default). No additional code needed.</p>
 <h3 id="standalone-font-applier">Standalone Font Applier<a class="headerlink" href="#standalone-font-applier" title="Permanent link">&para;</a></h3>
@@ -3932,6 +4081,10 @@ Language Fonts:
 <span class="c1">// The component auto-switches font on language change without text localization</span>
 <span class="na">[AddComponentMenu(&quot;OxHeart/Localization/Localized Font Applier&quot;)]</span>
 </code></pre></div>
+<p>While a right-to-left language is active it also applies the same direction handling as
+<code>LocalizedText</code> (see <a href="#rtl-language-support">RTL Language Support</a>), so the strings you set
+from code display correctly too. In a project that never activates a right-to-left language it
+does not touch alignment or direction at all.</p>
 <h3 id="programmatic-access">Programmatic Access<a class="headerlink" href="#programmatic-access" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">TMP_FontAsset</span><span class="w"> </span><span class="n">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetFontForCurrentLanguage</span><span class="p">();</span>
 <span class="n">Font</span><span class="w"> </span><span class="n">legacyFont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetLegacyFontForCurrentLanguage</span><span class="p">();</span>
@@ -3940,18 +4093,19 @@ Language Fonts:
 </code></pre></div>
 <hr />
 <h2 id="plural-rules">Plural Rules<a class="headerlink" href="#plural-rules" title="Permanent link">&para;</a></h2>
-<p>Languages have different plural forms. English has 2 (one/other), Arabic has 6, Japanese has 1. The system uses CLDR/ICU plural categories.</p>
+<p>Languages have different plural forms. English has 2 (one/other), Hebrew has 3 (one/two/other), Arabic has 6, Japanese has 1. The system uses CLDR/ICU plural categories.</p>
 <h3 id="csv-format">CSV Format<a class="headerlink" href="#csv-format" title="Permanent link">&para;</a></h3>
 <p>Use bracket suffixes for plural variants:</p>
-<div class="highlight"><pre><span></span><code>Key,English,French,Polish
-ITEM_COUNT[one],{count} item,{count} objet,{count} przedmiot
-ITEM_COUNT[few],,,{count} przedmioty
-ITEM_COUNT[many],,,{count} przedmiotów
-ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
+<div class="highlight"><pre><span></span><code>Key,English,French,Polish,Hebrew
+ITEM_COUNT[one],{count} item,{count} objet,{count} przedmiot,פריט אחד
+ITEM_COUNT[two],,,,שני פריטים
+ITEM_COUNT[few],,,{count} przedmioty,
+ITEM_COUNT[many],,,{count} przedmiotów,
+ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów,{count} פריטים
 </code></pre></div>
 <h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="c1">// Resolves plural category for current language, looks up KEY[category]</span>
-<span class="c1">// Falls back to bare KEY if plural variant is missing</span>
+<div class="highlight"><pre><span></span><code><span class="c1">// Resolves the plural category for the current language and looks up KEY[category]</span>
+<span class="c1">// (order below), then substitutes {count}</span>
 <span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">GetPluralText</span><span class="p">(</span><span class="s">&quot;ITEM_COUNT&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">itemCount</span><span class="p">);</span>
 
 <span class="c1">// Extension method</span>
@@ -3976,7 +4130,7 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 </tr>
 <tr>
 <td><code>two</code></td>
-<td>Arabic</td>
+<td>Arabic, Hebrew, Slovenian</td>
 </tr>
 <tr>
 <td><code>few</code></td>
@@ -3992,6 +4146,27 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 </tr>
 </tbody>
 </table>
+<h3 id="lookup-order">Lookup order<a class="headerlink" href="#lookup-order" title="Permanent link">&para;</a></h3>
+<p>For a count, the category's own row is tried first, then progressively more general rows —
+<strong>in the current language before any fallback language</strong>:</p>
+<ol>
+<li>current language <code>KEY[category]</code></li>
+<li>current language <code>KEY[other]</code></li>
+<li>current language bare <code>KEY</code></li>
+<li>then the language fallback chain (and finally the default language), applying the same three
+   steps in each language</li>
+</ol>
+<p>An empty cell counts as missing. So a Hebrew table without <code>[two]</code> rows (or with an empty <code>[two]</code>
+cell) shows Hebrew <code>[other]</code> for a count of 2 — never the English <code>[two]</code> text. These probes are
+silent: only a key that is missing from every language logs the usual "no translation found"
+warning. Add <code>[two]</code> rows for the dual forms (יומיים, שעתיים); the Localization Health scanner
+reports a missing or empty Hebrew <code>[two]</code> cell as LOC020 <strong>Info</strong> when the Hebrew <code>[other]</code>
+cell has a translation. When both are missing, it reports a <strong>Warning</strong>.</p>
+<p>Each language in the chain applies <strong>its own</strong> plural rules: with Japanese active and a key that
+exists only in English, count 1 uses English's <code>[one]</code> and count 2 its <code>[other]</code> — Japanese's
+single "other" category is not forced onto the English text. The raw template is cached per key
+and per combination of categories the chain assigns to the count (a handful of entries per key,
+never one per count); the count is substituted on each call.</p>
 <hr />
 <h2 id="case-transforms">Case Transforms<a class="headerlink" href="#case-transforms" title="Permanent link">&para;</a></h2>
 <p>Apply case transforms after text lookup without creating duplicate keys:</p>
@@ -4002,14 +4177,19 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 <p>Uses <code>CultureInfo</code> for correct casing (handles Turkish İ/i).</p>
 <hr />
 <h2 id="rtl-language-support">RTL Language Support<a class="headerlink" href="#rtl-language-support" title="Permanent link">&para;</a></h2>
-<p>Arabic and Hebrew are automatically detected as RTL. When active:</p>
+<p>Arabic and Hebrew are automatically detected as right-to-left (<code>SystemLanguage.Arabic</code>,
+<code>SystemLanguage.Hebrew</code>). While one is active:</p>
 <ul>
-<li><strong>TMP text</strong>: <code>isRightToLeftText = true</code>, alignment flipped (Left↔Right)</li>
-<li><strong>Legacy text</strong>: Alignment flipped (Left↔Right)</li>
-<li><strong>Layout groups</strong>: <code>LocalizedLayoutGroup</code> component flips <code>HorizontalLayoutGroup.reverseArrangement</code></li>
+<li><strong>TMP text</strong> (<code>LocalizedText</code>, <code>LocalizedFontApplier</code>): <code>isRightToLeftText = true</code>, alignment
+  flipped (Left↔Right), and right-to-left reordering attached via <code>RtlText</code> so numbers, Latin
+  words and brackets display in the right order (see below).</li>
+<li><strong>Layout groups</strong>: the <code>LocalizedLayoutGroup</code> component flips
+  <code>HorizontalLayoutGroup.reverseArrangement</code> and child alignment.</li>
+<li><strong>Legacy <code>UI.Text</code></strong>: alignment flipped only. Legacy Text has no right-to-left layout, so
+  Hebrew renders backwards in it. <code>LocalizedText</code> and <code>LocalizedFontApplier</code> log one warning per
+  component the first time a right-to-left language is applied to one — use TextMeshPro for
+  right-to-left languages.</li>
 </ul>
-<h3 id="setup_1">Setup<a class="headerlink" href="#setup_1" title="Permanent link">&para;</a></h3>
-<p>No configuration needed — RTL detection is automatic based on <code>SystemLanguage.Arabic</code> and <code>SystemLanguage.Hebrew</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">isRTL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_localization</span><span class="p">.</span><span class="n">IsCurrentLanguageRTL</span><span class="p">;</span>
 </code></pre></div>
 <p>For layout containers, add the <code>LocalizedLayoutGroup</code> component:
@@ -4017,6 +4197,177 @@ ITEM_COUNT[other],{count} items,{count} objets,{count} przedmiotów
 // Requires: HorizontalLayoutGroup or VerticalLayoutGroup on same GameObject
 // Auto-flips child order and alignment for RTL languages
 </code></pre></div></p>
+<h3 id="numbers-and-latin-text-inside-hebrew">Numbers and Latin Text Inside Hebrew<a class="headerlink" href="#numbers-and-latin-text-inside-hebrew" title="Permanent link">&para;</a></h3>
+<p>TMP's right-to-left mode lays characters out leftwards in the order they are stored. That is
+right for Hebrew letters and wrong for everything that reads left to right: on its own, TMP
+shows <code>רמה 12</code> with the number as <code>21</code>, and <code>OxHeart</code> backwards. <code>RtlText</code> fixes this the way
+the Unicode Bidirectional Algorithm (UAX #9) does, in two halves:</p>
+<ol>
+<li><strong>Before layout</strong> an <code>RtlTextPreprocessor</code> resolves each paragraph's embedding levels, mirrors
+   brackets, and removes isolate control characters. It never reorders anything.</li>
+<li><strong>After layout</strong> a handler on <code>TMP_Text.OnPreRenderText</code> reorders each <em>laid-out line</em> (rule
+   L2), so a left-to-right phrase that wraps onto several lines still reads in order. It moves
+   each glyph's quad inside the vertex buffers (materials and sprites) and updates <code>characterInfo</code>
+   to match, so link hit-testing and vertex-animation scripts see the drawn positions.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Text in your table</th>
+<th>Displays as expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>רמה 12</code></td>
+<td>number reads <code>12</code></td>
+</tr>
+<tr>
+<td><code>גרסה 1.2.3</code>, <code>השעה 12:30</code>, <code>50%</code>, <code>$5</code></td>
+<td>each stays one number</td>
+</tr>
+<tr>
+<td><code>טמפרטורה -5</code></td>
+<td>the sign stays in front of the number: <code>-5</code></td>
+</tr>
+<tr>
+<td><code>שחק ב-OxHeart עכשיו</code></td>
+<td><code>OxHeart</code> reads left to right</td>
+</tr>
+<tr>
+<td><code>ברוכים הבאים ל Game Over</code> (wrapped)</td>
+<td><code>Game</code> before <code>Over</code>, across lines</td>
+</tr>
+<tr>
+<td><code>שלום (OxHeart)</code></td>
+<td>brackets mirrored to enclose the word</td>
+</tr>
+<tr>
+<td><code>&lt;b&gt;</code>, <code>&lt;color&gt;</code>, <code>&lt;sprite&gt;</code> tags</td>
+<td>kept on the same characters</td>
+</tr>
+</tbody>
+</table>
+<p>The component's <code>text</code> property still holds your original string. Text that needs no
+reordering (pure Hebrew) passes through untouched, with no allocation, and the per-line pass
+allocates nothing once warmed up.</p>
+<p><code>LocalizedText</code> and <code>LocalizedFontApplier</code> attach it automatically. For other TMP text, attach
+it yourself:</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">OxHeart.Core.Localization.Bidi</span><span class="p">;</span>
+
+<span class="n">label</span><span class="p">.</span><span class="n">isRightToLeftText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">label</span><span class="p">.</span><span class="n">alignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextAlignmentOptions</span><span class="p">.</span><span class="n">TopRight</span><span class="p">;</span><span class="w">   </span><span class="c1">// flip alignment yourself</span>
+<span class="n">RtlText</span><span class="p">.</span><span class="n">Attach</span><span class="p">(</span><span class="n">label</span><span class="p">);</span><span class="w">                              </span><span class="c1">// both halves; safe to call repeatedly</span>
+
+<span class="c1">// leaving the right-to-left language:</span>
+<span class="n">RtlText</span><span class="p">.</span><span class="n">Detach</span><span class="p">(</span><span class="n">label</span><span class="p">);</span><span class="w">                              </span><span class="c1">// unsubscribes; nothing is leaked</span>
+<span class="n">label</span><span class="p">.</span><span class="n">isRightToLeftText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Formatted <code>SetText</code> is supported.</strong> <code>label.SetText("רמה {0}", 12)</code>, <code>SetText(StringBuilder)</code> and
+<code>SetCharArray</code> skip TMP's preprocessor. <code>RtlText</code> checks, on every layout, that its levels belong
+to the text that was actually laid out; when they do not, it resolves the levels from the laid-out
+characters themselves (no allocation once warm, apart from the one string TMP builds when <code>text</code> is read after a formatted <code>SetText</code>). Digits, Latin text and signs are reordered the
+same way; the one difference is that <strong>brackets are not mirrored</strong> on that path, because the
+glyphs are already chosen. If a HUD line needs mirrored brackets, assign it through <code>text</code>.
+<code>RtlText</code> knows a layout came through the preprocessor by comparing <code>TMP_Text.text</code> with the
+string it processed, so a label that showed an isolated pair and then receives
+<code>SetText("שחקן Max{0}", 12)</code> is laid out from the new characters, not from the old levels.
+Reading <code>text</code> after a formatted <code>SetText</code> makes TMP build one string per update. Do <strong>not</strong> pass
+isolate controls (U+2066–U+2069) to these paths: TMP can only strip them in text that goes through
+the preprocessor, and otherwise draws them as glyphs (a box in most fonts). Assign any string that
+contains isolate controls — for example one returned by <code>Format</code> with <code>rtlIsolateInsertedValues</code>
+on — through <strong><code>label.text</code></strong> on a TMP label that has <code>RtlText</code> attached, never through <code>SetText</code>
+or <code>SetCharArray</code>.</p>
+<p><code>RtlText.Attach</code> sets neither direction nor alignment — that stays yours. It returns <code>false</code> and
+attaches <strong>nothing</strong> (neither half) when the component already has a <code>textPreprocessor</code> of your
+own (another bidi or shaping library — the post-layout half is meaningless without the levels the
+first half produces), and for text inside a <code>TMP_InputField</code>. <code>RtlText.Attach(label, false)</code>
+turns the sign rule off for that component. The handler does nothing while <code>isRightToLeftText</code>
+is off.</p>
+<p>A bare <code>new RtlTextPreprocessor()</code> assigned to <code>textPreprocessor</code> is no longer enough: it only
+resolves levels, and nothing reorders until <code>RtlText</code> hooks the layout.</p>
+<h3 id="inserted-values-names-numbers">Inserted Values (Names, Numbers)<a class="headerlink" href="#inserted-values-names-numbers" title="Permanent link">&para;</a></h3>
+<p>A value inserted into a translated sentence — <code>{name}</code>, <code>{count}</code>, a <code>string.Format</code> argument —
+has no idea which direction it belongs to. A Latin player name followed by a number inside a
+Hebrew sentence can merge into one left-to-right run, so the number lands on the wrong side of
+the name. The fix is to wrap each inserted value in an invisible first-strong isolate
+(U+2068 … U+2069) so it keeps its own direction; <code>RtlText</code> removes those characters before TMP
+lays the text out.</p>
+<ul>
+<li><strong><code>LocalizedText</code> does this automatically</strong> for its own labels while a right-to-left language
+  is active and <code>RtlText</code> is attached to the label — no setting needed.</li>
+<li><strong>Strings returned to your code</strong> (<code>Format(LocString)</code>, <code>GetText</code> with parameters,
+  <code>GetTextFormatted</code>, <code>GetPluralText</code>) are wrapped only if you turn on
+  <code>LocalizationConfig.rtlIsolateInsertedValues</code> (default <strong>off</strong>). Turn it on when you put those
+  strings into TMP text that has <code>RtlText</code> attached (for example via <code>LocalizedFontApplier</code>), and
+  assign them through <code>label.text</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// rtlIsolateInsertedValues enabled, RtlText attached to `label` (LocalizedFontApplier does this)</span>
+<span class="n">label</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">localization</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="n">locString</span><span class="p">);</span><span class="w">   </span><span class="c1">// not label.SetText(...) / SetCharArray(...)</span>
+</code></pre></div>
+<p>Leave it off if the strings go anywhere else — plain TMP text, legacy <code>UI.Text</code>, logs, saves or
+  string comparisons — because the isolate characters are real characters and some fonts draw
+  them as boxes.</p>
+<p>Left-to-right languages are never wrapped, and their zero-allocation lookup paths are unchanged.</p>
+<p>If you format Hebrew strings yourself and want the same effect, wrap the value in U+2068 and
+U+2069 before inserting it — again only for <code>label.text</code> on a TMP label that has <code>RtlText</code>
+attached.</p>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
+<p>Two fields on <code>LocalizationConfig</code>, both only affecting right-to-left languages:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rtlSignAttachesToNumber</code></td>
+<td>on</td>
+<td>A <code>+</code>/<code>-</code> directly before a digit, at the start of the text or after a space, is part of the number: <code>-5</code> displays as <code>-5</code>, not <code>5-</code>. Off gives the standard algorithm's result (<code>5-</code>).</td>
+</tr>
+<tr>
+<td><code>rtlIsolateInsertedValues</code></td>
+<td>off</td>
+<td>Also wrap inserted values in strings returned to your code (above). <code>LocalizedText</code> labels are wrapped either way.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Migration:</strong> none for projects that never used a right-to-left language. If you worked around
+<code>5-</code> by putting an LRM (U+200E) before the sign, keep it or remove it — both display correctly.</p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Angle brackets and markup.</strong> Only TMP's own tags are markup: <code>&lt;b&gt;</code>, <code>&lt;color=…&gt;</code>, <code>&lt;sprite=…&gt;</code>,
+  <code>&lt;#rrggbb&gt;</code> and the rest of TMP's tag list. <code>&lt;PLAYER&gt;</code> is visible text and is ordered like any
+  Latin word (TMP draws unknown tags as text, so does the preprocessor). With the component's
+  <code>richText</code> turned off, <em>every</em> tag-shaped string is text; <code>RtlText</code> follows <code>richText</code> live,
+  including when you toggle it later. A literal <code>&lt;</code> directly after Hebrew text and before more
+  Latin text can still draw mirrored, as in any bidi implementation, because angle brackets are
+  not paired brackets in the Unicode algorithm.</li>
+<li><strong>Decorations that start or end inside a reordered run.</strong> Underline, strikethrough and
+  <code>&lt;mark&gt;</code> quads are not moved. A decoration that covers a whole run, a whole line, or a stretch
+  of Hebrew is correct (its extent does not change when the run is reversed); one that begins or
+  ends in the middle of a Latin word or number inside Hebrew text is drawn where TMP laid it out,
+  not over the reordered letters.</li>
+<li><strong>Justified alignment.</strong> Justification spacing is added before reordering; text reordered
+  inside a justified line can show slightly uneven gaps.</li>
+<li><strong>Ellipsis and overflow modes that insert characters</strong> (<code>Ellipsis</code>, <code>Truncate</code> with extra
+  glyphs) are laid out by TMP from text that is not in your string; those inserted characters take
+  the paragraph level.</li>
+<li><strong>The first character of a line</strong> takes its advance width from the glyph's metrics (every
+  other character's is measured), so a custom character spacing (<code>&lt;cspace&gt;</code>) on the very first
+  glyph of a reordered line can leave a tiny gap.</li>
+<li><strong>Explicit direction controls</strong>: LRM/RLM (U+200E/U+200F) and the isolates LRI/RLI/FSI/PDI
+  (U+2066–U+2069) are honoured; embeddings and overrides (U+202A–U+202E) are not.</li>
+<li><strong>Arabic</strong>: letter order is handled the same way, but Arabic letters are not joined into their
+  connected forms. Arabic needs a separate shaping step (a shaping library, or pre-shaped text
+  in your tables).</li>
+<li><strong>Other right-to-left languages</strong> (Persian, Urdu) are not in Unity's <code>SystemLanguage</code> and so
+  are not detected.</li>
+<li><strong>Legacy <code>UI.Text</code></strong> cannot lay out right-to-left text at all (see above).</li>
+</ul>
 <hr />
 <h2 id="per-language-memory-management">Per-Language Memory Management<a class="headerlink" href="#per-language-memory-management" title="Permanent link">&para;</a></h2>
 <p>By default, the system loads from a single monolithic <code>StringTable.csv</code>. For shipping games with many languages, you can split into per-language files.</p>
@@ -4387,7 +4738,7 @@ UI_SETTINGS,[!!! Sëttîñgs !!!]
 <li>Per-language font switching (TMP + legacy) for CJK, Arabic, Cyrillic</li>
 <li>CLDR plural rules for 30+ languages</li>
 <li>Case transforms (upper, lower, title, upper-first)</li>
-<li>RTL support with automatic alignment flipping</li>
+<li>RTL support: direction, alignment flipping, and number/Latin ordering inside Hebrew (TMP)</li>
 <li>Localized assets: sprites, audio clips, and other Unity objects</li>
 <li>Culture-specific number, date, and currency formatting</li>
 <li>Serializable fallback chains</li>
@@ -4418,7 +4769,7 @@ UI_SETTINGS,[!!! Sëttîñgs !!!]
 </tr>
 <tr>
 <td><code>LocalizedFontApplier</code></td>
-<td>Font-only switching (no text lookup)</td>
+<td>Font + RTL direction for text set in code (no text lookup)</td>
 </tr>
 <tr>
 <td><code>LocalizedLayoutGroup</code></td>

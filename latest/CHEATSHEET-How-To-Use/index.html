@@ -4480,9 +4480,11 @@ String Cache Size: 1000 - Max resolved/formatted strings kept in the LRU cache (
 Use Lazy Loading: true/false - Not currently implemented; languages always load lazily
 │  └─ Retained for .asset compatibility; slated for removal in 2.0
 Font Config: LocalizedFontConfig - Optional per-language font switching (leave empty to skip)
+RTL Sign Attaches To Number: true/false - Right-to-left only: &quot;-5&quot; displays as &quot;-5&quot;, not &quot;5-&quot; (default on)
+RTL Isolate Inserted Values: true/false - Right-to-left only: wrap {name}/{count} values in strings returned to code in invisible isolates (default off; LocalizedText labels are always wrapped)
 </code></pre></div>
 <blockquote>
-<p>Right-to-left (RTL) handling is automatic — <code>LocalizationService.IsCurrentLanguageRTL</code> drives it for languages like Arabic and Hebrew, so there is no RTL config toggle. A missing key (after the fallback chain is exhausted) renders as <code>#key#</code> and logs a warning; there is no "missing key behavior" setting.</p>
+<p>Right-to-left (RTL) handling is automatic — <code>LocalizationService.IsCurrentLanguageRTL</code> drives it for languages like Arabic and Hebrew, so there is no on/off switch for RTL itself. Numbers, Latin text and brackets inside Hebrew are reordered by <code>RtlText</code> (see Localization → RTL Language Support); the two RTL options above only tune sign handling and inserted values. A missing key (after the fallback chain is exhausted) renders as <code>#key#</code> and logs a warning; there is no "missing key behavior" setting.</p>
 </blockquote>
 <h3 id="create-localization-tables">Create Localization Tables<a class="headerlink" href="#create-localization-tables" title="Permanent link">&para;</a></h3>
 <ol>
