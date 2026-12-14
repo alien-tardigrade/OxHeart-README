@@ -3451,7 +3451,16 @@
 <li><strong>Music</strong>: Background music, ambient tracks</li>
 <li><strong>SFX</strong>: Sound effects, impact sounds</li>
 <li><strong>UI</strong>: Button clicks, notifications</li>
-<li><strong>Voice</strong>: Dialog, narration</li>
+<li>
+<p><strong>Voice</strong>: Dialog, narration</p>
+</li>
+<li>
+<p><strong>Set music import settings.</strong> Select each music clip and, in the Inspector, set <strong>Load Type</strong> to
+   <strong>Streaming</strong> (Vorbis compression, quality around 70%). The default <strong>Decompress On Load</strong> decodes
+   the whole song into memory when it loads — tens of megabytes for a few minutes of stereo audio —
+   and does so on the main thread, which shows up as a hitch when a track starts. Streaming keeps a
+   small buffer per playing clip. Short sound effects are fine with <strong>Decompress On Load</strong>.</p>
+</li>
 </ol>
 <h4 id="22-configure-addressables-recommended">2.2 Configure Addressables (Recommended)<a class="headerlink" href="#22-configure-addressables-recommended" title="Permanent link">&para;</a></h4>
 <p>For better performance and memory management:</p>
@@ -4178,8 +4187,16 @@ for gapless music transitions use the Music Playlist system's crossfade/early-st
 </ul>
 <h3 id="memory-management">Memory Management<a class="headerlink" href="#memory-management" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Addressables automatically handles memory management</strong> for audio assets when enabled</li>
-<li>Large audio files benefit from Addressables' reference counting and streaming</li>
+<li><code>AudioService</code> loads every clip through <code>IResourceService</code> and keeps it cached after the sound ends,
+  so repeated sound effects never reload. Cached clips are only dropped by the resource memory budget
+  (<code>maxMemoryBudgetMB</code>) or entry cap (<code>maxCacheEntries</code>).</li>
+<li><code>MusicPlaylistService</code> releases a music track's clip when that track ends (natural end, Next/Previous,
+  Stop, crossfade-out), so a playlist keeps only the playing track and the preloaded next one resident.</li>
+<li>Import music as <strong>Streaming</strong> (see Step 2.1); the import setting decides how much memory a loaded
+  clip takes far more than how it is loaded.</li>
+<li>A <code>MusicPlaylist</code> entry's <strong>Cover Art</strong> is a direct reference, so every track's cover texture loads
+  with the playlist asset. Keep cover art small, or leave it empty and load art yourself from
+  <code>OnTrackEntryChanged</code>.</li>
 <li>Proper cleanup of persistent handles</li>
 <li>Event subscription management to prevent memory leaks</li>
 </ul>

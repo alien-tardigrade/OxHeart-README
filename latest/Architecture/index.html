@@ -2930,6 +2930,7 @@ Phase 6: LateInitialize() on ALL registered services
 <li>Use <code>GetStream</code> / <code>SetStream</code> when mutating a stream across multiple operations</li>
 <li>Don't use <code>UnityEngine.Random</code> for reproducible gameplay logic</li>
 <li>Don't share one stream between unrelated systems</li>
+<li>Add new streams at the <strong>end</strong> of your enum and never reorder it. Seeds and saved snapshots are keyed by stream position, so inserting or reordering changes every later stream's sequence and restores old saves into the wrong streams, with no error. Renaming a stream is safe.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">MyStreams</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Combat</span><span class="p">,</span><span class="w"> </span><span class="n">Loot</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="p">,</span><span class="w"> </span><span class="n">Ai</span><span class="w"> </span><span class="p">}</span>
 

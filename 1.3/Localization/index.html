@@ -4161,7 +4161,8 @@ cell) shows Hebrew <code>[other]</code> for a count of 2 — never the English <
 silent: only a key that is missing from every language logs the usual "no translation found"
 warning. Add <code>[two]</code> rows for the dual forms (יומיים, שעתיים); the Localization Health scanner
 reports a missing or empty Hebrew <code>[two]</code> cell as LOC020 <strong>Info</strong> when the Hebrew <code>[other]</code>
-cell has a translation. When both are missing, it reports a <strong>Warning</strong>.</p>
+cell, or failing that the bare <code>KEY</code>'s Hebrew cell, has a translation. When none of them does, it
+reports a <strong>Warning</strong>.</p>
 <p>Each language in the chain applies <strong>its own</strong> plural rules: with Japanese active and a key that
 exists only in English, count 1 uses English's <code>[one]</code> and count 2 its <code>[other]</code> — Japanese's
 single "other" category is not forced onto the English text. The raw template is cached per key
