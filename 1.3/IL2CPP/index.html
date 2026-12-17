@@ -2301,7 +2301,9 @@ a <code>SchemaVersion</code> bump plus a migration step, exactly like any other 
 <li>Make an IL2CPP build for your target platform.</li>
 <li>Run it and confirm:</li>
 <li>The engine boots (no <code>ServiceNotFoundException</code> for enabled services).</li>
-<li>Your <code>IServiceRegistrar</code> log lines appear (<code>External registrar executed: ...</code>).</li>
+<li>Your <code>IServiceRegistrar</code> log lines appear (<code>External registrar executed: ...</code>). Check this in a
+     <strong>Development Build</strong>: OxHeart's info-level log lines are compiled out of non-development players,
+     so a release build shows only warnings and errors.</li>
 <li>A save/load round-trip works if you use the save system.</li>
 </ol>
 <p>If a service disappears only in IL2CPP builds (works in the Editor and Mono builds),

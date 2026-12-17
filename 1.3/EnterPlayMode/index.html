@@ -1780,6 +1780,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unity-67-statics-cleanup-warnings-ual0010-ual0013" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unity 6.7: statics-cleanup warnings (UAL0010 / UAL0013)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifying" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1992,6 +2003,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unity-67-statics-cleanup-warnings-ual0010-ual0013" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unity 6.7: statics-cleanup warnings (UAL0010 / UAL0013)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifying" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2098,6 +2120,23 @@ clear the static field from an instance <code>OnDestroy()</code> instead — whi
 <p><strong>2. Derive from an engine singleton base class</strong> (<code>Singleton&lt;T&gt;</code>, <code>PersistentSingleton&lt;T&gt;</code>,
 or <code>RegulatorSingleton&lt;T&gt;</code>) — they already null their static instance on destroy, so your
 singleton is Fast-Enter-Play-Mode-safe for free.</p>
+<hr />
+<h2 id="unity-67-statics-cleanup-warnings-ual0010-ual0013">Unity 6.7: statics-cleanup warnings (UAL0010 / UAL0013)<a class="headerlink" href="#unity-67-statics-cleanup-warnings-ual0010-ual0013" title="Permanent link">&para;</a></h2>
+<p>From Unity 6.7, turning off <em>Reload Domain</em> also turns on an analyzer that asks for
+<code>[AutoStaticsCleanup]</code> or <code>[NoAutoStaticsCleanup]</code> (namespace <code>Unity.Scripting.LifecycleManagement</code>)
+on every static field, auto-property and event.</p>
+<ul>
+<li><strong>OxHeart's own code:</strong> every OxHeart static field, auto-property and event carries
+  <code>[NoAutoStaticsCleanup]</code>, because the engine already resets its statics itself (see above).
+  You will not see these warnings from OxHeart, and the analyzer stays on for your code. On
+  Unity 6.0–6.4, which don't have the attribute, OxHeart compiles its own internal stand-in
+  that does nothing.</li>
+<li><strong>Your code:</strong> you may see them for your own statics. If you reset a static yourself (pattern 1
+  above), mark it <code>[NoAutoStaticsCleanup]</code>. To have Unity reset it for you instead, mark it
+  <code>[AutoStaticsCleanup]</code> and declare the type, and every type containing it, <code>partial</code>.
+  These attributes exist from Unity 6.5, so wrap them in <code>#if UNITY_6000_5_OR_NEWER</code> if your
+  project also supports earlier versions.</li>
+</ul>
 <hr />
 <h2 id="verifying">Verifying<a class="headerlink" href="#verifying" title="Permanent link">&para;</a></h2>
 <p>To confirm your project (engine + your code) is clean under this setting:</p>
