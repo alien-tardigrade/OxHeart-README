@@ -4098,7 +4098,9 @@ If not using Addressables, place the AudioMixer at:
 is raised by the audio service's periodic cleanup sweep (1-second interval), so it can fire
 up to ~1 second <em>after</em> the clip audibly ends. Don't use it for beat-accurate sequencing —
 for gapless music transitions use the Music Playlist system's crossfade/early-start instead.
-<code>StopSound</code>/<code>Dispose</code> and completed fade-outs raise completion immediately.</p>
+<code>StopSound</code>/<code>Dispose</code> and completed fade-outs raise completion immediately.
+A sound waiting for its <code>PlayOptions.delay</code>, or paused with <code>PauseSound</code>, is not complete: it
+completes after it has actually played to its end, so <code>ResumeSound</code> always works.</p>
 </blockquote>
 <h3 id="track-management-volume-control">Track Management &amp; Volume Control<a class="headerlink" href="#track-management-volume-control" title="Permanent link">&para;</a></h3>
 <p><strong>Understanding Volume Control:</strong></p>
@@ -4187,9 +4189,17 @@ for gapless music transitions use the Music Playlist system's crossfade/early-st
 </ul>
 <h3 id="memory-management">Memory Management<a class="headerlink" href="#memory-management" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>AudioService</code> loads every clip through <code>IResourceService</code> and keeps it cached after the sound ends,
-  so repeated sound effects never reload. Cached clips are only dropped by the resource memory budget
-  (<code>maxMemoryBudgetMB</code>) or entry cap (<code>maxCacheEntries</code>).</li>
+<li><code>AudioService</code> loads every clip through <code>IResourceService</code>; each play holds one reference to its clip
+  and gives it back when the sound ends (finishes, is stopped or freed, or the service shuts down).</li>
+<li><strong>One-shots</strong> (sound effects, UI clicks): the finished clip stays cached, unused, so repeated sounds
+    don't reload. The resource memory budget (<code>maxMemoryBudgetMB</code>) and entry cap (<code>maxCacheEntries</code>)
+    unload unused clips, least recently played first, and never a clip a sound is still playing.</li>
+<li><strong>Looping sounds</strong> (ambience, background beds, <code>PlayOptions.loop</code>): the clip unloads when the sound
+    stops, unless another sound is still playing it. Long loops are large and rarely restart right away.</li>
+<li>To keep a clip loaded whatever the budget does, preload it through the audio orchestrator
+    (<code>AudioOrchestratorService.PreloadProfile</code>). It stays loaded until you call <code>UnloadAsset</code> or
+    <code>UnloadAllPreloaded</code>, or the orchestrator shuts down; then it unloads once no sound is playing it.</li>
+<li>With your own <code>IResourceService</code>, every clip is released normally when its sound ends.</li>
 <li><code>MusicPlaylistService</code> releases a music track's clip when that track ends (natural end, Next/Previous,
   Stop, crossfade-out), so a playlist keeps only the playing track and the preloaded next one resident.</li>
 <li>Import music as <strong>Streaming</strong> (see Step 2.1); the import setting decides how much memory a loaded

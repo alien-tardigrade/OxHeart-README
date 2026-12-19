@@ -2942,7 +2942,7 @@
 <li><strong>Addressables Integration</strong> - First-class support for Unity Addressables with automatic initialization</li>
 <li><strong>Asynchronous Loading</strong> - Full support for asynchronous operations using Tasks</li>
 <li><strong>Reference Counting</strong> - Intelligent asset caching with reference counting</li>
-<li><strong>Memory Management</strong> - Budget-based memory management with asset unloading</li>
+<li><strong>Memory Management</strong> - Released assets are given back to the loader that loaded them (an Addressables asset releases its handle), with a memory budget and entry cap that warn when what you hold exceeds them</li>
 <li><strong>Object Pooling</strong> - Efficient GameObject recycling to reduce instantiation overhead</li>
 <li><strong>Event Notifications</strong> - Integration with the engine's event system</li>
 </ul>
@@ -2991,11 +2991,12 @@
 <li><strong>enableAddressables</strong> (true when you create a new config from the menu; <strong>shipped off</strong> in the bundled <code>DefaultResourceManagementConfig.asset</code> that every sample resolves to) - Use Addressables as primary loading system. Leave it <strong>false</strong> until you have built Addressables groups for this project: with none built, <code>Addressables.InitializeAsync()</code> logs Addressables' own "RuntimeData is null" / "Unable to load runtime data" errors on every boot — and the engine cannot suppress them, because they come from inside the Addressables package itself, not from a code path this service controls. Flip it on once your groups exist.</li>
 <li><strong>preferredSource</strong> (Addressables) - Which loader to try <strong>first</strong>. This is an ordering hint, not a filter: the remaining loaders stay in the chain, so a load that does not pin <code>ResourceLoadOptions.PreferredSource</code> still falls through to them. <code>Auto</code> leaves the default order (Addressables → Resources → AssetBundle).</li>
 <li><strong>fallbackToResources</strong> (true) - Fall back to the Resources folder if Addressables fails. Setting it to <strong>false</strong> stops a load from <em>silently</em> falling through to Resources; an explicit <code>PreferredSource = ResourceSource.Resources</code> load is a direct request and still works, and the setting has no effect when <code>enableAddressables</code> is false (there is no primary source to fall back from).</li>
-<li>
-<p><strong>maxMemoryBudgetMB</strong> (512f) - Maximum cached assets memory in MB</p>
-<ul>
+<li><strong>maxMemoryBudgetMB</strong> (512f) - Memory budget for cached assets in MB. The service never unloads an asset you are still holding: when the assets you hold exceed the budget, it logs one warning instead. Use it as an early warning, and free memory by releasing what you no longer need.<ul>
 <li><strong>VR RECOMMENDATION</strong>: Set to 256MB or lower for VR projects</li>
 </ul>
+</li>
+<li>
+<p><strong>maxCacheEntries</strong> (100) - Entry cap for the cache. Like the budget, reaching it with every entry still held logs one warning and unloads nothing; raise it if your game holds more assets at once (for example a gallery of thumbnails).</p>
 </li>
 <li>
 <p><strong>Add ImprovedGameInitializer</strong> to your first scene:</p>
@@ -3318,6 +3319,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="step-1-configure-memory-budgets">Step 1: Configure Memory Budgets<a class="headerlink" href="#step-1-configure-memory-budgets" title="Permanent link">&para;</a></h3>
+<p>The budget never unloads an asset that is still held — an entry leaves the cache only when its last reference is released. The one exception to "released means unloaded" is audio: a clip <code>AudioService</code> has finished playing stays cached, unused, so it replays without reloading, and these unused clips are what the budget and the entry cap unload, oldest first (see the Audio guide, Memory Management). Going over the budget with everything still held logs one warning (and another only after usage has dropped back under it), so treat the budget as an alarm for your target platform, not a garbage collector. Before 1.3.5 the budget and the entry cap unloaded the oldest held asset, which could pull a texture or clip out from under code still using it.</p>
 <p>Adjust memory budgets based on your target platform:</p>
 <p><strong>Desktop/Console</strong>: 512MB-1GB (default 512MB)
 <strong>Mobile</strong>: 256MB-384MB
@@ -3433,6 +3435,14 @@
 <span class="c1">// For string-based loading</span>
 <span class="n">_resourceService</span><span class="p">.</span><span class="n">Release</span><span class="p">(</span><span class="s">&quot;path/to/asset&quot;</span><span class="p">);</span>
 </code></pre></div></p>
+</li>
+<li>Release once for each load, with the id you loaded (or the asset itself). An asset served through <code>FallbackIds</code> is released through the id you asked for; releasing the fallback id directly releases nothing unless you also loaded it yourself.</li>
+<li>If one asset is loaded under several ids (directly and through a fallback), release each load the same way you loaded it, by id or by object. Mixing the two for the same asset can leave it cached until <code>ReleaseAll</code>; it is never unloaded while held.</li>
+<li><code>Release</code> returns <code>false</code> when nothing of yours was released (an unknown id, or one whose remaining references belong to fallback loads).</li>
+<li>A string-id load with <code>UseCache = false</code> (and <code>KeepInMemory = false</code>) has no matching release: its loader keeps the asset until the resource service shuts down. Use cached loads for anything you want to unload. An <code>AssetReference</code> loaded with <code>UseCache = false</code> is released with <code>Release(reference)</code>.</li>
+<li>AssetBundle assets (<code>bundle://name/asset</code>) are unloaded when their last load is released, and the bundle closes once nothing loaded from it is held. A loaded prefab keeps its bundle open until the service shuts down, because scene instances may still use it.</li>
+<li>
+<p><code>Release(reference)</code> only releases loads made through this service. It never releases an operation you started yourself with <code>assetReference.LoadAssetAsync</code>, and returns <code>false</code> when the service holds no load of that reference.</p>
 </li>
 <li>
 <p><strong>Preloading</strong> - Preload assets during loading screens to avoid hitches during gameplay</p>
@@ -3661,7 +3671,13 @@
                           +-------------------+
 </code></pre></div>
 <h2 id="sample">Sample<a class="headerlink" href="#sample" title="Permanent link">&para;</a></h2>
-<p>Import the <strong>Resource Management</strong> sample and open <code>ResourceLoading.unity</code>. <code>ResourceLoadingSample</code> loads and releases the bundled <code>OxHeart/SampleDemo</code> TextAsset through <code>IResourceService</code>. The older console-only scripts in the same folder remain as code references.</p>
+<p>Open <code>Assets/OxHeart/Samples/ResourceManagement/Scenes/ResourceLoading.unity</code> and press <strong>Play</strong>.
+Choose <strong>Load thumbnail</strong> → <strong>Open detail</strong> → <strong>Close thumbnail</strong> → <strong>Close detail</strong>.
+Both views load <code>OxHeart/AlpineLake</code> as a <code>Texture2D</code> and release it by the same ID.
+The sample’s reference count goes from 0 → 1 → 2 → 1 → 0. The loaded asset count and
+estimated memory cover the whole service, so the second view adds no extra texture.</p>
+<p>For examples of preloading, concurrent loads and <code>AssetReference</code>, see
+<code>Assets/OxHeart/Samples/Scripts/03_ResourceManagementSample.cs</code>.</p>
 
 
 
