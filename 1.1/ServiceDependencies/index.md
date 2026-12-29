@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # Service Dependency Ordering
 
 The OxHeart can optionally order service initialization within phases using attributes and a topological sort. This is additive: if no attributes are present, your existing manual order remains unchanged.

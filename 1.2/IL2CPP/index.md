@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # IL2CPP and Managed Code Stripping
 
 OxHeart works on IL2CPP platforms (iOS, Android, consoles, Windows/macOS/Linux IL2CPP —

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # GameInitializer (ImprovedGameInitializer)
 
 > **Note:** The legacy `GameInitializer` class was removed in v0.14.0. Use `ImprovedGameInitializer` in all new projects.

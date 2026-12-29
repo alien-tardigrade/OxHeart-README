@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # Setup Wizard
 
 **A guided, five-step window that creates OxHeart's configuration assets, wires them into a scene initializer, and validates the result — so you don't have to create each asset by hand.**

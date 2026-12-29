@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # OxHeart Configuration System
 A guide to using and customizing the configuration system in games built with OxHeart.
 

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # OxHeart Documentation
 
 **Version `1.1.2`** — see the [Changelog](https://oxheart.moomoo.games/1.1/CHANGELOG/) for what changed.

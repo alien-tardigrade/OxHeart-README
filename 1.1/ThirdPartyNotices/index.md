@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # Third-Party Notices Generator
 
 **Editor tooling that builds a consolidated `THIRD_PARTY_NOTICES.txt` from your resolved UPM packages and a curated hand-written file — so buyers can meet OSS attribution obligations without maintaining the package half by hand.**

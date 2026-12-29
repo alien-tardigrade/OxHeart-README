@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # Helper Utilities
 
 OxHeart ships a small set of runtime helpers alongside the core services. This page documents the helpers that currently exist in the package. It intentionally does not list older math, geometry, string, vector, quaternion, or circular-list helpers because those files are not part of the current `Assets/OxHeart/Runtime/Scripts/Helpers` surface.

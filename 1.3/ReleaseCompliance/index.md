@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # Release Compliance
 
 > New here? Start with the [Legal & Compliance Workflow](https://oxheart.moomoo.games/1.3/LegalComplianceWorkflow/) to see how this tool (the dev-side audit) and Third-Party Notices (the shippable attribution) fit together.

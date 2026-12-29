@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Search OxHeart documentation with keywords or a question. Append &version=X.Y for a specific release."
+  endpoint: "https://oxheart.moomoo.games/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://oxheart.moomoo.games/search.md"
+---
+
 # Analytics
 
 OxHeart provides a thin analytics abstraction — `IAnalyticsService` — that gives your game a single call site for telemetry without coupling it to any specific backend. When the toggle is on but no backend is registered, the engine uses `NullAnalyticsService`, a silent no-op.
