@@ -1,0 +1,21 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://oxheart.moomoo.games/.well-known/search",
+      "service-desc": [
+        {
+          "href": "https://oxheart.moomoo.games/search.openapi.json",
+          "type": "application/json",
+          "title": "OxHeart documentation search (OpenAPI 3.1)"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://oxheart.moomoo.games/search.md",
+          "type": "text/markdown",
+          "title": "Search by question, keyword and release"
+        }
+      ]
+    }
+  ]
+}

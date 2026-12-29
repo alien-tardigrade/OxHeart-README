@@ -1,0 +1,53 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:oxheart.moomoo.games:oxheart-getting-started:skill",
+      "type": "application/agent-skills+md",
+      "displayName": "Get started with OxHeart",
+      "description": "Install OxHeart in a Unity 6 project, configure the first scene and verify that the selected services start.",
+      "url": "https://oxheart.moomoo.games/.well-known/agent-skills/oxheart-getting-started/SKILL.md",
+      "digest": "sha256:dfb6d67b448a54045e7c94df7d3826d131c3c766380e57fb1bffe1e661b0d291",
+      "representativeQueries": [
+        "How do I install OxHeart in a Unity project?",
+        "How do I configure my first scene?"
+      ]
+    },
+    {
+      "identifier": "urn:air:oxheart.moomoo.games:oxheart-save-system:skill",
+      "type": "application/agent-skills+md",
+      "displayName": "Save and restore game progress with OxHeart",
+      "description": "Integrate OxHeart save slots and versioned PersistableData domains in Unity, then verify round trips and migrations with disposable test data.",
+      "url": "https://oxheart.moomoo.games/.well-known/agent-skills/oxheart-save-system/SKILL.md",
+      "digest": "sha256:192fb1d513479bc0a5604eb257b96bca97b5f50f315b41dc3bb243374cc737f3",
+      "representativeQueries": [
+        "How do I persist player state in a save slot?",
+        "How do I keep older saves working?"
+      ]
+    },
+    {
+      "identifier": "urn:air:oxheart.moomoo.games:oxheart-system-selection:skill",
+      "type": "application/agent-skills+md",
+      "displayName": "Choose OxHeart systems for a feature",
+      "description": "Choose OxHeart services for a Unity feature, identify dependencies and decide which state the game should own.",
+      "url": "https://oxheart.moomoo.games/.well-known/agent-skills/oxheart-system-selection/SKILL.md",
+      "digest": "sha256:aed60858dac1ed9a6d274adc3f3469badacd0104f09bb15faf9054eefa1a9a82",
+      "representativeQueries": [
+        "Which OxHeart service fits my feature?",
+        "How do I verify service dependencies?"
+      ]
+    },
+    {
+      "identifier": "urn:air:oxheart.moomoo.games:oxheart-troubleshooting:skill",
+      "type": "application/agent-skills+md",
+      "displayName": "Diagnose OxHeart startup problems",
+      "description": "Diagnose OxHeart startup timeouts, missing Unity services and configuration errors by tracing the first failure and comparing working scenes.",
+      "url": "https://oxheart.moomoo.games/.well-known/agent-skills/oxheart-troubleshooting/SKILL.md",
+      "digest": "sha256:fea9bddebecf2fb203bd91626e9d009705b1dc7fd31854a90949aa70651c305d",
+      "representativeQueries": [
+        "Why does initialization time out?",
+        "Why is one service missing after startup?"
+      ]
+    }
+  ]
+}

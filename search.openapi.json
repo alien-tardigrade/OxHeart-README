@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OxHeart documentation search",
+    "version": "1.0.0",
+    "description": "Search public OxHeart documentation by keyword or question. The default release is latest."
+  },
+  "servers": [
+    {
+      "url": "https://oxheart.moomoo.games"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://oxheart.moomoo.games/search.md"
+  },
+  "security": [],
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchOxHeartDocs",
+        "summary": "Find public documents by keyword or question",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search keywords or question, up to 256 characters after trimming.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "example": "Unity save system"
+          },
+          {
+            "name": "version",
+            "required": false,
+            "description": "Published minor release, or latest. See /versions.json.",
+            "example": "1.3",
+            "schema": {
+              "type": "string",
+              "pattern": "^(latest|[0-9]{1,3}\\.[0-9]{1,3})$",
+              "default": "latest"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Markdown with up to eight ranked documentation links and excerpts, or a no-match message.",
+            "headers": {
+              "Accept-Query": {
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain"
+                }
+              }
+            },
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid query, or unknown version.",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The document library is temporarily unavailable.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 60
+                }
+              }
+            },
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
